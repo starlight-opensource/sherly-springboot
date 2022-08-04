@@ -4,32 +4,31 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import javax.validation.constraints.NotEmpty;
+import javax.validation.constraints.NotNull;
 
 /**
  * @author linlong
- * @CreateDate 2022/8/4 10:13
- * @ProjectDetails test
+ * @date 2022/8/4
  */
 @Data
-public class ExceptionUpdateDTO {
+public class SysExceptionUpdateDTO {
     /** id */
-    @ApiModelProperty(value = "异常id", required = true)
-    @NotEmpty
-    private Integer id;
+    @ApiModelProperty(value = "id", required = true)
+    @NotNull
+    private Long id;
 
     /** 模块名称 */
     @ApiModelProperty(value = "模块名称", required = true)
     @NotEmpty
     private String moduleName;
 
-    /** 模块描述 */
-    @ApiModelProperty(value = "模块描述", required = true)
+    /** 异常编号 */
+    @ApiModelProperty(value = "异常编号", required = true)
     @NotEmpty
-    private String moduleDescription;
+    private String exceptionCode;
 
     /** 异常描述 */
-    @ApiModelProperty(value = "异常描述", required = true)
-    @NotEmpty
+    @ApiModelProperty(value = "异常描述")
     private String exceptionDescription;
 
     /** 异常提示 */

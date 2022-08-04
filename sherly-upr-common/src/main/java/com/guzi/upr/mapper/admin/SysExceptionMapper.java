@@ -1,14 +1,13 @@
 package com.guzi.upr.mapper.admin;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.guzi.upr.model.admin.Exception;
+import com.guzi.upr.model.admin.SysException;
 import org.springframework.stereotype.Repository;
 
 /**
  * @author linlong
- * @CreateDate 2022/8/4 9:46
- * @ProjectDetails test
+ * @date 2022/8/4
  */
 @Repository
-public interface ExceptionMapper extends BaseMapper<Exception> {
+public interface SysExceptionMapper extends BaseMapper<SysException> {
 }

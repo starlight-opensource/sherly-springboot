@@ -8,9 +8,13 @@ import lombok.Data;
  * @date 2022/8/4
  */
 @Data
-public class SysExceptionModuleSelectDTO {
+public class SysExceptionSelectDTO {
     /** 模块名称 */
-    @ApiModelProperty(value = "模块名称", required = true)
+    @ApiModelProperty(value = "模块名称")
     private String moduleName;
+
+    /** 异常编号 */
+    @ApiModelProperty(value = "异常编号")
+    private String exceptionCode;
 
 }
