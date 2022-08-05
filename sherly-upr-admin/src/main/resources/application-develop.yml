@@ -12,9 +12,9 @@ spring:
 
   # redis配置
   redis:
-    host: 101.34.169.185
+    host: 127.0.0.1
     port: 6379
-    password: mpw:tNvIJM/7zuhDi3RoOr2KAA==
+    password:
     database: 0
     lettuce:
       pool:
@@ -27,9 +27,9 @@ spring:
   # mysql配置
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://101.34.169.185:3306/sherly?useUnicode=true&characterEncoding=utf-8&useSSL=true&serverTimezone=Asia/Shanghai&allowMultiQueries=true&rewriteBatchedStatements=true
-    username: mpw:tNvIJM/7zuhDi3RoOr2KAA==
-    password: mpw:tNvIJM/7zuhDi3RoOr2KAA==
+    url: jdbc:mysql://127.0.0.1:3306/sherly?useUnicode=true&characterEncoding=utf-8&useSSL=true&serverTimezone=Asia/Shanghai&allowMultiQueries=true&rewriteBatchedStatements=true
+    username: root
+    password: 123456
     hikari:
       connection-timeout: 60000
       validation-timeout: 3000

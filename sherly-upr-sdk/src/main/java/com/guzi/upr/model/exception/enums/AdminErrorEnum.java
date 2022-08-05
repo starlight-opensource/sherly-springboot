@@ -48,6 +48,11 @@ public enum AdminErrorEnum implements IBaseError {
     NO_EMAIL_CONFIG("000-050-001", "失败，请检查邮箱配置！"),
     /*============================对象存储=======================*/
     NO_OSS_CONFIG("000-051-001", "失败，请检查存储配置！"),
+    /*============================异常手册=======================*/
+    MODULE_REPEAT("000-999-001", "失败，模块名称重复！"),
+    EXCEPTION_REPEAT("000-999-002", "失败，异常编号重复！"),
+    MODULE_MISS("000-999-003", "失败，模块不存在！"),
+    EXCEPTION_MISS("000-999-003", "失败，异常不存在！"),
     ;
 
     private final String code;
