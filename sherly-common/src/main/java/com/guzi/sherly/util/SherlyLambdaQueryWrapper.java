@@ -21,6 +21,13 @@ public class SherlyLambdaQueryWrapper<T> extends LambdaQueryWrapper<T> {
         return this;
     }
 
+    public SherlyLambdaQueryWrapper<T> likeRightIfExist(SFunction<T, ?> column, String value) {
+        if (StringUtils.hasText(value)) {
+            return (SherlyLambdaQueryWrapper<T>) super.likeRight(column,value);
+        }
+        return this;
+    }
+
     public SherlyLambdaQueryWrapper<T> inIfExist(SFunction<T, ?> column, Collection<?> collect) {
         if (!CollectionUtils.isEmpty(collect)) {
             return (SherlyLambdaQueryWrapper<T>) super.in(column, collect);
