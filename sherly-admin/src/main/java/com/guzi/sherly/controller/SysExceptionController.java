@@ -22,7 +22,7 @@ public class SysExceptionController {
 
     @GetMapping("/list_Page")
     @ApiOperation(value = "模块异常分页")
-    public Result<PageResult<Object>> listlPage(ModelExceptionPageDTO dto) {
+    public Result<PageResult<Object>> listPage(ModelExceptionPageDTO dto) {
         return Result.success(sysExceptionService.listPage(dto));
     }
 

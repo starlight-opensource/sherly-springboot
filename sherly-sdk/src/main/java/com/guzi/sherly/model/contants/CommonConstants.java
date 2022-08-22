@@ -98,4 +98,10 @@ public class CommonConstants {
     /** 登录方式：支付宝 */
     public static final Integer LOGIN_TYPE_ZFB = 4;
 
+    /*=============================模块异常类型========================*/
+
+    public static final Integer MODEL_TYPE = 1;
+
+    public static final Integer EXCEPTION_TYPE = 2;
+
 }
