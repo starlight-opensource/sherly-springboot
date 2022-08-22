@@ -62,6 +62,18 @@ public class SysExceptionManager extends ServiceImpl<SysExceptionMapper, SysExce
         wrapper.eq(SysException::getParentId,modelId);
         return this.list(wrapper);
     }
+
+    /**
+     * 根据父类id查询模块名
+     * @param parentId
+     * @return
+     */
+    public String getModelName(Integer parentId){
+        SherlyLambdaQueryWrapper<SysException> wrapper = new SherlyLambdaQueryWrapper<>();
+        wrapper.eq(SysException::getId, parentId);
+        return this.getOne(wrapper).getName();
+
+    }
 //    /**
 //     * 获取所有模块
 //     * @return 模块集合
@@ -172,17 +184,6 @@ public class SysExceptionManager extends ServiceImpl<SysExceptionMapper, SysExce
 //        this.updateById(sysException);
 //    }
 //
-//    /**
-//     * 根据父类id查询模块名
-//     * @param parentId
-//     * @return
-//     */
-    public String getModelName(Integer parentId){
-       SherlyLambdaQueryWrapper<SysException> wrapper = new SherlyLambdaQueryWrapper<>();
-       wrapper.eq(SysException::getId, parentId);
-       return this.getOne(wrapper).getName();
-
-    }
 //
 //    public void removeException(Long exceptionId){
 //        SherlyLambdaQueryWrapper<SysException> wrapper = new SherlyLambdaQueryWrapper<>();
