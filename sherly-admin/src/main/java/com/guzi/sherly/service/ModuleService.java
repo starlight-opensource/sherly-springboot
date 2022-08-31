@@ -93,7 +93,7 @@ public class ModuleService {
         if (one != null) {
             List<Module> list = moduleManager.getAll(dto.getModuleId());
             //存在子模块的父模块和不为自身的模块禁止修改
-            if ((Objects.equals(dto.getParentId(), ROOT_PARENT_ID.intValue()) && list != null) || !Objects.equals(dto.getParentId(), one.getParentId())) {
+            if ((Objects.equals(dto.getParentId(), ROOT_PARENT_ID.intValue()) && list != null) || !Objects.equals(dto.getModuleId(), one.getModuleId())) {
                 throw new BizException(UPDATE_MODULE_ERROR);
             }
             //修改子模块同时更新错误列表
@@ -114,7 +114,7 @@ public class ModuleService {
     public void removeOne(Integer moduleId) {
         //是否存在子模块
         List<Module> list = moduleManager.getAll(moduleId);
-        if (list != null) {
+        if (list.size() > 0) {
             throw new BizException(DELETE_MODULE_ERROR);
         }
         moduleManager.removeById(moduleId);
