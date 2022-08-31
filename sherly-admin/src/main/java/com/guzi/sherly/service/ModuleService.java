@@ -71,7 +71,7 @@ public class ModuleService {
      */
     public void saveOne(ModuleInsertDTO dto) {
 
-        Module one = moduleManager.getByModuleName(dto.getModuleName(), dto.getModuleCode());
+        Module one = moduleManager.getByModuleName(dto.getModuleName(), dto.getModuleCode(),dto.getParentId());
         // 查重 同级禁止新增相同模块
         if (one != null && Objects.equals(dto.getParentId(), one.getParentId())) {
             throw new BizException(MODULE_REPEAT);
@@ -88,7 +88,7 @@ public class ModuleService {
     @Transactional(rollbackFor = Exception.class)
     public void updateOne(ModuleUpdateDTO dto) {
 
-        Module one = moduleManager.getByModuleName(dto.getModuleName(), dto.getModuleCode());
+        Module one = moduleManager.getByModuleName(dto.getModuleName(), dto.getModuleCode(),dto.getParentId());
 
         if (one != null) {
             List<Module> list = moduleManager.getAll(dto.getModuleId());

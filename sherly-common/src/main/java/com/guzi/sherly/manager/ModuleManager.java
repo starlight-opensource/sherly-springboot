@@ -16,10 +16,11 @@ public class ModuleManager extends ServiceImpl<ModuleMapper, Module> {
      * @param moduleName
      * @return
      */
-    public Module getByModuleName(String moduleName,String moduleCode) {
+    public Module getByModuleName(String moduleName,String moduleCode,Integer parentId) {
         LambdaQueryWrapper<Module> wrapper = new LambdaQueryWrapper<>();
         wrapper
                 .eq(Module::getModuleName, moduleName)
+                .eq(Module::getParentId,parentId)
                 .or()
                 .eq(Module::getModuleCode,moduleCode);
         return this.getOne(wrapper, false);
