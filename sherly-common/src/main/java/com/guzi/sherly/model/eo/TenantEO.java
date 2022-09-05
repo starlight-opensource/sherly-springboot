@@ -29,7 +29,7 @@ public class TenantEO {
     private String contactPhone;
 
     /** 过期时间 */
-    @ExcelProperty(value = "过期时间")
+    @ExcelProperty("过期时间")
     private Date expireTime;
 
     /** 用户上限 */
@@ -37,6 +37,6 @@ public class TenantEO {
     private Long userLimit;
 
     /** 创建时间 */
-    @ExcelProperty(value = "创建时间")
+    @ExcelProperty("创建时间")
     private Date createTime;
 }
