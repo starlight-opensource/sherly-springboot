@@ -1,6 +1,6 @@
 package com.guzi.sherly.modules.security.manager;
 
-import com.guzi.sherly.model.exception.BizException;
+import com.guzi.sherly.common.exception.BizException;
 import com.guzi.sherly.modules.security.model.LoginUserDetails;
 import com.guzi.sherly.modules.security.service.UserDetailsServiceImpl;
 import org.springframework.security.authentication.AuthenticationProvider;
@@ -9,16 +9,10 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
-import org.springframework.web.context.request.RequestContextHolder;
-import org.springframework.web.context.request.ServletRequestAttributes;
 
 import javax.annotation.Resource;
-import javax.servlet.http.HttpServletRequest;
-import java.util.Objects;
 
-import static com.guzi.sherly.model.contants.CommonConstants.LOGIN_LOG_FAIL;
-import static com.guzi.sherly.model.contants.CommonConstants.LOGIN_TYPE_PASSWORD;
-import static com.guzi.sherly.model.exception.enums.AdminErrorEnum.ERR_USR_PWD;
+import static com.guzi.sherly.common.exception.enums.AdminErrorEnum.ERR_USR_PWD;
 
 /**
  * 自定义登录校验方法
