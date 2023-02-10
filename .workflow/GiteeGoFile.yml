@@ -12,8 +12,8 @@ triggers:
       precise:
         - test
 stages:
-  - name: stage-d6ecdd2e
-    displayName: maven构建
+  - name: stage-39ef41aa
+    displayName: maven-build
     strategy: naturally
     trigger: auto
     executor:
@@ -23,7 +23,7 @@ stages:
         name: build_maven
         displayName: Maven 构建
         jdkVersion: '8'
-        mavenVersion: 3.3.9
+        mavenVersion: 3.5.2
         commands:
           - '# 功能：打包'
           - '# 参数说明：'
@@ -38,19 +38,19 @@ stages:
           - '# 使用场景：如需手工指定settings.xml，可使用如下方式'
           - '# 注意事项：如无需自定义settings配置且需要私有依赖仓库，可在该任务配置《私有仓库》处添加私有依赖'
           - '# mvn -U clean package -s ./settings.xml'
-          - mvn -B -DskipTests clean package
+          - ''
         artifacts:
-          - name: sherly_springboot
+          - name: BUILD_ARTIFACT
             path:
-              - ./target
+              - /root/workspace/guzi499/sherly-springboot/sherly-boot/target/sherly-boot.jar
         settings: []
         caches:
           - ~/.m2
         notify: []
         strategy:
           retry: '0'
-  - name: stage-d4c69687
-    displayName: 远程部署
+  - name: stage-ce5f4209
+    displayName: deploy
     strategy: naturally
     trigger: auto
     executor:
