@@ -20,6 +20,13 @@ public interface OssClient {
     void upload(byte[] fileBytes, String path);
 
     /**
+     * 文件直传
+     * @param path
+     * @return
+     */
+    String directUploadOne(String path);
+
+    /**
      * 删除文件
      * @param path 相对路径
      */

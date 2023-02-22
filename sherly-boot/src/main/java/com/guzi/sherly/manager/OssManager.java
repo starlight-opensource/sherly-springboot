@@ -82,6 +82,16 @@ public class OssManager {
     }
 
     /**
+     * 文件直传
+     * @param path
+     * @return
+     */
+    public String directUploadOne(String path) {
+        OssClient ossClient = this.getOssClient();
+        return ossClient.directUploadOne(path);
+    }
+
+    /**
      * 文件删除
      * @param fileId
      */

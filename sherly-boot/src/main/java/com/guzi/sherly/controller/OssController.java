@@ -46,6 +46,12 @@ public class OssController {
         return Result.success(ossManager.uploadOne(file, null));
     }
 
+    @GetMapping("/direct_upload_one")
+    @ApiOperation("文件直传")
+    public Result<String> directUploadOne(@RequestParam String path) {
+        return Result.success(ossManager.directUploadOne(path));
+    }
+
     @GetMapping("/download_one")
     @PreAuthorize("hasAnyAuthority('oss:download_one')")
     @ApiOperation("文件下载")

@@ -7,10 +7,13 @@ import io.minio.http.Method;
 import lombok.SneakyThrows;
 
 import java.io.ByteArrayInputStream;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 /**
  * S3对象存储客户端
+ *
  * @author 谷子毅
  * @date 2022/6/25
  */
@@ -40,6 +43,21 @@ public class S3OssClient extends AbstractOssClient<S3OssClientConfig> {
                 .bucket(config.getBucket())
                 .object(path)
                 .stream(new ByteArrayInputStream(fileBytes), fileBytes.length, -1)
+                .build());
+    }
+
+    @Override
+    @SneakyThrows
+    public String directUploadOne(String path) {
+        Map<String, String> reqParams = new HashMap<>();
+        reqParams.put("response-content-type", "application/json");
+
+        return client.getPresignedObjectUrl(GetPresignedObjectUrlArgs.builder()
+                .method(Method.PUT)
+                .expiry(6, TimeUnit.HOURS)
+                .bucket(config.getBucket())
+                .object(path)
+                .extraQueryParams(reqParams)
                 .build());
     }
 
