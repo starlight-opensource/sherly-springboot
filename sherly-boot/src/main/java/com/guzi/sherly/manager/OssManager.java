@@ -7,11 +7,11 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.guzi.sherly.common.exception.BizException;
 import com.guzi.sherly.common.model.PageResult;
 import com.guzi.sherly.common.util.GlobalPropertiesUtil;
-import com.guzi.sherly.modules.oss.OssClientFactory;
+import com.guzi.sherly.modules.oss.client.OssClient;
+import com.guzi.sherly.modules.oss.client.OssClientFactory;
 import com.guzi.sherly.modules.oss.dao.OssConfigDao;
 import com.guzi.sherly.modules.oss.dao.OssFileDao;
 import com.guzi.sherly.modules.oss.dto.OssFilePageDTO;
-import com.guzi.sherly.modules.oss.model.OssClient;
 import com.guzi.sherly.modules.oss.model.OssConfigDO;
 import com.guzi.sherly.modules.oss.model.OssFileDO;
 import com.guzi.sherly.modules.oss.vo.OssFilePageVO;
@@ -73,7 +73,6 @@ public class OssManager {
         OssFileDO ossFileDO = new OssFileDO();
         ossFileDO.setFileType(suffix);
         ossFileDO.setFileName(fileName);
-        ossFileDO.setConfigId(ossClient.getConfigId());
         ossFileDO.setPath(relativePath);
         ossFileDO.setSize((int) file.getSize());
         ossFileDao.save(ossFileDO);
@@ -126,7 +125,6 @@ public class OssManager {
         if (ossClient == null) {
             return PageResult.buildEmpty();
         }
-        dto.setConfigId(ossClient.getConfigId());
         IPage<OssFileDO> page = ossFileDao.listPage(dto);
 
         List<OssFilePageVO> result = page.getRecords().stream().map(e -> {
@@ -156,7 +154,7 @@ public class OssManager {
             if (ossConfigDO == null) {
                 return null;
             }
-            return ossClientFactory.createOssClient(SecurityUtil.getTenantCode(), ossConfigDO.getConfigId(), ossConfigDO.getType(), ossConfigDO.getConfig());
+            return ossClientFactory.createOssClient(SecurityUtil.getTenantCode(), ossConfigDO.getConfig());
         }
         return ossClient;
     }

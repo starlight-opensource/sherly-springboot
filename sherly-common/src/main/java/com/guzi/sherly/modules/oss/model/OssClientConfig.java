@@ -1,4 +1,4 @@
-package com.guzi.sherly.modules.oss.client;
+package com.guzi.sherly.modules.oss.model;
 
 import lombok.Data;
 

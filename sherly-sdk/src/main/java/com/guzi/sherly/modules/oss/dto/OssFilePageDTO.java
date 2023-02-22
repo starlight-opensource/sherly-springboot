@@ -16,11 +16,6 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = true)
 public class OssFilePageDTO extends PageQuery {
-
-    /** 配置编号 */
-    @ApiModelProperty(value = "配置编号")
-    private Long configId;
-
     /** 文件名称 */
     @ApiModelProperty(value = "文件名称")
     private String fileName;

@@ -7,7 +7,6 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
 import com.guzi.sherly.common.enums.UsableEnum;
 import com.guzi.sherly.common.model.BaseModel;
-import com.guzi.sherly.modules.oss.client.OssClientConfig;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 

@@ -23,7 +23,6 @@ public class OssFileDao extends SherlyServiceImpl<OssFileMapper, OssFileDO> {
     public IPage<OssFileDO> listPage(OssFilePageDTO dto) {
         SherlyLambdaQueryWrapper<OssFileDO> wrapper = new SherlyLambdaQueryWrapper<>();
         wrapper
-                .eqIfExist(OssFileDO::getConfigId, dto.getConfigId())
                 .likeIfExist(OssFileDO::getFileName, dto.getFileName())
                 .likeIfExist(OssFileDO::getPath, dto.getPath())
                 .betweenIfExist(OssFileDO::getCreateTime, dto.getBeginTime(), dto.getEndTime())

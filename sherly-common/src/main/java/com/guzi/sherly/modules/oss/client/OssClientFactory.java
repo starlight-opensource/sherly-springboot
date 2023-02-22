@@ -1,8 +1,6 @@
-package com.guzi.sherly.modules.oss;
+package com.guzi.sherly.modules.oss.client;
 
-import com.guzi.sherly.modules.oss.client.OssClient;
-import com.guzi.sherly.modules.oss.client.OssClientConfig;
-import com.guzi.sherly.modules.oss.model.AbstractOssClient;
+import com.guzi.sherly.modules.oss.model.OssClientConfig;
 import org.springframework.stereotype.Component;
 
 import java.util.concurrent.ConcurrentHashMap;
@@ -20,13 +18,13 @@ public class OssClientFactory {
      * key: tenantCode
      * value: client
      */
-    private final ConcurrentHashMap<String, AbstractOssClient<?>> clients = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<String, OssClient> clients = new ConcurrentHashMap<>();
 
     /**
      * 获取oss客户端对象
      * @return oss客户端对象
      */
-    public com.guzi.sherly.modules.oss.model.OssClient getOssClient(String tenantCode) {
+    public OssClient getOssClient(String tenantCode) {
         return clients.get(tenantCode);
     }
 
@@ -37,8 +35,8 @@ public class OssClientFactory {
      * @param config oss客户端配置
      * @return 被创建的oss客户端对象
      */
-    public AbstractOssClient createOssClient(String tenantCode, Long configId, Integer type, OssClientConfig config) {
-        AbstractOssClient client = new OssClient(configId, config);
+    public OssClient createOssClient(String tenantCode, OssClientConfig config) {
+        OssClient client = new OssClient(config);
         client.init();
         clients.put(tenantCode, client);
         return client;

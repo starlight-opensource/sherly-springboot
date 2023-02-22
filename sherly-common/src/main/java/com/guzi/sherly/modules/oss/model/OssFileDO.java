@@ -22,9 +22,6 @@ public class OssFileDO extends BaseModel {
     /** 文件名称 */
     private String fileName;
 
-    /** 配置编号 */
-    private Long configId;
-
     /** 文件相对路径 */
     private String path;
 

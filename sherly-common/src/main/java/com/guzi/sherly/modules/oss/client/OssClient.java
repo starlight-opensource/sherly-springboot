@@ -1,7 +1,7 @@
 package com.guzi.sherly.modules.oss.client;
 
 import cn.hutool.core.io.IoUtil;
-import com.guzi.sherly.modules.oss.model.AbstractOssClient;
+import com.guzi.sherly.modules.oss.model.OssClientConfig;
 import io.minio.*;
 import io.minio.http.Method;
 import lombok.SneakyThrows;
@@ -17,15 +17,17 @@ import java.util.concurrent.TimeUnit;
  * @author 谷子毅
  * @date 2022/6/25
  */
-public class OssClient extends AbstractOssClient<OssClientConfig> {
+public class OssClient {
+
+    /** 当前对象存储服务配置 */
+    protected OssClientConfig config;
 
     private MinioClient client;
 
-    public OssClient(Long clientId, OssClientConfig config) {
-        super(clientId, config);
+    public OssClient(OssClientConfig config) {
+        this.config = config;
     }
 
-    @Override
     public void init() {
         // 初始化客户端
         client = MinioClient.builder()
@@ -35,7 +37,6 @@ public class OssClient extends AbstractOssClient<OssClientConfig> {
                 .build();
     }
 
-    @Override
     @SneakyThrows
     public void upload(byte[] fileBytes, String path) {
         // 执行上传
@@ -46,7 +47,6 @@ public class OssClient extends AbstractOssClient<OssClientConfig> {
                 .build());
     }
 
-    @Override
     @SneakyThrows
     public String directUploadOne(String path) {
         Map<String, String> reqParams = new HashMap<>();
@@ -61,7 +61,6 @@ public class OssClient extends AbstractOssClient<OssClientConfig> {
                 .build());
     }
 
-    @Override
     @SneakyThrows
     public void delete(String path) {
         client.removeObject(RemoveObjectArgs.builder()
@@ -70,7 +69,6 @@ public class OssClient extends AbstractOssClient<OssClientConfig> {
                 .build());
     }
 
-    @Override
     @SneakyThrows
     public byte[] download(String path) {
         GetObjectResponse response = client.getObject(GetObjectArgs.builder()
@@ -80,7 +78,6 @@ public class OssClient extends AbstractOssClient<OssClientConfig> {
         return IoUtil.readBytes(response);
     }
 
-    @Override
     @SneakyThrows
     public String getAccessUrl(String path) {
         return client.getPresignedObjectUrl(GetPresignedObjectUrlArgs.builder()
