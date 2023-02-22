@@ -1,4 +1,4 @@
-package com.guzi.sherly.modules.oss.client.s3;
+package com.guzi.sherly.modules.oss.client;
 
 import cn.hutool.core.io.IoUtil;
 import com.guzi.sherly.modules.oss.model.AbstractOssClient;
@@ -17,11 +17,11 @@ import java.util.concurrent.TimeUnit;
  * @author 谷子毅
  * @date 2022/6/25
  */
-public class S3OssClient extends AbstractOssClient<S3OssClientConfig> {
+public class OssClient extends AbstractOssClient<OssClientConfig> {
 
     private MinioClient client;
 
-    public S3OssClient(Long clientId, S3OssClientConfig config) {
+    public OssClient(Long clientId, OssClientConfig config) {
         super(clientId, config);
     }
 

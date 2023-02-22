@@ -7,7 +7,7 @@ import java.util.Objects;
  * @author 谷子毅
  * @date 2022/6/24
  */
-public abstract class AbstractOssClient<Config extends OssClientConfig> implements OssClient{
+public abstract class AbstractOssClient<Config> implements OssClient{
     /** 当前对象存储服务配置编号 */
     private final Long configId;
 

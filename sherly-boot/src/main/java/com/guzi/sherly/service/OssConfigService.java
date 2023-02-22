@@ -5,12 +5,11 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.guzi.sherly.common.model.PageResult;
 import com.guzi.sherly.modules.oss.OssClientFactory;
+import com.guzi.sherly.modules.oss.client.OssClientConfig;
 import com.guzi.sherly.modules.oss.dao.OssConfigDao;
 import com.guzi.sherly.modules.oss.dto.OssConfigInsertDTO;
 import com.guzi.sherly.modules.oss.dto.OssConfigPageDTO;
 import com.guzi.sherly.modules.oss.dto.OssConfigUpdateDTO;
-import com.guzi.sherly.modules.oss.enums.OssTypeEnum;
-import com.guzi.sherly.modules.oss.model.OssClientConfig;
 import com.guzi.sherly.modules.oss.model.OssConfigDO;
 import com.guzi.sherly.modules.oss.vo.OssConfigPageVO;
 import com.guzi.sherly.modules.oss.vo.OssConfigVO;
@@ -83,7 +82,7 @@ public class OssConfigService {
         OssConfigDO ossConfigDO = new OssConfigDO();
         BeanUtils.copyProperties(dto, ossConfigDO);
         ossConfigDO.setUsable(DISABLE);
-        ossConfigDO.setConfig(parseConfig(dto.getType(), dto.getConfig()));
+        ossConfigDO.setConfig(parseConfig(dto.getConfig()));
         ossConfigDao.save(ossConfigDO);
     }
 
@@ -94,7 +93,7 @@ public class OssConfigService {
     public void updateOne(OssConfigUpdateDTO dto) {
         OssConfigDO ossConfigDO = new OssConfigDO();
         BeanUtils.copyProperties(dto, ossConfigDO);
-        ossConfigDO.setConfig(parseConfig(dto.getType(), dto.getConfig()));
+        ossConfigDO.setConfig(parseConfig(dto.getConfig()));
         ossConfigDao.updateById(ossConfigDO);
 
         // 如果是激活状态那么需要从clients容器中删除该租户的client
@@ -105,14 +104,12 @@ public class OssConfigService {
 
     /**
      * 解析map转换成object
-     * @param type
      * @param config
      * @return
      */
-    private OssClientConfig parseConfig(Integer type, Map<String, Object> config) {
-        Class<?> configClass = OssTypeEnum.getByType(type).getOssConfigClass();
+    private OssClientConfig parseConfig(Map<String, Object> config) {
         String configStr = JSONUtil.toJsonStr(config);
-        return (OssClientConfig) JSONUtil.toBean(configStr, configClass);
+        return JSONUtil.toBean(configStr, OssClientConfig.class);
     }
 
     /**

@@ -1,10 +1,8 @@
 package com.guzi.sherly.modules.oss;
 
-import cn.hutool.core.util.ReflectUtil;
-import com.guzi.sherly.modules.oss.enums.OssTypeEnum;
+import com.guzi.sherly.modules.oss.client.OssClient;
+import com.guzi.sherly.modules.oss.client.OssClientConfig;
 import com.guzi.sherly.modules.oss.model.AbstractOssClient;
-import com.guzi.sherly.modules.oss.model.OssClient;
-import com.guzi.sherly.modules.oss.model.OssClientConfig;
 import org.springframework.stereotype.Component;
 
 import java.util.concurrent.ConcurrentHashMap;
@@ -28,7 +26,7 @@ public class OssClientFactory {
      * 获取oss客户端对象
      * @return oss客户端对象
      */
-    public OssClient getOssClient(String tenantCode) {
+    public com.guzi.sherly.modules.oss.model.OssClient getOssClient(String tenantCode) {
         return clients.get(tenantCode);
     }
 
@@ -40,8 +38,7 @@ public class OssClientFactory {
      * @return 被创建的oss客户端对象
      */
     public AbstractOssClient createOssClient(String tenantCode, Long configId, Integer type, OssClientConfig config) {
-        OssTypeEnum ossTypeEnum = OssTypeEnum.getByType(type);
-        AbstractOssClient client = (AbstractOssClient) ReflectUtil.newInstance(ossTypeEnum.getClientClass(), configId, config);
+        AbstractOssClient client = new OssClient(configId, config);
         client.init();
         clients.put(tenantCode, client);
         return client;

@@ -1,6 +1,5 @@
-package com.guzi.sherly.modules.oss.client.s3;
+package com.guzi.sherly.modules.oss.client;
 
-import com.guzi.sherly.modules.oss.model.OssClientConfig;
 import lombok.Data;
 
 /**
@@ -9,7 +8,7 @@ import lombok.Data;
  * @date 2022/6/25
  */
 @Data
-public class S3OssClientConfig implements OssClientConfig {
+public class OssClientConfig {
 
     /** 上传地址 */
     private String endpoint;
