@@ -104,7 +104,7 @@ public class UserService {
         List<UserEO> result = userDOList.stream().map(e -> {
             UserEO userEO = new UserEO();
             BeanUtils.copyProperties(e, userEO);
-            userEO.setEnable(e.getEnable() == ENABLE ? "启用" : "禁用");
+            userEO.setUsable(e.getUsable() == ENABLE ? "启用" : "禁用");
             userEO.setDepartmentName(departmentIdMapName.get(e.getDepartmentId()));
             userEO.setGender(e.getGender() == MALE ? "男" : "女");
             return userEO;
@@ -183,7 +183,7 @@ public class UserService {
 
         UserDO userDO = new UserDO();
         BeanUtils.copyProperties(dto, userDO);
-        userDO.setEnable(ENABLE);
+        userDO.setUsable(ENABLE);
         userDO.setAccountUserId(accountUserDO.getAccountUserId());
         userDO.setLastLoginTime(new Date());
         userDao.save(userDO);
@@ -234,11 +234,11 @@ public class UserService {
      * 用户禁用/启用
      * @param userId
      */
-    public void banOne(Long userId, Integer enable) {
+    public void banOne(Long userId, String usable) {
         if (Objects.equals(userId, 1L)) {
             throw new BizException(BAN_USER_ERROR);
         }
-        userDao.banOne(userId, enable);
+        userDao.banOne(userId, usable);
     }
 
     /**

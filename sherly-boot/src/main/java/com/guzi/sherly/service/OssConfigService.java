@@ -82,7 +82,7 @@ public class OssConfigService {
     public void saveOne(OssConfigInsertDTO dto) {
         OssConfigDO ossConfigDO = new OssConfigDO();
         BeanUtils.copyProperties(dto, ossConfigDO);
-        ossConfigDO.setEnable(DISABLE);
+        ossConfigDO.setUsable(DISABLE);
         ossConfigDO.setConfig(parseConfig(dto.getType(), dto.getConfig()));
         ossConfigDao.save(ossConfigDO);
     }
@@ -98,7 +98,7 @@ public class OssConfigService {
         ossConfigDao.updateById(ossConfigDO);
 
         // 如果是激活状态那么需要从clients容器中删除该租户的client
-        if (ossConfigDO.getEnable() == ENABLE) {
+        if (ossConfigDO.getUsable() == ENABLE) {
             ossClientFactory.removeOssClient(SecurityUtil.getTenantCode());
         }
     }
@@ -122,7 +122,7 @@ public class OssConfigService {
     public void removeOne(Long configId) {
         OssConfigDO config = ossConfigDao.getById(configId);
         ossConfigDao.removeById(configId);
-        if (Objects.equals(config.getEnable(), ENABLE)) {
+        if (Objects.equals(config.getUsable(), ENABLE)) {
             // 从clients容器中删除该租户的client
             ossClientFactory.removeOssClient(SecurityUtil.getTenantCode());
         }
@@ -135,9 +135,9 @@ public class OssConfigService {
     public void enableOne(Long configId) {
         List<OssConfigDO> list = ossConfigDao.list();
         list = list.stream().peek(e -> {
-            e.setEnable(DISABLE);
+            e.setUsable(DISABLE);
             if (Objects.equals(configId, e.getConfigId())) {
-                e.setEnable(ENABLE);
+                e.setUsable(ENABLE);
             }
         }).collect(Collectors.toList());
 

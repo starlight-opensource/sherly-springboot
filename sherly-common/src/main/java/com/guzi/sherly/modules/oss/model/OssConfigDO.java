@@ -32,7 +32,7 @@ public class OssConfigDO extends BaseModel {
     private String description;
 
     /** 可用性 */
-    private UsableEnum enable;
+    private UsableEnum usable;
 
     /** 具体配置 */
     @TableField(typeHandler = JacksonTypeHandler.class)

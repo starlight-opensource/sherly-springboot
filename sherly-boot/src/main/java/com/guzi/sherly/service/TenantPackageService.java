@@ -57,7 +57,7 @@ public class TenantPackageService {
     public void saveOne(TenantPackageInsertDTO dto) {
         TenantPackageDO tenantPackageDO = new TenantPackageDO();
         BeanUtils.copyProperties(dto, tenantPackageDO);
-        tenantPackageDO.setEnable(ENABLE);
+        tenantPackageDO.setUsable(ENABLE);
         tenantPackageDao.save(tenantPackageDO);
     }
 

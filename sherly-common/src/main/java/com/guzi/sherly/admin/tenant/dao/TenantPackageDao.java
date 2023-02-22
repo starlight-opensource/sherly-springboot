@@ -28,13 +28,13 @@ public class TenantPackageDao extends SherlyServiceImpl<TenantPackageMapper, Ten
 
     public List<TenantPackageDO> listAll(TenantPackageSelectDTO dto) {
         SherlyLambdaQueryWrapper<TenantPackageDO> wrapper = new SherlyLambdaQueryWrapper<>();
-        wrapper.eqIfExist(TenantPackageDO::getEnable, dto.getEnable());
+        wrapper.eqIfExist(TenantPackageDO::getUsable, dto.getUsable());
         return this.list(wrapper);
     }
 
     public void banOne(Long tenantPackageId, Integer enable) {
         LambdaUpdateWrapper<TenantPackageDO> wrapper = new LambdaUpdateWrapper<>();
-        wrapper.set(TenantPackageDO::getEnable, enable)
+        wrapper.set(TenantPackageDO::getUsable, enable)
                 .eq(TenantPackageDO::getTenantPackageId, tenantPackageId);
         this.update(wrapper);
     }

@@ -26,7 +26,7 @@ public class TenantPackagePageVO {
 
     /** 可用性 */
     @ApiModelProperty("可用性")
-    private GenderEnum enable;
+    private GenderEnum usable;
 
     /** 创建时间 */
     @ApiModelProperty(value = "创建时间")

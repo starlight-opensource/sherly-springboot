@@ -32,7 +32,7 @@ public class ScheduleTaskDO extends BaseModel {
     private String cronExpression;
 
     /** 可用性 */
-    private UsableEnum enable;
+    private UsableEnum usable;
 
     /** 描述 */
     private String description;

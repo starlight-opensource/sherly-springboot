@@ -42,5 +42,5 @@ public class UserSelectDTO {
 
     /** 可用性 */
     @ApiModelProperty(value = "可用性")
-    private GenderEnum enable;
+    private GenderEnum usable;
 }

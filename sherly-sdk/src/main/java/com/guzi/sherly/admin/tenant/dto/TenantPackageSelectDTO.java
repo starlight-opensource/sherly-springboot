@@ -12,5 +12,5 @@ import lombok.Data;
 public class TenantPackageSelectDTO {
     /** 可用性 */
     @ApiModelProperty(value = "可用性")
-    private UsableEnum enable;
+    private UsableEnum usable;
 }

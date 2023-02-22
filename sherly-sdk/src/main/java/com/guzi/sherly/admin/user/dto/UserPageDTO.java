@@ -40,7 +40,7 @@ public class UserPageDTO extends PageQuery {
 
     /** 可用性 */
     @ApiModelProperty(value = "可用性")
-    private UsableEnum enable;
+    private UsableEnum usable;
 
     @ApiModelProperty(value = "开始时间")
     @DateTimeFormat(pattern = DatePattern.NORM_DATETIME_PATTERN)

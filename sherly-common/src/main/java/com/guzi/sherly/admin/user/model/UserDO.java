@@ -48,7 +48,7 @@ public class UserDO extends BaseModel {
     private Long departmentId;
 
     /** 可用性 */
-    private UsableEnum enable;
+    private UsableEnum usable;
 
     /** 最后登录时间 */
     private Date lastLoginTime;

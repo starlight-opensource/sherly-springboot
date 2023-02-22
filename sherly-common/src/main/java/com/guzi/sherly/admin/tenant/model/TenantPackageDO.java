@@ -28,5 +28,5 @@ public class TenantPackageDO extends BaseModel {
     private String description;
 
     /** 可用性 */
-    private UsableEnum enable;
+    private UsableEnum usable;
 }

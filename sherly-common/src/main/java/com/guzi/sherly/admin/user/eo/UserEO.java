@@ -42,7 +42,7 @@ public class UserEO {
 
     /** 可用性 */
     @ExcelProperty("可用性")
-    private String enable;
+    private String usable;
 
     /** 最后登录时间 */
     @ExcelProperty("最后登录时间")

@@ -58,8 +58,8 @@ public class UserController {
     @PutMapping("/ban_one")
     @PreAuthorize("hasAnyAuthority('user:ban_one')")
     @ApiOperation(value = "用户禁用/启用")
-    public Result banOne(@RequestParam Long userId, @RequestParam Integer enable) {
-        userService.banOne(userId, enable);
+    public Result banOne(@RequestParam Long userId, @RequestParam String usable) {
+        userService.banOne(userId, usable);
         return Result.success();
     }
 

@@ -78,7 +78,7 @@ public class UserDetailsServiceImpl implements UserDetailsService {
         // 根据查询参数查询用户信息
         UserDO userDO = userDao.getByPhone(phone);
 
-        if (userDO.getEnable() == DISABLE) {
+        if (userDO.getUsable() == DISABLE) {
             throw new BizException(FORBIDDEN);
         }
 

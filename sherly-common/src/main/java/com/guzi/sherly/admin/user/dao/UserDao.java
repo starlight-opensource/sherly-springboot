@@ -33,7 +33,7 @@ public class UserDao extends SherlyServiceImpl<UserMapper, UserDO> {
                 .likeIfExist(UserDO::getNickname, dto.getNickname())
                 .likeIfExist(UserDO::getEmail, dto.getEmail())
                 .inIfExist(UserDO::getDepartmentId, dto.getDepartmentIds())
-                .eqIfExist(UserDO::getEnable, dto.getEnable())
+                .eqIfExist(UserDO::getUsable, dto.getUsable())
                 .betweenIfExist(UserDO::getCreateTime, dto.getBeginTime(), dto.getEndTime())
                 .orderByDesc(UserDO::getUserId);
         return this.page(new Page<>(dto.getCurrent(), dto.getSize()), wrapper);
@@ -55,9 +55,9 @@ public class UserDao extends SherlyServiceImpl<UserMapper, UserDO> {
      * @param userId
      * @param enable
      */
-    public void banOne(Long userId, Integer enable) {
+    public void banOne(Long userId, String enable) {
         LambdaUpdateWrapper<UserDO> wrapper = new LambdaUpdateWrapper<>();
-        wrapper.set(UserDO::getEnable, enable)
+        wrapper.set(UserDO::getUsable, enable)
                 .eq(UserDO::getUserId, userId);
         this.update(wrapper);
     }
@@ -86,7 +86,7 @@ public class UserDao extends SherlyServiceImpl<UserMapper, UserDO> {
                 .likeIfExist(UserDO::getEmail, dto.getEmail())
                 .inIfExist(UserDO::getDepartmentId, dto.getDepartmentIds())
                 .likeIfExist(UserDO::getRealName, dto.getRealName())
-                .eqIfExist(UserDO::getEnable, dto.getEnable())
+                .eqIfExist(UserDO::getUsable, dto.getUsable())
                 .inIfExist(UserDO::getUserId, dto.getUserIds());
         return this.list(wrapper);
     }

@@ -162,7 +162,7 @@ public class TenantService {
         userDO.setAccountUserId(accountUserDO.getAccountUserId());
         userDO.setPhone(dto.getContactPhone());
         userDO.setRealName(dto.getContactUser());
-        userDO.setEnable(ENABLE);
+        userDO.setUsable(ENABLE);
         userDO.setDepartmentId(departmentDO.getDepartmentId());
         userDO.setGender(MALE);
         userDO.setLastLoginTime(new Date());

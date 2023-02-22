@@ -29,7 +29,7 @@ public class OssConfigPageVO {
 
     /** 可用性[enum] */
     @ApiModelProperty(value = "可用性[enum]")
-    private Integer enable;
+    private Integer usable;
 
     /** 创建时间 */
     @ApiModelProperty(value = "创建时间")

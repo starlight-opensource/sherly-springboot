@@ -45,7 +45,7 @@ public class ScheduleTaskUtil {
 
         scheduler.scheduleJob(jobDetail, cronTrigger);
 
-        if (scheduleTaskDO.getEnable() == DISABLE) {
+        if (scheduleTaskDO.getUsable() == DISABLE) {
             scheduler.pauseJob(getJobKey(scheduleTaskId));
         }
     }

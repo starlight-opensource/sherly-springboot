@@ -22,7 +22,7 @@ public class OssConfigDao extends SherlyServiceImpl<OssConfigMapper, OssConfigDO
      */
     public OssConfigDO getEnable() {
         LambdaQueryWrapper<OssConfigDO> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(OssConfigDO::getEnable, ENABLE);
+        wrapper.eq(OssConfigDO::getUsable, ENABLE);
         return this.getOne(wrapper, false);
     }
 }
