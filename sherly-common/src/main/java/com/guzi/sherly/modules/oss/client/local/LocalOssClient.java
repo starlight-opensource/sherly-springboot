@@ -26,6 +26,11 @@ public class LocalOssClient extends AbstractOssClient<LocalOssClientConfig> {
     }
 
     @Override
+    public String directUploadOne(String path) {
+        return null;
+    }
+
+    @Override
     public void delete(String path) {
         FileUtil.del(config.getBucket() + path);
     }

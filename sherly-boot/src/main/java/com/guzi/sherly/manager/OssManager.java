@@ -83,12 +83,17 @@ public class OssManager {
 
     /**
      * 文件直传
-     * @param path
+     * @param fileName
      * @return
      */
-    public String directUploadOne(String path) {
+    public String directUploadOne(String fileName) {
         OssClient ossClient = this.getOssClient();
-        return ossClient.directUploadOne(path);
+        if (ossClient == null) {
+            throw new BizException(NO_OSS_CONFIG);
+        }
+        String suffix = FileUtil.getSuffix(fileName);
+        String relativePath = IdUtil.randomUUID() + "." + suffix;
+        return ossClient.directUploadOne(relativePath);
     }
 
     /**
