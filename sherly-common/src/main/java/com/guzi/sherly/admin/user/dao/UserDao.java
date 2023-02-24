@@ -81,6 +81,7 @@ public class UserDao extends SherlyServiceImpl<UserMapper, UserDO> {
     public List<UserDO> listAll(UserSelectDTO dto) {
         SherlyLambdaQueryWrapper<UserDO> wrapper = new SherlyLambdaQueryWrapper<>();
         wrapper
+                .select(UserDO.class, dto.getQuery())
                 .likeIfExist(UserDO::getNickname, dto.getNickname())
                 .likeIfExist(UserDO::getPhone, dto.getPhone())
                 .likeIfExist(UserDO::getEmail, dto.getEmail())

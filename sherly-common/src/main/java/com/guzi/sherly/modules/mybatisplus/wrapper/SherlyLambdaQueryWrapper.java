@@ -5,7 +5,9 @@ import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import org.springframework.util.CollectionUtils;
 import org.springframework.util.StringUtils;
 
+import java.util.Arrays;
 import java.util.Collection;
+import java.util.List;
 
 /**
  * 对 mybatisPlus lambdaQueryWrapper包装
@@ -79,6 +81,14 @@ public class SherlyLambdaQueryWrapper<T> extends LambdaQueryWrapper<T> {
         }
         if (object2 != null) {
             return (SherlyLambdaQueryWrapper<T>) le(column, object2);
+        }
+        return this;
+    }
+
+    public SherlyLambdaQueryWrapper<T> select(Class<T> entityClass, String query) {
+        if (StringUtils.hasText(query)) {
+            List<String> list = Arrays.asList(query.split(","));
+            return (SherlyLambdaQueryWrapper<T>) super.select(entityClass, i -> list.contains(i.getProperty()));
         }
         return this;
     }

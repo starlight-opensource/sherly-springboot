@@ -1,5 +1,6 @@
 package com.guzi.sherly.admin.user.vo;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
@@ -8,6 +9,7 @@ import lombok.Data;
  * @date 2022/7/11
  */
 @Data
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class UserSelectVO {
     /** 用户编号 */
     @ApiModelProperty(value = "用户编号")

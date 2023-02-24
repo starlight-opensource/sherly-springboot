@@ -43,4 +43,8 @@ public class UserSelectDTO {
     /** 可用性 */
     @ApiModelProperty(value = "可用性")
     private GenderEnum usable;
+
+    /** 查询字段 */
+    @ApiModelProperty(value = "查询字段")
+    private String query;
 }
