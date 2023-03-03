@@ -1,7 +1,12 @@
 package com.guzi.sherly.controller;
 
-import com.guzi.sherly.admin.tenant.dto.*;
+import com.guzi.sherly.admin.tenant.dto.TenantPackageInsertDTO;
+import com.guzi.sherly.admin.tenant.dto.TenantPackagePageDTO;
+import com.guzi.sherly.admin.tenant.dto.TenantPackageSelectDTO;
+import com.guzi.sherly.admin.tenant.dto.TenantPackageUpdateDTO;
 import com.guzi.sherly.admin.tenant.vo.TenantPackagePageVO;
+import com.guzi.sherly.admin.tenant.vo.TenantPackageVO;
+import com.guzi.sherly.common.enums.UsableEnum;
 import com.guzi.sherly.common.model.PageResult;
 import com.guzi.sherly.common.model.Result;
 import com.guzi.sherly.service.TenantPackageService;
@@ -60,23 +65,16 @@ public class TenantPackageController {
         return Result.success(tenantPackageService.listAll(dto));
     }
 
-    @GetMapping("/list_menu")
-    @ApiOperation("租户套餐菜单列表")
-    public Result<List<Long>> listMenu(@RequestParam Long tenantPackageId) {
-        return Result.success(tenantPackageService.listMenu(tenantPackageId));
+    @GetMapping("/get_one")
+    @ApiOperation("租户套餐菜单详情")
+    public Result<TenantPackageVO> getOne(@RequestParam Long tenantPackageId) {
+        return Result.success(tenantPackageService.getOne(tenantPackageId));
     }
 
-    @PutMapping("update_menu")
-    @ApiOperation("租户套餐菜单更新")
-    public Result updateMenu(@RequestBody @Valid TenantPackageMenuUpdateDTO dto) {
-        tenantPackageService.updateMenu(dto);
-        return Result.success();
-    }
-
-    @PutMapping("/ban_one")
-    @ApiOperation(value = "租户套餐禁用/启用")
-    public Result banOne(@RequestParam Long tenantPackageId, @RequestParam Integer enable) {
-        tenantPackageService.banOne(tenantPackageId, enable);
+    @PutMapping("/usable")
+    @ApiOperation(value = "租户套餐可用性")
+    public Result usable(@RequestParam Long tenantPackageId, @RequestParam UsableEnum usable) {
+        tenantPackageService.usable(tenantPackageId, usable);
         return Result.success();
     }
 }

@@ -4,6 +4,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import javax.validation.constraints.NotBlank;
+import java.util.List;
 
 /**
  * @author 谷子毅
@@ -20,5 +21,9 @@ public class TenantPackageInsertDTO {
     /** 描述 */
     @ApiModelProperty(value = "描述")
     private String description;
+
+    /** 菜单ids */
+    @ApiModelProperty(value = "菜单ids")
+    private List<Long> menuIds;
 
 }

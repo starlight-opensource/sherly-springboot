@@ -7,6 +7,7 @@ import com.guzi.sherly.admin.user.dto.UserUpdateDTO;
 import com.guzi.sherly.admin.user.vo.UserPageVo;
 import com.guzi.sherly.admin.user.vo.UserSelectVO;
 import com.guzi.sherly.admin.user.vo.UserVo;
+import com.guzi.sherly.common.enums.UsableEnum;
 import com.guzi.sherly.common.model.PageResult;
 import com.guzi.sherly.common.model.Result;
 import com.guzi.sherly.service.UserService;
@@ -55,11 +56,11 @@ public class UserController {
         return Result.success(userService.getOne(userId));
     }
 
-    @PutMapping("/ban_one")
+    @PutMapping("/usable")
     @PreAuthorize("hasAnyAuthority('user:ban_one')")
     @ApiOperation(value = "用户禁用/启用")
-    public Result banOne(@RequestParam Long userId, @RequestParam String usable) {
-        userService.banOne(userId, usable);
+    public Result usable(@RequestParam Long userId, @RequestParam UsableEnum usable) {
+        userService.usable(userId, usable);
         return Result.success();
     }
 

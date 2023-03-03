@@ -7,6 +7,7 @@ import com.guzi.sherly.admin.tenant.dto.TenantPackagePageDTO;
 import com.guzi.sherly.admin.tenant.dto.TenantPackageSelectDTO;
 import com.guzi.sherly.admin.tenant.mapper.TenantPackageMapper;
 import com.guzi.sherly.admin.tenant.model.TenantPackageDO;
+import com.guzi.sherly.common.enums.UsableEnum;
 import com.guzi.sherly.modules.mybatisplus.service.SherlyServiceImpl;
 import com.guzi.sherly.modules.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
 import org.springframework.stereotype.Service;
@@ -32,9 +33,9 @@ public class TenantPackageDao extends SherlyServiceImpl<TenantPackageMapper, Ten
         return this.list(wrapper);
     }
 
-    public void banOne(Long tenantPackageId, Integer enable) {
+    public void usable(Long tenantPackageId, UsableEnum usable) {
         LambdaUpdateWrapper<TenantPackageDO> wrapper = new LambdaUpdateWrapper<>();
-        wrapper.set(TenantPackageDO::getUsable, enable)
+        wrapper.set(TenantPackageDO::getUsable, usable)
                 .eq(TenantPackageDO::getTenantPackageId, tenantPackageId);
         this.update(wrapper);
     }

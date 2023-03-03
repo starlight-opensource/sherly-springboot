@@ -18,7 +18,7 @@ public class TenantPackageMenuDao extends SherlyServiceImpl<TenantPackageMenuMap
      * 根据租户套餐id删除租户套餐菜单
      * @param tenantPackageId
      */
-    public void removeByMenuId(Long tenantPackageId) {
+    public void removeMenuById(Long tenantPackageId) {
         LambdaQueryWrapper<TenantPackageMenuDO> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(TenantPackageMenuDO::getTenantPackageId, tenantPackageId);
         this.remove(wrapper);
@@ -29,7 +29,7 @@ public class TenantPackageMenuDao extends SherlyServiceImpl<TenantPackageMenuMap
      * @param tenantPackageId
      * @return
      */
-    public List<TenantPackageMenuDO> getByTenantPackageId(Long tenantPackageId) {
+    public List<TenantPackageMenuDO> listByTenantPackageId(Long tenantPackageId) {
         LambdaQueryWrapper<TenantPackageMenuDO> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(TenantPackageMenuDO::getTenantPackageId, tenantPackageId);
         return this.list(wrapper);

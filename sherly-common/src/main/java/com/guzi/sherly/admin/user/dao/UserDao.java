@@ -8,6 +8,7 @@ import com.guzi.sherly.admin.user.dto.UserPageDTO;
 import com.guzi.sherly.admin.user.dto.UserSelectDTO;
 import com.guzi.sherly.admin.user.mapper.UserMapper;
 import com.guzi.sherly.admin.user.model.UserDO;
+import com.guzi.sherly.common.enums.UsableEnum;
 import com.guzi.sherly.modules.mybatisplus.service.SherlyServiceImpl;
 import com.guzi.sherly.modules.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
 import org.springframework.stereotype.Service;
@@ -55,9 +56,9 @@ public class UserDao extends SherlyServiceImpl<UserMapper, UserDO> {
      * @param userId
      * @param enable
      */
-    public void banOne(Long userId, String enable) {
+    public void usable(Long userId, UsableEnum usable) {
         LambdaUpdateWrapper<UserDO> wrapper = new LambdaUpdateWrapper<>();
-        wrapper.set(UserDO::getUsable, enable)
+        wrapper.set(UserDO::getUsable, usable)
                 .eq(UserDO::getUserId, userId);
         this.update(wrapper);
     }

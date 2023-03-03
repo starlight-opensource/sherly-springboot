@@ -22,6 +22,7 @@ import com.guzi.sherly.admin.user.model.UserRoleDO;
 import com.guzi.sherly.admin.user.vo.UserPageVo;
 import com.guzi.sherly.admin.user.vo.UserSelectVO;
 import com.guzi.sherly.admin.user.vo.UserVo;
+import com.guzi.sherly.common.enums.UsableEnum;
 import com.guzi.sherly.common.exception.BizException;
 import com.guzi.sherly.common.model.PageResult;
 import com.guzi.sherly.common.util.GlobalPropertiesUtil;
@@ -234,11 +235,11 @@ public class UserService {
      * 用户禁用/启用
      * @param userId
      */
-    public void banOne(Long userId, String usable) {
+    public void usable(Long userId, UsableEnum usable) {
         if (Objects.equals(userId, 1L)) {
             throw new BizException(BAN_USER_ERROR);
         }
-        userDao.banOne(userId, usable);
+        userDao.usable(userId, usable);
     }
 
     /**

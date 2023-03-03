@@ -14,7 +14,7 @@ import java.util.Date;
 public class TenantPackagePageVO {
     /** 租户套餐编号 */
     @ApiModelProperty("租户套餐编号")
-    private String tenantPackageId;
+    private Long tenantPackageId;
 
     /** 租户套餐名称 */
     @ApiModelProperty("租户套餐名称")
