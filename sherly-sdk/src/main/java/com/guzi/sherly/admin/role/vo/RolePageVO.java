@@ -1,6 +1,6 @@
 package com.guzi.sherly.admin.role.vo;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.util.Date;
@@ -12,18 +12,18 @@ import java.util.Date;
 @Data
 public class RolePageVO {
     /** 角色编号 */
-    @ApiModelProperty(value = "角色编号")
+    @Schema(description = "角色编号")
     private Long roleId;
 
     /** 角色名称 */
-    @ApiModelProperty(value = "角色名称")
+    @Schema(description = "角色名称")
     private String roleName;
 
     /** 描述 */
-    @ApiModelProperty(value = "描述")
+    @Schema(description = "描述")
     private String description;
 
     /** 创建时间 */
-    @ApiModelProperty(value = "创建时间")
+    @Schema(description = "创建时间")
     private Date createTime;
 }

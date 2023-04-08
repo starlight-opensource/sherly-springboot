@@ -1,6 +1,6 @@
 package com.guzi.sherly.modules.email.vo;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.util.Date;
@@ -12,30 +12,30 @@ import java.util.Date;
 @Data
 public class EmailConfigVO {
     /** 编号 */
-    @ApiModelProperty(value = "编号")
+    @Schema(description = "编号")
     private Integer id;
 
     /** 邮件服务器SMTP地址 */
-    @ApiModelProperty(value = "邮件服务器SMTP地址")
+    @Schema(description = "邮件服务器SMTP地址")
     private String host;
 
     /** 邮件服务器SMTP端口 */
-    @ApiModelProperty(value = "邮件服务器SMTP端口")
+    @Schema(description = "邮件服务器SMTP端口")
     private String port;
 
     /** 发件人名称 */
-    @ApiModelProperty(value = "发件人名称")
+    @Schema(description = "发件人名称")
     private String senderUser;
 
     /** 密码 */
-    @ApiModelProperty(value = "密码")
+    @Schema(description = "密码")
     private String password;
 
     /** 发件人邮箱 */
-    @ApiModelProperty(value = "发件人邮箱")
+    @Schema(description = "发件人邮箱")
     private String senderEmail;
 
     /** 创建时间 */
-    @ApiModelProperty(value = "创建时间")
+    @Schema(description = "创建时间")
     private Date createTime;
 }

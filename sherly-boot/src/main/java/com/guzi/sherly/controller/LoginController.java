@@ -6,8 +6,8 @@ import com.guzi.sherly.admin.login.vo.LoginVO;
 import com.guzi.sherly.common.model.Result;
 import com.guzi.sherly.modules.log.annotation.SherlyLog;
 import com.guzi.sherly.service.LoginService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -21,7 +21,7 @@ import java.util.List;
  * @date 2022/3/24
  */
 @RestController
-@Api(tags = "登录相关")
+@Tag(name = "登录相关")
 @RequestMapping("/api")
 @Validated
 public class LoginController {
@@ -30,14 +30,14 @@ public class LoginController {
     private LoginService loginService;
 
     @PostMapping("/login")
-    @ApiOperation("登录")
+    @Operation(summary = "登录")
     @SherlyLog(noRecord = true)
     public Result<LoginVO> login(@RequestBody @Valid LoginDTO dto, HttpServletRequest request) {
         return Result.success(loginService.login(dto, request));
     }
 
     @GetMapping("/logout")
-    @ApiOperation("登出")
+    @Operation(summary = "登出")
     @SherlyLog(noRecord = true)
     public Result logout() {
         loginService.logout();
@@ -45,21 +45,21 @@ public class LoginController {
     }
 
     @GetMapping("/available_list")
-    @ApiOperation("可用租户列表")
+    @Operation(summary = "可用租户列表")
     @SherlyLog(noRecord = true)
     public Result<List<LoginTenantVO>> availableList(@RequestParam String phone) {
         return Result.success(loginService.availableList(phone));
     }
 
     @PostMapping("/available_list_check")
-    @ApiOperation("可用租户列表")
+    @Operation(summary = "可用租户列表")
     @SherlyLog(noRecord = true)
     public Result<List<LoginTenantVO>> availableListCheck(@RequestBody LoginDTO dto) {
         return Result.success(loginService.availableListCheck(dto));
     }
 
     @PutMapping("/login_change")
-    @ApiOperation("切换登录租户")
+    @Operation(summary = "切换登录租户")
     public Result loginChange(@RequestParam String tenantCode, HttpServletRequest request) {
         loginService.loginChange(tenantCode, request);
         return Result.success();

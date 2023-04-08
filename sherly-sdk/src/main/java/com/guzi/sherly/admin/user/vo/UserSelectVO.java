@@ -1,7 +1,7 @@
 package com.guzi.sherly.admin.user.vo;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -12,18 +12,18 @@ import lombok.Data;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class UserSelectVO {
     /** 用户编号 */
-    @ApiModelProperty(value = "用户编号")
+    @Schema(description = "用户编号")
     private Long userId;
 
     /** 姓名 */
-    @ApiModelProperty(value = "姓名")
+    @Schema(description = "姓名")
     private String realName;
 
     /** 手机号 */
-    @ApiModelProperty(value = "手机号")
+    @Schema(description = "手机号")
     private String phone;
 
     /** 用户邮箱 */
-    @ApiModelProperty(value = "用户邮箱")
+    @Schema(description = "用户邮箱")
     private String email;
 }

@@ -1,6 +1,6 @@
 package com.guzi.sherly.admin.userself.vo;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.util.Date;
@@ -12,45 +12,45 @@ import java.util.Date;
 @Data
 public class UserOnlineSelectVO {
     /** 用户编号 */
-    @ApiModelProperty(value = "用户编号")
+    @Schema(description = "用户编号")
     private Long userId;
 
     /** 手机号 */
-    @ApiModelProperty(value = "手机号")
+    @Schema(description = "手机号")
     private String phone;
 
     /** 登录租户代码 */
-    @ApiModelProperty(value = "登录租户代码")
+    @Schema(description = "登录租户代码")
     private String loginTenantCode;
 
     /** 昵称 */
-    @ApiModelProperty(value = "昵称")
+    @Schema(description = "昵称")
     private String nickname;
 
     /** 姓名 */
-    @ApiModelProperty(value = "姓名")
+    @Schema(description = "姓名")
     private String realName;
 
-    @ApiModelProperty(value = "登录时间")
+    @Schema(description = "登录时间")
     private Date loginTime;
 
     /** 登录ip */
-    @ApiModelProperty(value = "登录ip")
+    @Schema(description = "登录ip")
     private String ip;
 
     /** 登录地址 */
-    @ApiModelProperty(value = "登录地址")
+    @Schema(description = "登录地址")
     private String address;
 
     /** 登录系统 */
-    @ApiModelProperty(value = "登录系统")
+    @Schema(description = "登录系统")
     private String os;
 
     /** 登录浏览器 */
-    @ApiModelProperty(value = "登录浏览器")
+    @Schema(description = "登录浏览器")
     private String browser;
 
     /** 会话编号 */
-    @ApiModelProperty(value = "会话编号")
+    @Schema(description = "会话编号")
     private String sessionId;
 }

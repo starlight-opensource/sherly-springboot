@@ -1,6 +1,6 @@
 package com.guzi.sherly.admin.tenant.vo;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -10,10 +10,10 @@ import lombok.Data;
 @Data
 public class TenantPackageSelectVO {
     /** 租户套餐编号 */
-    @ApiModelProperty("租户套餐编号")
+    @Schema(description = "租户套餐编号")
     private Long tenantPackageId;
 
     /** 租户套餐名称 */
-    @ApiModelProperty("租户套餐名称")
+    @Schema(description = "租户套餐名称")
     private String tenantPackageName;
 }

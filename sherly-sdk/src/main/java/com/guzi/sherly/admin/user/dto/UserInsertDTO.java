@@ -1,7 +1,7 @@
 package com.guzi.sherly.admin.user.dto;
 
 import com.guzi.sherly.admin.user.enums.GenderEnum;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import javax.validation.constraints.NotBlank;
@@ -16,26 +16,26 @@ import java.util.List;
 public class UserInsertDTO {
 
     /** 姓名 */
-    @ApiModelProperty(value = "姓名" , required = true)
+    @Schema(description = "姓名" )
     @NotBlank
     private String realName;
 
     /** 手机号 */
-    @ApiModelProperty(value = "手机号", required = true)
+    @Schema(description = "手机号")
     @NotBlank
     private String phone;
 
     /** 性别 */
-    @ApiModelProperty(value = "性别", required = true)
+    @Schema(description = "性别")
     @NotNull
     private GenderEnum gender;
 
     /** 部门编号 */
-    @ApiModelProperty(value = "部门编号")
+    @Schema(description = "部门编号")
     private Long departmentId;
 
     /** 角色ids */
-    @ApiModelProperty(value = "角色ids")
+    @Schema(description = "角色ids")
     private List<Long> roleIds;
 
 

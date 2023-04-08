@@ -1,7 +1,7 @@
 package com.guzi.sherly.admin.tenant.dto;
 
 import cn.hutool.core.date.DatePattern;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -16,33 +16,33 @@ import java.util.Date;
 @Data
 public class TenantInsertDTO {
     /** 租户代码 */
-    @ApiModelProperty(value = "租户代码", required = true)
+    @Schema(description = "租户代码")
     @NotBlank
     private String tenantCode;
 
     /** 租户名称 */
-    @ApiModelProperty(value = "租户名称", required = true)
+    @Schema(description = "租户名称")
     @NotBlank
     private String tenantName;
 
     /** 联系人 */
-    @ApiModelProperty(value = "联系人", required = true)
+    @Schema(description = "联系人")
     @NotBlank
     private String contactUser;
 
     /** 联系电话 */
-    @ApiModelProperty(value = "联系电话", required = true)
+    @Schema(description = "联系电话")
     @NotBlank
     private String contactPhone;
 
     /** 过期时间 */
-    @ApiModelProperty(value = "过期时间", required = true)
+    @Schema(description = "过期时间")
     @NotNull
     @DateTimeFormat(pattern = DatePattern.NORM_DATETIME_PATTERN)
     private Date expireTime;
 
     /** 用户上限 */
-    @ApiModelProperty(value = "用户上限", required = true)
+    @Schema(description = "用户上限")
     @NotNull
     private Long userLimit;
 }

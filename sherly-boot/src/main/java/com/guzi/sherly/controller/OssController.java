@@ -6,8 +6,8 @@ import com.guzi.sherly.common.model.Result;
 import com.guzi.sherly.manager.OssManager;
 import com.guzi.sherly.modules.oss.dto.OssFilePageDTO;
 import com.guzi.sherly.modules.oss.vo.OssFilePageVO;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.MediaType;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
@@ -25,7 +25,7 @@ import java.net.URLEncoder;
  */
 @RestController
 @RequestMapping("/api/oss")
-@Api(tags = "对象存储相关")
+@Tag(name = "对象存储相关")
 @Validated
 public class OssController {
 
@@ -34,27 +34,27 @@ public class OssController {
 
     @GetMapping("/list_page")
     @PreAuthorize("hasAnyAuthority('oss:list_page')")
-    @ApiOperation("文件分页")
+    @Operation(summary = "文件分页")
     public Result<PageResult<OssFilePageVO>> listPage(OssFilePageDTO dto) {
         return Result.success(ossManager.listPage(dto));
     }
 
     @PostMapping("/upload_one")
     @PreAuthorize("hasAnyAuthority('oss:upload_one')")
-    @ApiOperation("文件上传")
+    @Operation(summary = "文件上传")
     public Result<String> uploadOne(@RequestParam MultipartFile file) {
         return Result.success(ossManager.uploadOne(file, null));
     }
 
     @GetMapping("/direct_upload_one")
-    @ApiOperation("文件直传")
+    @Operation(summary = "文件直传")
     public Result<String> directUploadOne(@RequestParam String fileName) {
         return Result.success(ossManager.directUploadOne(fileName));
     }
 
     @GetMapping("/download_one")
     @PreAuthorize("hasAnyAuthority('oss:download_one')")
-    @ApiOperation("文件下载")
+    @Operation(summary = "文件下载")
     public void downloadOne(HttpServletResponse response, @RequestParam String path) throws IOException {
         byte[] fileBytes = ossManager.downloadOne(path);
         response.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(path, "UTF-8"));
@@ -64,14 +64,14 @@ public class OssController {
 
     @GetMapping("/access_url")
     @PreAuthorize("hasAnyAuthority('oss:access_url')")
-    @ApiOperation("文件链接")
+    @Operation(summary = "文件链接")
     public Result<String> accessUrl(@RequestParam String path) {
         return Result.success(ossManager.accessUrl(path));
     }
 
     @DeleteMapping("/remove_one")
     @PreAuthorize("hasAnyAuthority('oss:remove_one')")
-    @ApiOperation("文件删除")
+    @Operation(summary = "文件删除")
     public Result removeOne(@RequestParam Long fileId) {
         ossManager.removeOne(fileId);
         return Result.success();

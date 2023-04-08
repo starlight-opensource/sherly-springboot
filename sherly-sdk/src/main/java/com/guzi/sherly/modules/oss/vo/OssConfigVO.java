@@ -1,6 +1,6 @@
 package com.guzi.sherly.modules.oss.vo;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.util.Map;
@@ -12,22 +12,22 @@ import java.util.Map;
 @Data
 public class OssConfigVO {
     /** 配置编号 */
-    @ApiModelProperty(value = "配置编号")
+    @Schema(description = "配置编号")
     private Long configId;
 
     /** 配置名称 */
-    @ApiModelProperty(value = "配置名称")
+    @Schema(description = "配置名称")
     private String configName;
 
     /** 存储方式[enum] */
-    @ApiModelProperty(value = "存储方式[enum]")
+    @Schema(description = "存储方式[enum]")
     private Integer type;
 
     /** 描述 */
-    @ApiModelProperty(value = "描述")
+    @Schema(description = "描述")
     private String description;
 
     /** 具体配置 */
-    @ApiModelProperty(value = "具体配置")
+    @Schema(description = "具体配置")
     private Map<String, Object> config;
 }

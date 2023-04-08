@@ -1,6 +1,6 @@
 package com.guzi.sherly.modules.email.dto;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import javax.validation.constraints.NotBlank;
@@ -14,17 +14,17 @@ import java.util.List;
 @Data
 public class EmailSendDTO {
     /** 收件人邮箱 */
-    @ApiModelProperty(value = "收件人邮箱", required = true)
+    @Schema(description = "收件人邮箱")
     @NotEmpty
     private List<String> tos;
 
     /** 主题 */
-    @ApiModelProperty(value = "主题", required = true)
+    @Schema(description = "主题")
     @NotBlank
     private String subject;
 
     /** 正文 */
-    @ApiModelProperty(value = "正文", required = true)
+    @Schema(description = "正文")
     @NotBlank
     private String content;
 }

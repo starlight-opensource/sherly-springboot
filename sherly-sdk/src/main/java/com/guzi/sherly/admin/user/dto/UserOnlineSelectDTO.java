@@ -1,6 +1,6 @@
 package com.guzi.sherly.admin.user.dto;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -11,6 +11,6 @@ import lombok.Data;
 public class UserOnlineSelectDTO {
 
     /** 手机号 */
-    @ApiModelProperty(value = "手机号")
+    @Schema(description = "手机号")
     private String phone;
 }

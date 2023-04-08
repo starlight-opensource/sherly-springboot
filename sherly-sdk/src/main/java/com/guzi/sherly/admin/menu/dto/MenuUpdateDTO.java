@@ -1,7 +1,7 @@
 package com.guzi.sherly.admin.menu.dto;
 
 import com.guzi.sherly.admin.menu.enums.MenuTypeEnum;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import javax.validation.constraints.NotBlank;
@@ -15,39 +15,39 @@ import javax.validation.constraints.NotNull;
 public class MenuUpdateDTO {
 
     /** 菜单编号 */
-    @ApiModelProperty(value = "菜单编号", required = true)
+    @Schema(description = "菜单编号")
     @NotNull
     private Long menuId;
 
     /** 菜单名称 */
-    @ApiModelProperty(value = "菜单名称", required = true)
+    @Schema(description = "菜单名称")
     @NotBlank
     private String menuName;
 
     /** 菜单类型 */
-    @ApiModelProperty(value = "菜单类型", required = true)
+    @Schema(description = "菜单类型")
     @NotNull
     private MenuTypeEnum menuType;
 
     /** 权限 */
-    @ApiModelProperty(value = "权限")
+    @Schema(description = "权限")
     private String permission;
 
     /** 父菜单编号 */
-    @ApiModelProperty(value = "父菜单编号", required = true)
+    @Schema(description = "父菜单编号")
     @NotNull
     private Long parentId;
 
     /** 菜单路径  */
-    @ApiModelProperty(value = "菜单路径")
+    @Schema(description = "菜单路径")
     private String path;
 
     /** 菜单图标 */
-    @ApiModelProperty(value = "菜单图标")
+    @Schema(description = "菜单图标")
     private String icon;
 
     /** 排序 */
-    @ApiModelProperty(value = "排序", required = true)
+    @Schema(description = "排序")
     @NotNull
     private Integer sort;
 }

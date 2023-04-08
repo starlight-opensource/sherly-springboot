@@ -3,7 +3,7 @@ package com.guzi.sherly.modules.log.dto;
 import cn.hutool.core.date.DatePattern;
 import com.guzi.sherly.common.enums.LogTypeEnum;
 import com.guzi.sherly.common.model.PageQuery;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -19,40 +19,40 @@ import java.util.List;
 @EqualsAndHashCode(callSuper = true)
 public class OperationLogPageDTO extends PageQuery {
     /** 日志类型 */
-    @ApiModelProperty(value = "日志类型")
+    @Schema(description = "日志类型")
     private LogTypeEnum type;
 
     /** 用户ids */
-    @ApiModelProperty(value = "用户ids")
+    @Schema(description = "用户ids")
     private List<Long> userIds;
 
     /** 姓名 */
-    @ApiModelProperty(value = "姓名")
+    @Schema(description = "姓名")
     private String realName;
 
     /** 请求方式 */
-    @ApiModelProperty(value = "请求方式")
+    @Schema(description = "请求方式")
     private String requestMethod;
 
     /** 请求uri */
-    @ApiModelProperty(value = "请求uri")
+    @Schema(description = "请求uri")
     private String uri;
 
     /** 开始耗时 */
-    @ApiModelProperty(value = "开始耗时")
+    @Schema(description = "开始耗时")
     private Long beginDuration;
 
     /** 结束耗时 */
-    @ApiModelProperty(value = "结束耗时")
+    @Schema(description = "结束耗时")
     private Long endDuration;
 
     /** 开始时间 */
-    @ApiModelProperty(value = "开始时间")
+    @Schema(description = "开始时间")
     @DateTimeFormat(pattern = DatePattern.NORM_DATETIME_PATTERN)
     private Date beginTime;
 
     /** 结束时间 */
-    @ApiModelProperty(value = "结束时间")
+    @Schema(description = "结束时间")
     @DateTimeFormat(pattern = DatePattern.NORM_DATETIME_PATTERN)
     private Date endTime;
 }

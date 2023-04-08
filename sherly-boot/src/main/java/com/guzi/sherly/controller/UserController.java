@@ -11,8 +11,8 @@ import com.guzi.sherly.common.enums.UsableEnum;
 import com.guzi.sherly.common.model.PageResult;
 import com.guzi.sherly.common.model.Result;
 import com.guzi.sherly.service.UserService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -28,7 +28,7 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/api/user")
-@Api(tags = "用户相关")
+@Tag(name = "用户相关")
 @Validated
 public class UserController {
 
@@ -37,28 +37,28 @@ public class UserController {
 
     @GetMapping("/list_page")
     @PreAuthorize("hasAnyAuthority('user:list_page')")
-    @ApiOperation(value = "用户分页")
+    @Operation(summary = "用户分页")
     public Result<PageResult<UserPageVo>> listPage(UserPageDTO dto) {
         return Result.success(userService.listPage(dto));
     }
 
     @GetMapping("/list_export")
     @PreAuthorize("hasAnyAuthority('user:list_export')")
-    @ApiOperation(value = "用户导出", produces = "application/octet-stream")
+    @Operation(summary = "用户导出")
     public void listExport(HttpServletResponse response) {
         userService.listExport(response);
     }
 
     @GetMapping("/get_one")
     @PreAuthorize("hasAnyAuthority('user:get_one')")
-    @ApiOperation(value = "用户详情")
+    @Operation(summary = "用户详情")
     public Result<UserVo> getOne(@RequestParam Long userId) {
         return Result.success(userService.getOne(userId));
     }
 
     @PutMapping("/usable")
     @PreAuthorize("hasAnyAuthority('user:ban_one')")
-    @ApiOperation(value = "用户禁用/启用")
+    @Operation(summary = "用户禁用/启用")
     public Result usable(@RequestParam Long userId, @RequestParam UsableEnum usable) {
         userService.usable(userId, usable);
         return Result.success();
@@ -66,7 +66,7 @@ public class UserController {
 
     @PostMapping("/save_one")
     @PreAuthorize("hasAnyAuthority('user:save_one')")
-    @ApiOperation(value = "用户新增")
+    @Operation(summary = "用户新增")
     public Result saveOne(@RequestBody @Valid UserInsertDTO dto) {
         userService.saveOne(dto);
         return Result.success();
@@ -74,7 +74,7 @@ public class UserController {
 
     @PutMapping("/update_one")
     @PreAuthorize("hasAnyAuthority('user:update_one')")
-    @ApiOperation("用户更新")
+    @Operation(summary = "用户更新")
     public Result updateOne(@RequestBody @Valid UserUpdateDTO dto) {
         userService.updateOne(dto);
         return Result.success();
@@ -82,14 +82,14 @@ public class UserController {
 
     @DeleteMapping("/remove_one")
     @PreAuthorize("hasAnyAuthority('user:remove_one')")
-    @ApiOperation("用户删除")
+    @Operation(summary = "用户删除")
     public Result removeOne(@RequestParam Long userId) {
         userService.removeOne(userId);
         return Result.success();
     }
 
     @GetMapping("/list_all")
-    @ApiOperation("用户查询")
+    @Operation(summary = "用户查询")
     public Result<List<UserSelectVO>> listAll(UserSelectDTO dto) {
         return Result.success(userService.listAll(dto));
     }

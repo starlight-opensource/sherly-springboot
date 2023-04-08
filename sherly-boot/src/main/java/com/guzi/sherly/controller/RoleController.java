@@ -10,8 +10,8 @@ import com.guzi.sherly.admin.role.vo.RoleVO;
 import com.guzi.sherly.common.model.PageResult;
 import com.guzi.sherly.common.model.Result;
 import com.guzi.sherly.service.RoleService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -26,7 +26,7 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/api/role")
-@Api(tags = "角色相关")
+@Tag(name = "角色相关")
 @Validated
 public class RoleController {
 
@@ -35,21 +35,21 @@ public class RoleController {
 
     @GetMapping("/list_page")
     @PreAuthorize("hasAnyAuthority('role:list_page')")
-    @ApiOperation("角色分页")
+    @Operation(summary = "角色分页")
     public Result<PageResult<RolePageVO>> list(RolePageDTO dto) {
         return Result.success(roleService.listPage(dto));
     }
 
     @GetMapping("/get_one")
     @PreAuthorize("hasAnyAuthority('role:get_one')")
-    @ApiOperation("角色详情")
+    @Operation(summary = "角色详情")
     public Result<RoleVO> getOne(@RequestParam Long roleId) {
         return Result.success(roleService.getOne(roleId));
     }
 
     @PostMapping("/save_one")
     @PreAuthorize("hasAnyAuthority('role:save_one')")
-    @ApiOperation("角色新增")
+    @Operation(summary = "角色新增")
     public Result saveOne(@RequestBody @Valid RoleInsertDTO dto) {
         roleService.saveOne(dto);
         return Result.success();
@@ -57,7 +57,7 @@ public class RoleController {
 
     @PutMapping("/update_one")
     @PreAuthorize("hasAnyAuthority('role:update_one')")
-    @ApiOperation("角色更新")
+    @Operation(summary = "角色更新")
     public Result updateOne(@RequestBody @Valid RoleUpdateDTO dto) {
         roleService.updateOne(dto);
         return Result.success();
@@ -65,14 +65,14 @@ public class RoleController {
 
     @DeleteMapping("/remove_one")
     @PreAuthorize("hasAnyAuthority('role:remove_one')")
-    @ApiOperation("角色删除")
+    @Operation(summary = "角色删除")
     public Result removeOne(@RequestParam Long roleId) {
         roleService.removeOne(roleId);
         return Result.success();
     }
 
     @GetMapping("/list_all")
-    @ApiOperation("角色查询")
+    @Operation(summary = "角色查询")
     public Result<List<RoleSelectVO>> listAll(RoleSelectDTO dto) {
         return Result.success(roleService.listAll(dto));
     }

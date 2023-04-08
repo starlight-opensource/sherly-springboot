@@ -1,7 +1,7 @@
 package com.guzi.sherly.modules.quartz.dto;
 
 import com.guzi.sherly.common.model.PageQuery;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -13,6 +13,6 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode(callSuper = true)
 public class ScheduleTaskLogPageDTO extends PageQuery {
     /** 定时任务编号 */
-    @ApiModelProperty(value = "定时任务编号")
+    @Schema(description = "定时任务编号")
     private Integer scheduleTaskId;
 }

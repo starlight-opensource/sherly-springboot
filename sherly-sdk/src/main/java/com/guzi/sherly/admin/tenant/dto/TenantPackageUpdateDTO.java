@@ -1,6 +1,6 @@
 package com.guzi.sherly.admin.tenant.dto;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import javax.validation.constraints.NotBlank;
@@ -14,20 +14,20 @@ import java.util.List;
 @Data
 public class TenantPackageUpdateDTO {
     /** 租户套餐编号 */
-    @ApiModelProperty(value = "租户套餐编号")
+    @Schema(description = "租户套餐编号")
     @NotNull
     private Long tenantPackageId;
 
     /** 租户套餐名称 */
-    @ApiModelProperty(value = "租户套餐名称")
+    @Schema(description = "租户套餐名称")
     @NotBlank
     private String tenantPackageName;
 
     /** 描述 */
-    @ApiModelProperty(value = "描述")
+    @Schema(description = "描述")
     private String description;
 
     /** 菜单ids */
-    @ApiModelProperty(value = "菜单ids")
+    @Schema(description = "菜单ids")
     private List<Long> menuIds;
 }

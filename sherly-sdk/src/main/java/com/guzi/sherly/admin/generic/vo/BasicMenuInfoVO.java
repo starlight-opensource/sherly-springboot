@@ -1,6 +1,6 @@
 package com.guzi.sherly.admin.generic.vo;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.util.List;
@@ -12,22 +12,22 @@ import java.util.List;
 @Data
 public class BasicMenuInfoVO {
     /** 菜单编号 */
-    @ApiModelProperty(value = "菜单编号")
+    @Schema(description = "菜单编号")
     private Long menuId;
 
     /** 菜单名称 */
-    @ApiModelProperty(value = "菜单名称")
+    @Schema(description = "菜单名称")
     private String menuName;
 
     /** 菜单路径 */
-    @ApiModelProperty(value = "菜单路径")
+    @Schema(description = "菜单路径")
     private String path;
 
     /** 菜单图标 */
-    @ApiModelProperty(value = "菜单图标")
+    @Schema(description = "菜单图标")
     private String icon;
 
     /** 子菜单列表 */
-    @ApiModelProperty(value = "子菜单列表")
+    @Schema(description = "子菜单列表")
     private List<BasicMenuInfoVO> children;
 }

@@ -1,6 +1,6 @@
 package com.guzi.sherly.admin.role.vo;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -11,11 +11,11 @@ import lombok.Data;
 public class RoleSelectVO {
 
     /** 角色编号 */
-    @ApiModelProperty(value = "角色编号")
+    @Schema(description = "角色编号")
     private Long roleId;
 
     /** 角色名称 */
-    @ApiModelProperty(value = "角色名称")
+    @Schema(description = "角色名称")
     private String roleName;
 
 }

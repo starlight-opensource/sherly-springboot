@@ -8,8 +8,8 @@ import com.guzi.sherly.admin.tenant.vo.TenantPageVO;
 import com.guzi.sherly.common.model.PageResult;
 import com.guzi.sherly.common.model.Result;
 import com.guzi.sherly.service.TenantService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -25,7 +25,7 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/api/tenant")
-@Api(tags = "租户相关")
+@Tag(name = "租户相关")
 @Validated
 public class TenantController {
 
@@ -34,7 +34,7 @@ public class TenantController {
 
     @GetMapping("/list_page")
     @PreAuthorize("hasAnyAuthority('tenant:list_page')")
-    @ApiOperation("租户分页")
+    @Operation(summary = "租户分页")
     public Result<PageResult<TenantPageVO>> listPage(TenantPageDTO dto) {
         return Result.success(tenantService.listPage(dto));
     }
@@ -42,7 +42,7 @@ public class TenantController {
 
     @PostMapping("/save_one")
     @PreAuthorize("hasAnyAuthority('tenant:save_one')")
-    @ApiOperation("租户新增")
+    @Operation(summary = "租户新增")
     public Result saveOne(@RequestBody @Valid TenantInsertDTO dto) {
         tenantService.saveOne(dto);
         return Result.success();
@@ -50,7 +50,7 @@ public class TenantController {
 
     @PutMapping("/update_one")
     @PreAuthorize("hasAnyAuthority('tenant:update_one')")
-    @ApiOperation("租户更新")
+    @Operation(summary = "租户更新")
     public Result updateOne(@RequestBody @Valid TenantUpdateDTO dto) {
         tenantService.updateOne(dto);
         return Result.success();
@@ -58,7 +58,7 @@ public class TenantController {
 
     @DeleteMapping("/remove_one")
     @PreAuthorize("hasAnyAuthority('tenant:remove_one')")
-    @ApiOperation("租户删除")
+    @Operation(summary = "租户删除")
     public Result removeOne(@RequestParam Long tenantId) {
         tenantService.removeOne(tenantId);
         return Result.success();
@@ -66,7 +66,7 @@ public class TenantController {
 
     @PutMapping("/update_menu")
     @PreAuthorize("hasAnyAuthority('tenant:update_menu')")
-    @ApiOperation("租户菜单更新")
+    @Operation(summary = "租户菜单更新")
     public Result updateMenu(@RequestBody @Valid TenantMenuUpdateDTO dto) {
         tenantService.updateMenu(dto);
         return Result.success();
@@ -74,13 +74,13 @@ public class TenantController {
 
     @GetMapping("/list_menu")
     @PreAuthorize("hasAnyAuthority('tenant:list_menu')")
-    @ApiOperation("租户菜单列表")
+    @Operation(summary = "租户菜单列表")
     public Result<List<Long>> listMenu(@RequestParam Long tenantId) {
         return Result.success(tenantService.listMenu(tenantId));
     }
 
     @GetMapping("/list_export")
-    @ApiOperation(value = "租户导出", produces = "application/octet-stream")
+    @Operation(summary = "租户导出")
     public void listExport(HttpServletResponse response) {
         tenantService.listExport(response);
     }

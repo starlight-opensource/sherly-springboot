@@ -90,8 +90,8 @@
    ```
 #### 【7】knife4j文档
 1. 所有VO / DTO都需要加**行形式**文档注释和@ApiModelProperty注解。
-2. 所有Controller类上需要加@Api(tags = "xxx")注解
-3. 所有Controller方法需要加@ApiOperation("xxx")注解
+2. 所有Controller类上需要加@Tag(name = "xxx")注解
+3. 所有Controller方法需要加@Operation(summary = "xxx")注解
 4. 如果Result中data有数据，Controller方法中返回值必须写完整的类型。如 Result<List<UserVO>>。
 #### 【8】mybatis-plus
 1. 因为加了mybatis-plus逻辑删除。所有逻辑删除不要使用update更新，而是直接删除。另外逻辑删除字段需要加注解@TableLogic

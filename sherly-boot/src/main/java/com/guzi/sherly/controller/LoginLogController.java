@@ -5,8 +5,8 @@ import com.guzi.sherly.common.model.Result;
 import com.guzi.sherly.manager.LoginLogManager;
 import com.guzi.sherly.modules.log.dto.LoginLogPageDTO;
 import com.guzi.sherly.modules.log.vo.LoginLogPageVO;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -22,7 +22,7 @@ import javax.annotation.Resource;
  */
 @RestController
 @RequestMapping("/api/login_log")
-@Api(tags = "登陆日志相关")
+@Tag(name = "登陆日志相关")
 @Validated
 public class LoginLogController {
 
@@ -31,14 +31,14 @@ public class LoginLogController {
 
     @GetMapping("/list_page")
     @PreAuthorize("hasAnyAuthority('login_log:list_page')")
-    @ApiOperation("登录日志分页")
+    @Operation(summary = "登录日志分页")
     public Result<PageResult<LoginLogPageVO>> listPage(LoginLogPageDTO dto) {
         return Result.success(loginLogManager.listPage(dto));
     }
 
     @DeleteMapping("/remove_all")
     @PreAuthorize("hasAnyAuthority('login_log:remove_all')")
-    @ApiOperation("登录日志清空")
+    @Operation(summary = "登录日志清空")
     public Result removeAll() {
         loginLogManager.removeAll();
         return Result.success();

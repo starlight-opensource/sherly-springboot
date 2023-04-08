@@ -1,6 +1,6 @@
 package com.guzi.sherly.admin.tenant.dto;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import javax.validation.constraints.NotNull;
@@ -13,17 +13,17 @@ import java.util.Date;
 @Data
 public class TenantUpdateDTO {
     /** 租户编号 */
-    @ApiModelProperty(value = "租户编号", required = true)
+    @Schema(description = "租户编号")
     @NotNull
     private Long tenantId;
 
     /** 过期时间 */
-    @ApiModelProperty(value = "过期时间", required = true)
+    @Schema(description = "过期时间")
     @NotNull
     private Date expireTime;
 
     /** 用户上限 */
-    @ApiModelProperty(value = "用户上限", required = true)
+    @Schema(description = "用户上限")
     @NotNull
     private Long userLimit;
 }

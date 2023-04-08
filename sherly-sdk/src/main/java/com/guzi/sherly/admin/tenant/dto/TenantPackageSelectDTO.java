@@ -1,7 +1,7 @@
 package com.guzi.sherly.admin.tenant.dto;
 
 import com.guzi.sherly.common.enums.UsableEnum;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -11,6 +11,6 @@ import lombok.Data;
 @Data
 public class TenantPackageSelectDTO {
     /** 可用性 */
-    @ApiModelProperty(value = "可用性")
+    @Schema(description = "可用性")
     private UsableEnum usable;
 }

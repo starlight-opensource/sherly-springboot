@@ -2,7 +2,7 @@ package com.guzi.sherly.admin.user.vo;
 
 import com.guzi.sherly.admin.user.enums.GenderEnum;
 import com.guzi.sherly.common.enums.UsableEnum;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.util.Date;
@@ -14,42 +14,42 @@ import java.util.Date;
 @Data
 public class UserPageVo {
     /** 用户编号 */
-    @ApiModelProperty(value = "用户编号")
+    @Schema(description = "用户编号")
     private Long userId;
 
     /** 昵称 */
-    @ApiModelProperty(value = "昵称")
+    @Schema(description = "昵称")
     private String nickname;
 
     /** 姓名 */
-    @ApiModelProperty(value = "姓名")
+    @Schema(description = "姓名")
     private String realName;
 
     /** 手机号 */
-    @ApiModelProperty(value = "手机号")
+    @Schema(description = "手机号")
     private String phone;
 
     /** 用户邮箱 */
-    @ApiModelProperty(value = "用户邮箱")
+    @Schema(description = "用户邮箱")
     private String email;
 
     /** 性别 */
-    @ApiModelProperty(value = "性别")
+    @Schema(description = "性别")
     private GenderEnum gender;
 
     /** 部门名称 */
-    @ApiModelProperty(value = "部门名称")
+    @Schema(description = "部门名称")
     private String departmentName;
 
     /** 部门编号 */
-    @ApiModelProperty(value = "部门编号")
+    @Schema(description = "部门编号")
     private Long departmentId;
 
     /** 可用性 */
-    @ApiModelProperty(value = "可用性")
+    @Schema(description = "可用性")
     private UsableEnum usable;
 
     /** 创建时间 */
-    @ApiModelProperty(value = "创建时间")
+    @Schema(description = "创建时间")
     private Date createTime;
 }

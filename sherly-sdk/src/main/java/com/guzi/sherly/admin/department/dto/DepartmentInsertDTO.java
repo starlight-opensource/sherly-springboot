@@ -1,6 +1,6 @@
 package com.guzi.sherly.admin.department.dto;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import javax.validation.constraints.NotBlank;
@@ -13,21 +13,21 @@ import javax.validation.constraints.NotNull;
 @Data
 public class DepartmentInsertDTO {
     /** 部门名称 */
-    @ApiModelProperty(value = "部门名称", required = true)
+    @Schema(description = "部门名称")
     @NotBlank
     private String departmentName;
 
     /** 描述 */
-    @ApiModelProperty(value = "描述")
+    @Schema(description = "描述")
     private String description;
 
     /** 父部门编号 */
-    @ApiModelProperty(value = "父部门编号", required = true)
+    @Schema(description = "父部门编号")
     @NotNull
     private Long parentId;
 
     /** 排序 */
-    @ApiModelProperty(value = "排序", required = true)
+    @Schema(description = "排序")
     @NotNull
     private Integer sort;
 }

@@ -4,7 +4,7 @@ import cn.hutool.core.date.DatePattern;
 import com.guzi.sherly.common.model.PageQuery;
 import com.guzi.sherly.modules.log.enums.LoginResultEnum;
 import com.guzi.sherly.modules.log.enums.LoginTypeEnum;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -20,24 +20,24 @@ import java.util.Date;
 public class LoginLogPageDTO extends PageQuery {
 
     /** 登录账号 */
-    @ApiModelProperty(value = "登录账号")
+    @Schema(description = "登录账号")
     private String username;
 
     /** 登录方式 */
-    @ApiModelProperty(value = "登录方式")
+    @Schema(description = "登录方式")
     private LoginTypeEnum type;
 
     /** 登录结果 */
-    @ApiModelProperty(value = "登录结果")
+    @Schema(description = "登录结果")
     private LoginResultEnum result;
 
     /** 开始时间 */
-    @ApiModelProperty(value = "开始时间")
+    @Schema(description = "开始时间")
     @DateTimeFormat(pattern = DatePattern.NORM_DATETIME_PATTERN)
     private Date beginTime;
 
     /** 结束时间 */
-    @ApiModelProperty(value = "结束时间")
+    @Schema(description = "结束时间")
     @DateTimeFormat(pattern = DatePattern.NORM_DATETIME_PATTERN)
     private Date endTime;
 }

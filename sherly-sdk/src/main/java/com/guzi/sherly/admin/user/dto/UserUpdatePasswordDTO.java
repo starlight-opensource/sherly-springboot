@@ -1,6 +1,6 @@
 package com.guzi.sherly.admin.user.dto;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import javax.validation.constraints.NotBlank;
@@ -12,12 +12,12 @@ import javax.validation.constraints.NotBlank;
 @Data
 public class UserUpdatePasswordDTO {
     /** 旧密码 */
-    @ApiModelProperty(value = "旧密码", required = true)
+    @Schema(description = "旧密码")
     @NotBlank
     private String oldPassword;
 
     /** 新密码 */
-    @ApiModelProperty(value = "新密码", required = true)
+    @Schema(description = "新密码")
     @NotBlank
     private String newPassword;
 }

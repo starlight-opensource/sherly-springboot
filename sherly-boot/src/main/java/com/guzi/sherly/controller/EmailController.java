@@ -5,8 +5,8 @@ import com.guzi.sherly.manager.EmailManager;
 import com.guzi.sherly.modules.email.dto.EmailConfigDTO;
 import com.guzi.sherly.modules.email.dto.EmailSendDTO;
 import com.guzi.sherly.modules.email.vo.EmailConfigVO;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -20,7 +20,7 @@ import javax.validation.Valid;
  */
 @RestController
 @RequestMapping("/api/email")
-@Api(tags = "邮件相关")
+@Tag(name = "邮件相关")
 @Validated
 public class EmailController {
 
@@ -29,14 +29,14 @@ public class EmailController {
 
     @GetMapping("/get_one")
     @PreAuthorize("hasAnyAuthority('email:get_one')")
-    @ApiOperation("邮件配置详情")
+    @Operation(summary = "邮件配置详情")
     public Result<EmailConfigVO> getOne() {
         return Result.success(emailManager.getOne());
     }
 
     @PostMapping("/save_or_update")
     @PreAuthorize("hasAnyAuthority('email:save_or_update')")
-    @ApiOperation("邮件配置保存或修改")
+    @Operation(summary = "邮件配置保存或修改")
     public Result saveOrUpdateOne(@RequestBody @Valid EmailConfigDTO dto) {
         emailManager.saveOrUpdate(dto);
         return Result.success();
@@ -44,7 +44,7 @@ public class EmailController {
 
     @PostMapping("/send")
     @PreAuthorize("hasAnyAuthority('email:send')")
-    @ApiOperation("邮件发送")
+    @Operation(summary = "邮件发送")
     public Result send(@RequestBody @Valid EmailSendDTO dto) {
         emailManager.send(dto);
         return Result.success();

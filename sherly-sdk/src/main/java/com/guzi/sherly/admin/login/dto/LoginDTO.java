@@ -1,6 +1,6 @@
 package com.guzi.sherly.admin.login.dto;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import javax.validation.constraints.NotBlank;
@@ -13,16 +13,16 @@ import javax.validation.constraints.NotBlank;
 public class LoginDTO {
 
     /** 手机号 */
-    @ApiModelProperty(value = "手机号", required = true)
+    @Schema(description = "手机号")
     @NotBlank
     private String phone;
 
     /** 密码 */
-    @ApiModelProperty(value = "密码", required = true)
+    @Schema(description = "密码")
     @NotBlank
     private String password;
 
     /** 租户代码 */
-    @ApiModelProperty(value = "租户代码")
+    @Schema(description = "租户代码")
     private String tenantCode;
 }

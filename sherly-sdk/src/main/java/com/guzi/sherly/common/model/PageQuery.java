@@ -1,6 +1,6 @@
 package com.guzi.sherly.common.model;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -11,10 +11,10 @@ import lombok.Data;
 @Data
 public class PageQuery {
     /** 当前页 */
-    @ApiModelProperty(value = "当前页")
+    @Schema(description = "当前页")
     private Integer current = 0;
 
     /** 页大小 */
-    @ApiModelProperty(value = "页大小")
+    @Schema(description = "页大小")
     private Integer size = 10;
 }

@@ -1,6 +1,6 @@
 package com.guzi.sherly.admin.role.dto;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -10,6 +10,6 @@ import lombok.Data;
 @Data
 public class RoleSelectDTO {
     /** 角色编号 */
-    @ApiModelProperty("角色编号")
+    @Schema(description = "角色编号")
     private Long roleId;
 }

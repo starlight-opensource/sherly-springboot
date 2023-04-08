@@ -1,6 +1,6 @@
 package com.guzi.sherly.modules.oss.dto;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import javax.validation.constraints.NotBlank;
@@ -15,26 +15,26 @@ import java.util.Map;
 public class OssConfigUpdateDTO {
 
     /** 配置编号 */
-    @ApiModelProperty(value = "配置编号", required = true)
+    @Schema(description = "配置编号")
     @NotNull
     private Long configId;
 
     /** 配置名称 */
-    @ApiModelProperty(value = "配置名称", required = true)
+    @Schema(description = "配置名称")
     @NotBlank
     private String configName;
 
     /** 存储方式[enum] */
-    @ApiModelProperty(value = "存储方式[enum]", required = true)
+    @Schema(description = "存储方式[enum]")
     @NotNull
     private Integer type;
 
     /** 描述 */
-    @ApiModelProperty(value = "描述")
+    @Schema(description = "描述")
     private String description;
 
     /** 具体配置 */
-    @ApiModelProperty(value = "具体配置", required = true)
+    @Schema(description = "具体配置")
     @NotNull
     private Map<String, Object> config;
 }

@@ -1,7 +1,7 @@
 package com.guzi.sherly.admin.menu.vo;
 
 import com.guzi.sherly.admin.menu.enums.MenuTypeEnum;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.util.Date;
@@ -14,39 +14,39 @@ import java.util.List;
 @Data
 public class MenuVO {
     /** 菜单编号 */
-    @ApiModelProperty(value = "菜单编号")
+    @Schema(description = "菜单编号")
     private Long menuId;
 
     /** 菜单类型 */
-    @ApiModelProperty(value = "菜单类型")
+    @Schema(description = "菜单类型")
     private MenuTypeEnum menuType;
 
     /** 权限 */
-    @ApiModelProperty(value = "权限")
+    @Schema(description = "权限")
     private String permission;
 
     /** 菜单名称 */
-    @ApiModelProperty(value = "菜单名称")
+    @Schema(description = "菜单名称")
     private String menuName;
 
     /** 父菜单编号 */
-    @ApiModelProperty(value = "父菜单编号")
+    @Schema(description = "父菜单编号")
     private Long parentId;
 
     /** 菜单路径 */
-    @ApiModelProperty(value = "菜单路径")
+    @Schema(description = "菜单路径")
     private String path;
 
     /** 菜单图标 */
-    @ApiModelProperty(value = "菜单图标")
+    @Schema(description = "菜单图标")
     private String icon;
 
     /** 排序 */
-    @ApiModelProperty(value = "排序")
+    @Schema(description = "排序")
     private Integer sort;
 
     /** 创建时间 */
-    @ApiModelProperty(value = "创建时间")
+    @Schema(description = "创建时间")
     private Date createTime;
 
     private List<MenuVO> children;

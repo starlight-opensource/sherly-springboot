@@ -9,7 +9,7 @@ import com.guzi.sherly.modules.log.annotation.SherlyLog;
 import com.guzi.sherly.modules.log.model.OperationLogDO;
 import com.guzi.sherly.modules.log.service.OperationLogManager;
 import com.guzi.sherly.modules.security.util.SecurityUtil;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
@@ -100,12 +100,12 @@ public class SherlyLogAop {
         MethodSignature methodSignature = (MethodSignature) joinPoint.getSignature();
         Method method = methodSignature.getMethod();
         SherlyLog sherlyLogAnnotation = method.getAnnotation(SherlyLog.class);
-        ApiOperation apiOperationAnnotation = method.getAnnotation(ApiOperation.class);
+        Operation apiOperationAnnotation = method.getAnnotation(Operation.class);
 
         String requestParams = this.parseArgs(methodSignature, joinPoint.getArgs());
 
         operationLogDO.setType(type);
-        operationLogDO.setDescription(sherlyLogAnnotation != null ? sherlyLogAnnotation.description() : apiOperationAnnotation.value());
+        operationLogDO.setDescription(sherlyLogAnnotation != null ? sherlyLogAnnotation.description() : apiOperationAnnotation.summary());
         operationLogDO.setDuration(duration);
         operationLogDO.setRequestMethod(requestMethod);
         operationLogDO.setUri(uri);

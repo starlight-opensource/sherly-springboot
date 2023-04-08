@@ -3,7 +3,7 @@ package com.guzi.sherly.admin.user.dto;
 import cn.hutool.core.date.DatePattern;
 import com.guzi.sherly.common.enums.UsableEnum;
 import com.guzi.sherly.common.model.PageQuery;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -19,34 +19,34 @@ import java.util.List;
 @EqualsAndHashCode(callSuper = true)
 public class UserPageDTO extends PageQuery {
     /** 昵称 */
-    @ApiModelProperty(value = "昵称")
+    @Schema(description = "昵称")
     private String nickname;
 
     /** 姓名 */
-    @ApiModelProperty(value = "姓名")
+    @Schema(description = "姓名")
     private String realName;
 
     /** 手机号 */
-    @ApiModelProperty(value = "手机号")
+    @Schema(description = "手机号")
     private String phone;
 
     /** 用户邮箱 */
-    @ApiModelProperty(value = "用户邮箱")
+    @Schema(description = "用户邮箱")
     private String email;
 
     /** 部门ids */
-    @ApiModelProperty(value = "部门ids")
+    @Schema(description = "部门ids")
     private List<Long> departmentIds;
 
     /** 可用性 */
-    @ApiModelProperty(value = "可用性")
+    @Schema(description = "可用性")
     private UsableEnum usable;
 
-    @ApiModelProperty(value = "开始时间")
+    @Schema(description = "开始时间")
     @DateTimeFormat(pattern = DatePattern.NORM_DATETIME_PATTERN)
     private Date beginTime;
 
-    @ApiModelProperty(value = "结束时间")
+    @Schema(description = "结束时间")
     @DateTimeFormat(pattern = DatePattern.NORM_DATETIME_PATTERN)
     private Date endTime;
 }

@@ -1,6 +1,6 @@
 package com.guzi.sherly.admin.login.vo;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -10,10 +10,10 @@ import lombok.Data;
 @Data
 public class LoginTenantVO {
     /** 租户代码 */
-    @ApiModelProperty(value = "租户代码")
+    @Schema(description = "租户代码")
     private String tenantCode;
 
     /** 租户名称 */
-    @ApiModelProperty(value = "租户名称")
+    @Schema(description = "租户名称")
     private String tenantName;
 }
