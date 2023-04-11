@@ -3,6 +3,7 @@ package com.guzi.sherly.modules.email.model;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.guzi.sherly.common.enums.UsableEnum;
 import com.guzi.sherly.common.model.BaseModel;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -33,4 +34,10 @@ public class EmailConfigDO extends BaseModel {
 
     /** 发件人邮箱 */
     private String senderEmail;
+
+    /** ssl启用状态 */
+    private UsableEnum SslFlag;
+
+    /** startTLS启用状态 */
+    private UsableEnum startTlsFlag;
 }

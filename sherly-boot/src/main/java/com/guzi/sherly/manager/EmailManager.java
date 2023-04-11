@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
 
+import static com.guzi.sherly.common.enums.UsableEnum.ENABLE;
 import static com.guzi.sherly.common.exception.enums.AdminErrorEnum.NO_EMAIL_CONFIG;
 
 /**
@@ -69,9 +70,9 @@ public class EmailManager {
         account.setPass(emailConfigDO.getPassword());
         account.setFrom(emailConfigDO.getSenderUser() + "<" + emailConfigDO.getSenderEmail() + ">");
         // ssl方式发送
-        account.setSslEnable(true);
+        account.setSslEnable(emailConfigDO.getSslFlag() == ENABLE);
         // 使用STARTTLS安全连接
-        account.setStarttlsEnable(true);
+        account.setStarttlsEnable(emailConfigDO.getStartTlsFlag() == ENABLE);
         String content = dto.getContent();
         // 发送
         int size = dto.getTos().size();

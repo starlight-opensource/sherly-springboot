@@ -1,5 +1,6 @@
 package com.guzi.sherly.modules.email.dto;
 
+import com.guzi.sherly.common.enums.UsableEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
@@ -33,11 +34,20 @@ public class EmailConfigDTO {
 
     /** 密码 */
     @Schema(description = "密码")
-    @NotBlank
     private String password;
 
     /** 发件人邮箱 */
     @Schema(description = "发件人邮箱")
     @Email
     private String senderEmail;
+
+    /** ssl启用状态 */
+    @Schema(description = "发件人邮箱")
+    @NotBlank
+    private UsableEnum SslFlag;
+
+    /** startTLS启用状态 */
+    @Schema(description = "发件人邮箱")
+    @NotBlank
+    private UsableEnum startTlsFlag;
 }
