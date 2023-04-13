@@ -16,11 +16,11 @@ import java.util.Date;
 @TableName("ge_schedule_task_log")
 public class ScheduleTaskLogDO {
     /** 定时任务日志编号 */
-    @TableId(type = IdType.AUTO)
+    @TableId(type = IdType.ASSIGN_ID)
     private Long scheduleTaskLogId;
 
     /** 定时任务编号 */
-    private Integer scheduleTaskId;
+    private Long scheduleTaskId;
 
     /** 定时任务名称 */
     private String scheduleTaskName;

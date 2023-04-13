@@ -31,7 +31,7 @@ public class ScheduleTaskDao extends SherlyServiceImpl<ScheduleTaskMapper, Sched
      * @param scheduleTaskId
      * @param enable
      */
-    public void enableOne(Integer scheduleTaskId, UsableEnum enable) {
+    public void enableOne(Long scheduleTaskId, UsableEnum enable) {
         LambdaUpdateWrapper<ScheduleTaskDO> wrapper = new LambdaUpdateWrapper<>();
         wrapper.eq(ScheduleTaskDO::getScheduleTaskId, scheduleTaskId)
                 .set(ScheduleTaskDO::getUsable, enable);

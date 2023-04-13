@@ -14,5 +14,5 @@ import lombok.EqualsAndHashCode;
 public class ScheduleTaskLogPageDTO extends PageQuery {
     /** 定时任务编号 */
     @Schema(description = "定时任务编号")
-    private Integer scheduleTaskId;
+    private Long scheduleTaskId;
 }

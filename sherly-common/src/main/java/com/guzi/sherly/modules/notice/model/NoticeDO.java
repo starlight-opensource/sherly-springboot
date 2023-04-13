@@ -16,7 +16,7 @@ import lombok.Data;
 @TableName("sys_notice")
 public class NoticeDO extends SimpleBaseModel {
     /** 消息编号 */
-    @TableId(type = IdType.AUTO)
+    @TableId(type = IdType.ASSIGN_ID)
     private Long noticeId;
 
     /** 消息类型 */

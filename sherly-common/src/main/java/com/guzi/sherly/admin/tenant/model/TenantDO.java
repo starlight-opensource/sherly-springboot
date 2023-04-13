@@ -19,7 +19,7 @@ import java.util.Date;
 public class TenantDO extends BaseModel {
 
     /** 租户编号 */
-    @TableId(type = IdType.AUTO)
+    @TableId(type = IdType.ASSIGN_ID)
     private Long tenantId;
 
     /** 租户代码 */

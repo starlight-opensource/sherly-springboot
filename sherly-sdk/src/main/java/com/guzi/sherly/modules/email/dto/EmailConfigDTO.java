@@ -15,7 +15,7 @@ import javax.validation.constraints.NotBlank;
 public class EmailConfigDTO {
     /** 编号 */
     @Schema(description = "编号")
-    private Integer id;
+    private Long id;
 
     /** 邮件服务器SMTP地址 */
     @Schema(description = "邮件服务器SMTP地址")

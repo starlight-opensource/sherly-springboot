@@ -14,7 +14,7 @@ import java.util.Date;
 public class AccountUserDO {
 
     /** 账户用户编号 */
-    @TableId(type = IdType.AUTO)
+    @TableId(type = IdType.ASSIGN_ID)
     private Long accountUserId;
 
     /** 手机号 */

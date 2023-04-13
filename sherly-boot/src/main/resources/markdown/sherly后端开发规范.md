@@ -95,7 +95,7 @@
 4. 如果Result中data有数据，Controller方法中返回值必须写完整的类型。如 Result<List<UserVO>>。
 #### 【8】mybatis-plus
 1. 因为加了mybatis-plus逻辑删除。所有逻辑删除不要使用update更新，而是直接删除。另外逻辑删除字段需要加注解@TableLogic
-2. 所有主键一律加注解 @TableId(type = IdType.AUTO)，否则自定主键策略，ORM映射不可没有@TableId注解，即有且必须有一个主键。
+2. 所有主键一律加注解 @TableId(type = IdType.ASSIGN_ID)，否则自定主键策略，ORM映射不可没有@TableId注解，即有且必须有一个主键。
 #### 【9】lombok
 1. @Data：注解在类上，相当于同时使用了@ToString、@EqualsAndHashCode、@Getter、@Setter和@RequiredArgsConstrutor这些注解，对于POJO类十分有用。除特殊情况，不要再添加其他lombok注解。
 2. 如果该类继承了其他类，必须加上注解@EqualsAndHashCode(callSuper = true)

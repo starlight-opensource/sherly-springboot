@@ -14,7 +14,7 @@ import java.util.Date;
 public class ScheduleTaskPageVO {
     /** 定时任务编号 */
     @Schema(description = "定时任务编号")
-    private Integer scheduleTaskId;
+    private Long scheduleTaskId;
 
     /** 定时任务名称 */
     @Schema(description = "定时任务名称")

@@ -16,8 +16,8 @@ import lombok.Data;
 public class ScheduleTaskDO extends BaseModel {
 
     /** 定时任务编号 */
-    @TableId(type = IdType.AUTO)
-    private Integer scheduleTaskId;
+    @TableId(type = IdType.ASSIGN_ID)
+    private Long scheduleTaskId;
 
     /** 定时任务名称 */
     private String scheduleTaskName;

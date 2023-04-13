@@ -18,7 +18,7 @@ import lombok.EqualsAndHashCode;
 public class TenantPackageDO extends BaseModel {
 
     /** 租户套餐编号 */
-    @TableId(type = IdType.AUTO)
+    @TableId(type = IdType.ASSIGN_ID)
     private Long tenantPackageId;
 
     /** 租户套餐名称 */
