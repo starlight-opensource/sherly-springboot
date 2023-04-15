@@ -5,10 +5,10 @@ import com.guzi.sherly.common.model.PageResult;
 import com.guzi.sherly.common.model.Result;
 import com.guzi.sherly.manager.ScheduleTaskManager;
 import com.guzi.sherly.modules.log.annotation.SherlyLog;
-import com.guzi.sherly.modules.quartz.dto.ScheduleTaskInsertDTO;
-import com.guzi.sherly.modules.quartz.dto.ScheduleTaskPageDTO;
-import com.guzi.sherly.modules.quartz.dto.ScheduleTaskUpdateDTO;
-import com.guzi.sherly.modules.quartz.vo.ScheduleTaskPageVO;
+import com.guzi.sherly.modules.quartz.dto.ScheduleTaskInsertReqDTO;
+import com.guzi.sherly.modules.quartz.dto.ScheduleTaskPageReqDTO;
+import com.guzi.sherly.modules.quartz.dto.ScheduleTaskPageRespDTO;
+import com.guzi.sherly.modules.quartz.dto.ScheduleTaskUpdateReqDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.validation.annotation.Validated;
@@ -31,13 +31,13 @@ public class ScheduleTaskController {
 
     @GetMapping("/list_page")
     @Operation(summary = "定时任务分页")
-    public Result<PageResult<ScheduleTaskPageVO>> list(ScheduleTaskPageDTO dto) {
+    public Result<PageResult<ScheduleTaskPageRespDTO>> list(ScheduleTaskPageReqDTO dto) {
         return Result.success(scheduleTaskManager.listPage(dto));
     }
 
     @PostMapping("/save_one")
     @Operation(summary = "定时任务新增")
-    public Result saveOne(@RequestBody ScheduleTaskInsertDTO dto) {
+    public Result saveOne(@RequestBody ScheduleTaskInsertReqDTO dto) {
         scheduleTaskManager.saveOne(dto);
         return Result.success();
     }
@@ -59,7 +59,7 @@ public class ScheduleTaskController {
 
     @PutMapping("/update_one")
     @Operation(summary = "定时任务更新")
-    public Result updateOne(@RequestBody ScheduleTaskUpdateDTO dto) {
+    public Result updateOne(@RequestBody ScheduleTaskUpdateReqDTO dto) {
         scheduleTaskManager.updateOne(dto);
         return Result.success();
     }

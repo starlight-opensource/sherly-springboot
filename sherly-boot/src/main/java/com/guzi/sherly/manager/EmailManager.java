@@ -4,10 +4,10 @@ import cn.hutool.extra.mail.Mail;
 import cn.hutool.extra.mail.MailAccount;
 import com.guzi.sherly.common.exception.BizException;
 import com.guzi.sherly.modules.email.dao.EmailConfigDao;
-import com.guzi.sherly.modules.email.dto.EmailConfigDTO;
-import com.guzi.sherly.modules.email.dto.EmailSendDTO;
+import com.guzi.sherly.modules.email.dto.EmailConfigReqDTO;
+import com.guzi.sherly.modules.email.dto.EmailConfigRespDTO;
+import com.guzi.sherly.modules.email.dto.EmailSendReqDTO;
 import com.guzi.sherly.modules.email.model.EmailConfigDO;
-import com.guzi.sherly.modules.email.vo.EmailConfigVO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
@@ -30,21 +30,21 @@ public class EmailManager {
      * 邮箱配置查询
      * @return
      */
-    public EmailConfigVO getOne() {
+    public EmailConfigRespDTO getOne() {
         EmailConfigDO emailConfigDO = emailConfigDao.getOne(null);
-        EmailConfigVO emailConfigVO = new EmailConfigVO();
+        EmailConfigRespDTO emailConfigRespDTO = new EmailConfigRespDTO();
         if (emailConfigDO == null) {
-            return emailConfigVO;
+            return emailConfigRespDTO;
         }
-        BeanUtils.copyProperties(emailConfigDO, emailConfigVO);
-        return emailConfigVO;
+        BeanUtils.copyProperties(emailConfigDO, emailConfigRespDTO);
+        return emailConfigRespDTO;
     }
 
     /**
      * 邮箱配置保存或修改
      * @param dto
      */
-    public void saveOrUpdate(EmailConfigDTO dto) {
+    public void saveOrUpdate(EmailConfigReqDTO dto) {
         EmailConfigDO emailConfigDO = new EmailConfigDO();
         BeanUtils.copyProperties(dto, emailConfigDO);
         emailConfigDao.saveOrUpdate(emailConfigDO);
@@ -54,7 +54,7 @@ public class EmailManager {
      * 发送邮件
      * @param dto
      */
-    public void send(EmailSendDTO dto) {
+    public void send(EmailSendReqDTO dto) {
         EmailConfigDO emailConfigDO = emailConfigDao.getOne(null);
         if (emailConfigDO == null) {
             throw new BizException(NO_EMAIL_CONFIG);

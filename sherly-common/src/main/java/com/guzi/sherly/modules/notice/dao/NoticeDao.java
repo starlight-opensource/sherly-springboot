@@ -4,7 +4,7 @@ import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.guzi.sherly.modules.mybatisplus.service.SherlyServiceImpl;
 import com.guzi.sherly.modules.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
-import com.guzi.sherly.modules.notice.dto.NoticePageDTO;
+import com.guzi.sherly.modules.notice.dto.NoticePageReqDTO;
 import com.guzi.sherly.modules.notice.mapper.NoticeMapper;
 import com.guzi.sherly.modules.notice.model.NoticeDO;
 import com.guzi.sherly.modules.security.util.SecurityUtil;
@@ -27,7 +27,7 @@ public class NoticeDao extends SherlyServiceImpl<NoticeMapper, NoticeDO> {
      * @param dto
      * @return
      */
-    public Page<NoticeDO> listPage(NoticePageDTO dto) {
+    public Page<NoticeDO> listPage(NoticePageReqDTO dto) {
         SherlyLambdaQueryWrapper<NoticeDO> wrapper = new SherlyLambdaQueryWrapper<>();
         wrapper.eqIfExist(NoticeDO::getNoticeType, dto.getNoticeType())
                 .eqIfExist(NoticeDO::getNoticeUserId, dto.getNoticeUserId())

@@ -1,7 +1,7 @@
 package com.guzi.sherly.modules.log.dao;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.guzi.sherly.modules.log.dto.LoginLogPageDTO;
+import com.guzi.sherly.modules.log.dto.LoginLogPageReqDTO;
 import com.guzi.sherly.modules.log.mapper.LoginLogMapper;
 import com.guzi.sherly.modules.log.model.LoginLogDO;
 import com.guzi.sherly.modules.mybatisplus.service.SherlyServiceImpl;
@@ -20,7 +20,7 @@ public class LoginLogDao extends SherlyServiceImpl<LoginLogMapper, LoginLogDO> {
      * @param dto
      * @return
      */
-    public Page<LoginLogDO> listPage(LoginLogPageDTO dto) {
+    public Page<LoginLogDO> listPage(LoginLogPageReqDTO dto) {
         SherlyLambdaQueryWrapper<LoginLogDO> wrapper = new SherlyLambdaQueryWrapper<>();
         wrapper
                 .eqIfExist(LoginLogDO::getType, dto.getType())

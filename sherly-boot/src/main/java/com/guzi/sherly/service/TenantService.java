@@ -16,13 +16,9 @@ import com.guzi.sherly.admin.role.dao.RoleMenuDao;
 import com.guzi.sherly.admin.role.model.RoleDO;
 import com.guzi.sherly.admin.role.model.RoleMenuDO;
 import com.guzi.sherly.admin.tenant.dao.TenantDao;
-import com.guzi.sherly.admin.tenant.dto.TenantInsertDTO;
-import com.guzi.sherly.admin.tenant.dto.TenantMenuUpdateDTO;
-import com.guzi.sherly.admin.tenant.dto.TenantPageDTO;
-import com.guzi.sherly.admin.tenant.dto.TenantUpdateDTO;
+import com.guzi.sherly.admin.tenant.dto.*;
 import com.guzi.sherly.admin.tenant.eo.TenantEO;
 import com.guzi.sherly.admin.tenant.model.TenantDO;
-import com.guzi.sherly.admin.tenant.vo.TenantPageVO;
 import com.guzi.sherly.admin.user.dao.UserDao;
 import com.guzi.sherly.admin.user.dao.UserRoleDao;
 import com.guzi.sherly.admin.user.model.UserDO;
@@ -92,12 +88,12 @@ public class TenantService {
      * @param dto
      * @return
      */
-    public PageResult<TenantPageVO> listPage(TenantPageDTO dto) {
+    public PageResult<TenantPageRespDTO> listPage(TenantPageReqDTO dto) {
 
         IPage<TenantDO> page = tenantDao.listPage(dto);
 
-        List<TenantPageVO> result = page.getRecords().stream().map(e -> {
-            TenantPageVO vo = new TenantPageVO();
+        List<TenantPageRespDTO> result = page.getRecords().stream().map(e -> {
+            TenantPageRespDTO vo = new TenantPageRespDTO();
             BeanUtils.copyProperties(e, vo);
             return vo;
         }).collect(Collectors.toList());
@@ -110,7 +106,7 @@ public class TenantService {
      * @param dto
      */
     @Transactional(rollbackFor = Exception.class)
-    public void saveOne(TenantInsertDTO dto) {
+    public void saveOne(TenantInsertReqDTO dto) {
         // 查重
         TenantDO one = tenantDao.getByTenantNameOrTenantCode(dto.getTenantName(), dto.getTenantCode());
         if (one != null) {
@@ -182,7 +178,7 @@ public class TenantService {
      * 租户更新
      * @param dto
      */
-    public void updateOne(TenantUpdateDTO dto) {
+    public void updateOne(TenantUpdateReqDTO dto) {
         TenantDO tenantDO = new TenantDO();
         BeanUtils.copyProperties(dto, tenantDO);
         tenantDao.updateById(tenantDO);
@@ -204,7 +200,7 @@ public class TenantService {
      * @param dto
      */
     @Transactional(rollbackFor = Exception.class)
-    public void updateMenu(TenantMenuUpdateDTO dto) {
+    public void updateMenu(TenantMenuUpdateReqDTO dto) {
         TenantDO tenantDO = tenantDao.getById(dto.getTenantId());
         if (tenantDO.getTenantCode().equals(GlobalPropertiesUtil.SHERLY_PROPERTIES.getDefaultDb())) {
             return;

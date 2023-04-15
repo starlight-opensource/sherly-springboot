@@ -3,15 +3,9 @@ package com.guzi.sherly.service;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.guzi.sherly.admin.role.dao.RoleDao;
 import com.guzi.sherly.admin.role.dao.RoleMenuDao;
-import com.guzi.sherly.admin.role.dto.RoleInsertDTO;
-import com.guzi.sherly.admin.role.dto.RolePageDTO;
-import com.guzi.sherly.admin.role.dto.RoleSelectDTO;
-import com.guzi.sherly.admin.role.dto.RoleUpdateDTO;
+import com.guzi.sherly.admin.role.dto.*;
 import com.guzi.sherly.admin.role.model.RoleDO;
 import com.guzi.sherly.admin.role.model.RoleMenuDO;
-import com.guzi.sherly.admin.role.vo.RolePageVO;
-import com.guzi.sherly.admin.role.vo.RoleSelectVO;
-import com.guzi.sherly.admin.role.vo.RoleVO;
 import com.guzi.sherly.admin.user.dao.UserRoleDao;
 import com.guzi.sherly.common.exception.BizException;
 import com.guzi.sherly.common.model.PageResult;
@@ -47,13 +41,13 @@ public class RoleService {
      * @param dto
      * @return
      */
-    public PageResult<RolePageVO> listPage(RolePageDTO dto) {
+    public PageResult<RolePageRespDTO> listPage(RolePageReqDTO dto) {
         // 分页查询
         IPage<RoleDO> page = roleDao.listPage(dto);
 
         // 对象转换成vo类型
-        List<RolePageVO> result = page.getRecords().stream().map(e -> {
-            RolePageVO vo = new RolePageVO();
+        List<RolePageRespDTO> result = page.getRecords().stream().map(e -> {
+            RolePageRespDTO vo = new RolePageRespDTO();
             BeanUtils.copyProperties(e, vo);
             return vo;
         }).collect(Collectors.toList());
@@ -66,7 +60,7 @@ public class RoleService {
      * @param roleId
      * @return
      */
-    public RoleVO getOne(Long roleId) {
+    public RoleRespDTO getOne(Long roleId) {
         RoleDO roleDO = roleDao.getById(roleId);
 
         // 查询菜单
@@ -74,7 +68,7 @@ public class RoleService {
         List<Long> menuIds = roleMenuDOs.stream().map(RoleMenuDO::getMenuId).collect(Collectors.toList());
 
         // 组装vo
-        RoleVO vo = new RoleVO();
+        RoleRespDTO vo = new RoleRespDTO();
         BeanUtils.copyProperties(roleDO, vo);
         vo.setMenuIds(menuIds);
 
@@ -85,7 +79,7 @@ public class RoleService {
      * 角色新增
      * @param dto
      */
-    public void saveOne(RoleInsertDTO dto) {
+    public void saveOne(RoleInsertReqDTO dto) {
         // 去重
         RoleDO one = roleDao.getByRoleName(dto.getRoleName());
         if (one != null) {
@@ -102,7 +96,7 @@ public class RoleService {
      * @param dto
      */
     @Transactional(rollbackFor = Exception.class)
-    public void updateOne(RoleUpdateDTO dto) {
+    public void updateOne(RoleUpdateReqDTO dto) {
         // 去重
         RoleDO one = roleDao.getByRoleName(dto.getRoleName());
         // 如果待修改名称已存在且不为自身
@@ -148,11 +142,11 @@ public class RoleService {
      * @param dto
      * @return
      */
-    public List<RoleSelectVO> listAll(RoleSelectDTO dto) {
+    public List<RoleSelectRespDTO> listAll(RoleSelectReqDTO dto) {
         List<RoleDO> roleDOs = roleDao.listAll(dto);
 
         return roleDOs.stream().map(e -> {
-            RoleSelectVO vo = new RoleSelectVO();
+            RoleSelectRespDTO vo = new RoleSelectRespDTO();
             BeanUtils.copyProperties(e, vo);
             return vo;
         }).collect(Collectors.toList());

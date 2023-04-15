@@ -1,10 +1,6 @@
 package com.guzi.sherly.controller;
 
-import com.guzi.sherly.admin.tenant.dto.TenantInsertDTO;
-import com.guzi.sherly.admin.tenant.dto.TenantMenuUpdateDTO;
-import com.guzi.sherly.admin.tenant.dto.TenantPageDTO;
-import com.guzi.sherly.admin.tenant.dto.TenantUpdateDTO;
-import com.guzi.sherly.admin.tenant.vo.TenantPageVO;
+import com.guzi.sherly.admin.tenant.dto.*;
 import com.guzi.sherly.common.model.PageResult;
 import com.guzi.sherly.common.model.Result;
 import com.guzi.sherly.service.TenantService;
@@ -35,7 +31,7 @@ public class TenantController {
     @GetMapping("/list_page")
     @PreAuthorize("hasAnyAuthority('tenant:list_page')")
     @Operation(summary = "租户分页")
-    public Result<PageResult<TenantPageVO>> listPage(TenantPageDTO dto) {
+    public Result<PageResult<TenantPageRespDTO>> listPage(TenantPageReqDTO dto) {
         return Result.success(tenantService.listPage(dto));
     }
 
@@ -43,7 +39,7 @@ public class TenantController {
     @PostMapping("/save_one")
     @PreAuthorize("hasAnyAuthority('tenant:save_one')")
     @Operation(summary = "租户新增")
-    public Result saveOne(@RequestBody @Valid TenantInsertDTO dto) {
+    public Result saveOne(@RequestBody @Valid TenantInsertReqDTO dto) {
         tenantService.saveOne(dto);
         return Result.success();
     }
@@ -51,7 +47,7 @@ public class TenantController {
     @PutMapping("/update_one")
     @PreAuthorize("hasAnyAuthority('tenant:update_one')")
     @Operation(summary = "租户更新")
-    public Result updateOne(@RequestBody @Valid TenantUpdateDTO dto) {
+    public Result updateOne(@RequestBody @Valid TenantUpdateReqDTO dto) {
         tenantService.updateOne(dto);
         return Result.success();
     }
@@ -67,7 +63,7 @@ public class TenantController {
     @PutMapping("/update_menu")
     @PreAuthorize("hasAnyAuthority('tenant:update_menu')")
     @Operation(summary = "租户菜单更新")
-    public Result updateMenu(@RequestBody @Valid TenantMenuUpdateDTO dto) {
+    public Result updateMenu(@RequestBody @Valid TenantMenuUpdateReqDTO dto) {
         tenantService.updateMenu(dto);
         return Result.success();
     }

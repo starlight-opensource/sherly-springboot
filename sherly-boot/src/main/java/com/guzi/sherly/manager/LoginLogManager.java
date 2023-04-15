@@ -6,11 +6,11 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.guzi.sherly.common.model.PageResult;
 import com.guzi.sherly.common.util.IpUtil;
 import com.guzi.sherly.modules.log.dao.LoginLogDao;
-import com.guzi.sherly.modules.log.dto.LoginLogPageDTO;
+import com.guzi.sherly.modules.log.dto.LoginLogPageReqDTO;
+import com.guzi.sherly.modules.log.dto.LoginLogPageRespDTO;
 import com.guzi.sherly.modules.log.enums.LoginResultEnum;
 import com.guzi.sherly.modules.log.enums.LoginTypeEnum;
 import com.guzi.sherly.modules.log.model.LoginLogDO;
-import com.guzi.sherly.modules.log.vo.LoginLogPageVO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
@@ -38,11 +38,11 @@ public class LoginLogManager {
      * @param dto
      * @return
      */
-    public PageResult<LoginLogPageVO> listPage(LoginLogPageDTO dto) {
+    public PageResult<LoginLogPageRespDTO> listPage(LoginLogPageReqDTO dto) {
         Page<LoginLogDO> page = loginLogDao.listPage(dto);
 
-        List<LoginLogPageVO> result = page.getRecords().stream().map(e -> {
-            LoginLogPageVO vo = new LoginLogPageVO();
+        List<LoginLogPageRespDTO> result = page.getRecords().stream().map(e -> {
+            LoginLogPageRespDTO vo = new LoginLogPageRespDTO();
             BeanUtils.copyProperties(e, vo);
             return vo;
         }).collect(Collectors.toList());

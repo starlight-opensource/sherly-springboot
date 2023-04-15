@@ -9,19 +9,19 @@ import com.guzi.sherly.admin.role.dao.RoleDao;
 import com.guzi.sherly.admin.role.model.RoleDO;
 import com.guzi.sherly.admin.user.dao.UserDao;
 import com.guzi.sherly.admin.user.dao.UserRoleDao;
-import com.guzi.sherly.admin.user.dto.UserUpdatePasswordDTO;
+import com.guzi.sherly.admin.user.dto.UserUpdatePasswordReqDTO;
 import com.guzi.sherly.admin.user.model.UserDO;
 import com.guzi.sherly.admin.user.model.UserRoleDO;
-import com.guzi.sherly.admin.useronline.dto.UserSelfUpdateDTO;
-import com.guzi.sherly.admin.useronline.vo.UserSelfVO;
+import com.guzi.sherly.admin.useronline.dto.UserSelfRespDTO;
+import com.guzi.sherly.admin.useronline.dto.UserSelfUpdateReqDTO;
 import com.guzi.sherly.common.exception.BizException;
 import com.guzi.sherly.common.model.PageResult;
 import com.guzi.sherly.manager.OssManager;
 import com.guzi.sherly.modules.log.dao.OperationLogDao;
-import com.guzi.sherly.modules.log.dto.OperationLogPageDTO;
-import com.guzi.sherly.modules.log.dto.OperationLogSelfPageDTO;
+import com.guzi.sherly.modules.log.dto.OperationLogPageReqDTO;
+import com.guzi.sherly.modules.log.dto.OperationLogPageRespDTO;
+import com.guzi.sherly.modules.log.dto.OperationLogSelfPageReqDTO;
 import com.guzi.sherly.modules.log.model.OperationLogDO;
-import com.guzi.sherly.modules.log.vo.OperationLogPageVO;
 import com.guzi.sherly.modules.security.util.SecurityUtil;
 import org.springframework.beans.BeanUtils;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -74,7 +74,7 @@ public class UserSelfService {
      *
      * @return
      */
-    public UserSelfVO getSelf() {
+    public UserSelfRespDTO getSelf() {
         UserDO userDO = userDao.getById(SecurityUtil.getUserId());
 
         // 查询角色
@@ -88,7 +88,7 @@ public class UserSelfService {
         Map<Long, String> departmentIdMapName = departmentDOList.stream().collect(Collectors.toMap(DepartmentDO::getDepartmentId, DepartmentDO::getDepartmentName));
 
         // 组装vo
-        UserSelfVO vo = new UserSelfVO();
+        UserSelfRespDTO vo = new UserSelfRespDTO();
         BeanUtils.copyProperties(userDO, vo);
         vo.setAvatar(ossManager.accessUrl(vo.getAvatar()));
         vo.setRoleIds(roleIds);
@@ -104,7 +104,7 @@ public class UserSelfService {
      * 用户修改密码
      * @param dto
      */
-    public void updatePassword(UserUpdatePasswordDTO dto) {
+    public void updatePassword(UserUpdatePasswordReqDTO dto) {
         if (Objects.equals(dto.getNewPassword(), dto.getOldPassword())) {
             // 新旧密码相同
             throw new BizException(USER_PASSWORD_REPEAT);
@@ -129,7 +129,7 @@ public class UserSelfService {
      * 用户个人中心更新
      * @param dto
      */
-    public void updateSelf(UserSelfUpdateDTO dto) {
+    public void updateSelf(UserSelfUpdateReqDTO dto) {
         UserDO userDO = new UserDO();
         userDO.setUserId(SecurityUtil.getUserId());
         BeanUtils.copyProperties(dto, userDO);
@@ -152,17 +152,17 @@ public class UserSelfService {
      * @param dto
      * @return
      */
-    public PageResult<OperationLogPageVO> operationLogListPage(OperationLogSelfPageDTO dto) {
+    public PageResult<OperationLogPageRespDTO> operationLogListPage(OperationLogSelfPageReqDTO dto) {
         // 设置日志操作人为当前登录用户
-        OperationLogPageDTO operationLogPageDTO = new OperationLogPageDTO();
-        BeanUtils.copyProperties(dto, operationLogPageDTO);
-        operationLogPageDTO.setUserIds(Collections.singletonList(SecurityUtil.getUserId()));
+        OperationLogPageReqDTO operationLogPageReqDTO = new OperationLogPageReqDTO();
+        BeanUtils.copyProperties(dto, operationLogPageReqDTO);
+        operationLogPageReqDTO.setUserIds(Collections.singletonList(SecurityUtil.getUserId()));
 
         // 分页查询操作日志
-        Page<OperationLogDO> page = operationLogDao.listPage(operationLogPageDTO);
+        Page<OperationLogDO> page = operationLogDao.listPage(operationLogPageReqDTO);
 
-        List<OperationLogPageVO> result = page.getRecords().stream().map(e -> {
-            OperationLogPageVO vo = new OperationLogPageVO();
+        List<OperationLogPageRespDTO> result = page.getRecords().stream().map(e -> {
+            OperationLogPageRespDTO vo = new OperationLogPageRespDTO();
             BeanUtils.copyProperties(e, vo);
             return vo;
         }).collect(Collectors.toList());

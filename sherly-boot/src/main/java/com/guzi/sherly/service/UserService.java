@@ -12,16 +12,10 @@ import com.guzi.sherly.admin.tenant.dao.TenantDao;
 import com.guzi.sherly.admin.tenant.model.TenantDO;
 import com.guzi.sherly.admin.user.dao.UserDao;
 import com.guzi.sherly.admin.user.dao.UserRoleDao;
-import com.guzi.sherly.admin.user.dto.UserInsertDTO;
-import com.guzi.sherly.admin.user.dto.UserPageDTO;
-import com.guzi.sherly.admin.user.dto.UserSelectDTO;
-import com.guzi.sherly.admin.user.dto.UserUpdateDTO;
+import com.guzi.sherly.admin.user.dto.*;
 import com.guzi.sherly.admin.user.eo.UserEO;
 import com.guzi.sherly.admin.user.model.UserDO;
 import com.guzi.sherly.admin.user.model.UserRoleDO;
-import com.guzi.sherly.admin.user.vo.UserPageVo;
-import com.guzi.sherly.admin.user.vo.UserSelectVO;
-import com.guzi.sherly.admin.user.vo.UserVo;
 import com.guzi.sherly.common.enums.UsableEnum;
 import com.guzi.sherly.common.exception.BizException;
 import com.guzi.sherly.common.model.PageResult;
@@ -76,17 +70,17 @@ public class UserService {
      * @param dto
      * @return
      */
-    public PageResult<UserPageVo> listPage(UserPageDTO dto) {
+    public PageResult<UserPageRespDTO> listPage(UserPageReqDTO dto) {
         // 分页查询
         IPage<UserDO> page = userDao.listPage(dto);
         List<DepartmentDO> departmentDOList = departmentDao.list();
 
         // 对象转换成vo类型
-        List<UserPageVo> result = page.getRecords().stream().map(e -> {
-            UserPageVo userPageVo = new UserPageVo();
-            BeanUtils.copyProperties(e, userPageVo);
-            userPageVo.setDepartmentName(departmentDOList.stream().filter(x -> Objects.equals(x.getDepartmentId(), e.getDepartmentId())).map(DepartmentDO::getDepartmentName).collect(Collectors.joining(",")));
-            return userPageVo;
+        List<UserPageRespDTO> result = page.getRecords().stream().map(e -> {
+            UserPageRespDTO userPageRespDTO = new UserPageRespDTO();
+            BeanUtils.copyProperties(e, userPageRespDTO);
+            userPageRespDTO.setDepartmentName(departmentDOList.stream().filter(x -> Objects.equals(x.getDepartmentId(), e.getDepartmentId())).map(DepartmentDO::getDepartmentName).collect(Collectors.joining(",")));
+            return userPageRespDTO;
         }).collect(Collectors.toList());
 
         return PageResult.build(result, page.getTotal());
@@ -127,7 +121,7 @@ public class UserService {
      * @param userId
      * @return
      */
-    public UserVo getOne(Long userId) {
+    public UserRespDTO getOne(Long userId) {
 
         UserDO userDO = userDao.getById(userId);
 
@@ -136,7 +130,7 @@ public class UserService {
         List<Long> roleIds = userRoleDOs.stream().map(UserRoleDO::getRoleId).collect(Collectors.toList());
 
         // 组装vo
-        UserVo vo = new UserVo();
+        UserRespDTO vo = new UserRespDTO();
         BeanUtils.copyProperties(userDO, vo);
         vo.setRoleIds(roleIds);
 
@@ -148,7 +142,7 @@ public class UserService {
      * @param dto
      */
     @Transactional(rollbackFor = Exception.class)
-    public void saveOne(UserInsertDTO dto) {
+    public void saveOne(UserInsertReqDTO dto) {
         // 去重
         String phone = dto.getPhone();
         UserDO one = userDao.getByPhone(phone);
@@ -198,7 +192,7 @@ public class UserService {
      * @param dto
      */
     @Transactional(rollbackFor = Exception.class)
-    public void updateOne(UserUpdateDTO dto) {
+    public void updateOne(UserUpdateReqDTO dto) {
         if (Objects.equals(dto.getUserId(), 1L)) {
             throw new BizException(UPDATE_USER_ERROR);
         }
@@ -247,7 +241,7 @@ public class UserService {
      * @param dto
      * @return
      */
-    public List<UserSelectVO> listAll(UserSelectDTO dto) {
+    public List<UserSelectRespDTO> listAll(UserSelectReqDTO dto) {
 
         List<UserRoleDO> userRoleDOs = userRoleDao.listByRoleIds(dto.getRoleIds());
         List<Long> userIds = userRoleDOs.stream().map(UserRoleDO::getUserId).collect(Collectors.toList());
@@ -256,7 +250,7 @@ public class UserService {
         List<UserDO> userDOs = userDao.listAll(dto);
 
         return userDOs.stream().map(e -> {
-            UserSelectVO vo = new UserSelectVO();
+            UserSelectRespDTO vo = new UserSelectRespDTO();
             BeanUtils.copyProperties(e, vo);
             return vo;
         }).collect(Collectors.toList());

@@ -1,8 +1,8 @@
 package com.guzi.sherly.controller;
 
-import com.guzi.sherly.admin.department.dto.DepartmentInsertDTO;
-import com.guzi.sherly.admin.department.dto.DepartmentUpdateDTO;
-import com.guzi.sherly.admin.department.vo.DepartmentVO;
+import com.guzi.sherly.admin.department.dto.DepartmentInsertReqDTO;
+import com.guzi.sherly.admin.department.dto.DepartmentRespDTO;
+import com.guzi.sherly.admin.department.dto.DepartmentUpdateReqDTO;
 import com.guzi.sherly.common.model.Result;
 import com.guzi.sherly.service.DepartmentService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -30,14 +30,14 @@ public class DepartmentController {
 
     @GetMapping("/list_tree")
     @Operation(summary = "查询部门树")
-    public Result<List<DepartmentVO>> listTree() {
+    public Result<List<DepartmentRespDTO>> listTree() {
         return Result.success(departmentService.listTree());
     }
 
     @PostMapping("/save_one")
     @PreAuthorize("hasAnyAuthority('department:save_one')")
     @Operation(summary = "部门新增")
-    public Result saveOne(@RequestBody @Valid DepartmentInsertDTO dto) {
+    public Result saveOne(@RequestBody @Valid DepartmentInsertReqDTO dto) {
         departmentService.saveOne(dto);
         return Result.success();
     }
@@ -45,7 +45,7 @@ public class DepartmentController {
     @PutMapping("/update_one")
     @PreAuthorize("hasAnyAuthority('department:update_one')")
     @Operation(summary = "部门更新")
-    public Result updateOne(@RequestBody @Valid DepartmentUpdateDTO dto) {
+    public Result updateOne(@RequestBody @Valid DepartmentUpdateReqDTO dto) {
         departmentService.updateOne(dto);
         return Result.success();
     }

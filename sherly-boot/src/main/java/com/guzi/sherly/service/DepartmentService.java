@@ -1,10 +1,10 @@
 package com.guzi.sherly.service;
 
 import com.guzi.sherly.admin.department.dao.DepartmentDao;
-import com.guzi.sherly.admin.department.dto.DepartmentInsertDTO;
-import com.guzi.sherly.admin.department.dto.DepartmentUpdateDTO;
+import com.guzi.sherly.admin.department.dto.DepartmentInsertReqDTO;
+import com.guzi.sherly.admin.department.dto.DepartmentRespDTO;
+import com.guzi.sherly.admin.department.dto.DepartmentUpdateReqDTO;
 import com.guzi.sherly.admin.department.model.DepartmentDO;
-import com.guzi.sherly.admin.department.vo.DepartmentVO;
 import com.guzi.sherly.admin.user.dao.UserDao;
 import com.guzi.sherly.common.exception.BizException;
 import org.springframework.beans.BeanUtils;
@@ -37,14 +37,14 @@ public class DepartmentService {
      * 查询部门树
      * @return
      */
-    public List<DepartmentVO> listTree() {
+    public List<DepartmentRespDTO> listTree() {
         List<DepartmentDO> list = departmentDao.list();
 
         // 对象转换成vo类型
-        List<DepartmentVO> all = list.stream()
+        List<DepartmentRespDTO> all = list.stream()
                 .sorted(Comparator.comparing(DepartmentDO::getSort))
                 .map(e -> {
-                    DepartmentVO vo = new DepartmentVO();
+                    DepartmentRespDTO vo = new DepartmentRespDTO();
                     BeanUtils.copyProperties(e, vo);
                     return vo;
                 }).collect(Collectors.toList());
@@ -62,7 +62,7 @@ public class DepartmentService {
      * @param all
      * @return
      */
-    private List<DepartmentVO> getChildren(DepartmentVO parent, List<DepartmentVO> all) {
+    private List<DepartmentRespDTO> getChildren(DepartmentRespDTO parent, List<DepartmentRespDTO> all) {
         return all.stream()
                 .filter(e -> Objects.equals(e.getParentId(), parent.getDepartmentId()))
                 .peek(e -> e.setChildren(getChildren(e, all)))
@@ -73,7 +73,7 @@ public class DepartmentService {
      * 部门新增
      * @param dto
      */
-    public void saveOne(DepartmentInsertDTO dto) {
+    public void saveOne(DepartmentInsertReqDTO dto) {
         // 查重
         DepartmentDO one = departmentDao.getByDepartmentName(dto.getDepartmentName());
         if (one != null) {
@@ -90,7 +90,7 @@ public class DepartmentService {
      * 部门更新
      * @param dto
      */
-    public void updateOne(DepartmentUpdateDTO dto) {
+    public void updateOne(DepartmentUpdateReqDTO dto) {
         if (Objects.equals(dto.getDepartmentId(), 1L)) {
             throw new BizException(UPDATE_DEPT_ERROR);
         }

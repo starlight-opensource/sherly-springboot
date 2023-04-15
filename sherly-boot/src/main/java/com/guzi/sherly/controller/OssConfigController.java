@@ -2,11 +2,7 @@ package com.guzi.sherly.controller;
 
 import com.guzi.sherly.common.model.PageResult;
 import com.guzi.sherly.common.model.Result;
-import com.guzi.sherly.modules.oss.dto.OssConfigInsertDTO;
-import com.guzi.sherly.modules.oss.dto.OssConfigPageDTO;
-import com.guzi.sherly.modules.oss.dto.OssConfigUpdateDTO;
-import com.guzi.sherly.modules.oss.vo.OssConfigPageVO;
-import com.guzi.sherly.modules.oss.vo.OssConfigVO;
+import com.guzi.sherly.modules.oss.dto.*;
 import com.guzi.sherly.service.OssConfigService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -34,14 +30,14 @@ public class OssConfigController {
     @GetMapping("/list_page")
     @PreAuthorize("hasAnyAuthority('oss_config:list_page')")
     @Operation(summary = "对象存储配置分页")
-    public Result<PageResult<OssConfigPageVO>> listPage(OssConfigPageDTO dto) {
+    public Result<PageResult<OssConfigPageRespDTO>> listPage(OssConfigPageReqDTO dto) {
         return Result.success(ossConfigService.listPage(dto));
     }
 
     @GetMapping("/get_one")
     @PreAuthorize("hasAnyAuthority('oss_config:get_one')")
     @Operation(summary = "对象存储配置详情")
-    public Result<OssConfigVO> getOne(@RequestParam Long configId) {
+    public Result<OssConfigRespDTO> getOne(@RequestParam Long configId) {
         return Result.success(ossConfigService.getOne(configId));
     }
 
@@ -56,7 +52,7 @@ public class OssConfigController {
     @PostMapping("/save_one")
     @PreAuthorize("hasAnyAuthority('oss_config:save_one')")
     @Operation(summary = "对象存储配置新增")
-    public Result saveOne(@RequestBody @Valid OssConfigInsertDTO dto) {
+    public Result saveOne(@RequestBody @Valid OssConfigInsertReqDTO dto) {
         ossConfigService.saveOne(dto);
         return Result.success();
     }
@@ -64,7 +60,7 @@ public class OssConfigController {
     @PutMapping("/update_one")
     @PreAuthorize("hasAnyAuthority('oss_config:update_one')")
     @Operation(summary = "对象存储配置更新")
-    public Result updateOne(@RequestBody @Valid OssConfigUpdateDTO dto) {
+    public Result updateOne(@RequestBody @Valid OssConfigUpdateReqDTO dto) {
         ossConfigService.updateOne(dto);
         return Result.success();
     }

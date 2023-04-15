@@ -1,12 +1,6 @@
 package com.guzi.sherly.controller;
 
-import com.guzi.sherly.admin.tenant.dto.TenantPackageInsertDTO;
-import com.guzi.sherly.admin.tenant.dto.TenantPackagePageDTO;
-import com.guzi.sherly.admin.tenant.dto.TenantPackageSelectDTO;
-import com.guzi.sherly.admin.tenant.dto.TenantPackageUpdateDTO;
-import com.guzi.sherly.admin.tenant.vo.TenantPackagePageVO;
-import com.guzi.sherly.admin.tenant.vo.TenantPackageSelectVO;
-import com.guzi.sherly.admin.tenant.vo.TenantPackageVO;
+import com.guzi.sherly.admin.tenant.dto.*;
 import com.guzi.sherly.common.enums.UsableEnum;
 import com.guzi.sherly.common.model.PageResult;
 import com.guzi.sherly.common.model.Result;
@@ -35,13 +29,13 @@ public class TenantPackageController {
 
     @GetMapping("/list_page")
     @Operation(summary = "租户套餐分页")
-    public Result<PageResult<TenantPackagePageVO>> listPage(TenantPackagePageDTO dto) {
+    public Result<PageResult<TenantPackagePageRespDTO>> listPage(TenantPackagePageReqDTO dto) {
         return Result.success(tenantPackageService.listPage(dto));
     }
 
     @PostMapping("/save_one")
     @Operation(summary = "租户套餐新增")
-    public Result saveOne(@RequestBody @Valid TenantPackageInsertDTO dto) {
+    public Result saveOne(@RequestBody @Valid TenantPackageInsertReqDTO dto) {
         tenantPackageService.saveOne(dto);
         return Result.success();
     }
@@ -55,20 +49,20 @@ public class TenantPackageController {
 
     @PutMapping("/update_one")
     @Operation(summary = "租户套餐更新")
-    public Result updateOne(@RequestBody @Valid TenantPackageUpdateDTO dto) {
+    public Result updateOne(@RequestBody @Valid TenantPackageUpdateReqDTO dto) {
         tenantPackageService.updateOne(dto);
         return Result.success();
     }
 
     @GetMapping("/list_all")
     @Operation(summary = "租户套餐查询")
-    public Result<List<TenantPackageSelectVO>> listAll(TenantPackageSelectDTO dto) {
+    public Result<List<TenantPackageSelectRespDTO>> listAll(TenantPackageSelectReqDTO dto) {
         return Result.success(tenantPackageService.listAll(dto));
     }
 
     @GetMapping("/get_one")
     @Operation(summary = "租户套餐菜单详情")
-    public Result<TenantPackageVO> getOne(@RequestParam Long tenantPackageId) {
+    public Result<TenantPackageRespDTO> getOne(@RequestParam Long tenantPackageId) {
         return Result.success(tenantPackageService.getOne(tenantPackageId));
     }
 

@@ -4,8 +4,8 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.guzi.sherly.admin.user.dto.UserPageDTO;
-import com.guzi.sherly.admin.user.dto.UserSelectDTO;
+import com.guzi.sherly.admin.user.dto.UserPageReqDTO;
+import com.guzi.sherly.admin.user.dto.UserSelectReqDTO;
 import com.guzi.sherly.admin.user.mapper.UserMapper;
 import com.guzi.sherly.admin.user.model.UserDO;
 import com.guzi.sherly.common.enums.UsableEnum;
@@ -27,7 +27,7 @@ public class UserDao extends SherlyServiceImpl<UserMapper, UserDO> {
      * @param dto
      * @return
      */
-    public IPage<UserDO> listPage(UserPageDTO dto) {
+    public IPage<UserDO> listPage(UserPageReqDTO dto) {
         SherlyLambdaQueryWrapper<UserDO> wrapper = new SherlyLambdaQueryWrapper<>();
         wrapper.likeIfExist(UserDO::getPhone, dto.getPhone())
                 .likeIfExist(UserDO::getRealName, dto.getRealName())
@@ -79,7 +79,7 @@ public class UserDao extends SherlyServiceImpl<UserMapper, UserDO> {
      * @param dto
      * @return
      */
-    public List<UserDO> listAll(UserSelectDTO dto) {
+    public List<UserDO> listAll(UserSelectReqDTO dto) {
         SherlyLambdaQueryWrapper<UserDO> wrapper = new SherlyLambdaQueryWrapper<>();
         wrapper
                 .select(UserDO.class, dto.getQuery())

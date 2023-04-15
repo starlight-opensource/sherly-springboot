@@ -1,12 +1,6 @@
 package com.guzi.sherly.controller;
 
-import com.guzi.sherly.admin.user.dto.UserInsertDTO;
-import com.guzi.sherly.admin.user.dto.UserPageDTO;
-import com.guzi.sherly.admin.user.dto.UserSelectDTO;
-import com.guzi.sherly.admin.user.dto.UserUpdateDTO;
-import com.guzi.sherly.admin.user.vo.UserPageVo;
-import com.guzi.sherly.admin.user.vo.UserSelectVO;
-import com.guzi.sherly.admin.user.vo.UserVo;
+import com.guzi.sherly.admin.user.dto.*;
 import com.guzi.sherly.common.enums.UsableEnum;
 import com.guzi.sherly.common.model.PageResult;
 import com.guzi.sherly.common.model.Result;
@@ -38,7 +32,7 @@ public class UserController {
     @GetMapping("/list_page")
     @PreAuthorize("hasAnyAuthority('user:list_page')")
     @Operation(summary = "用户分页")
-    public Result<PageResult<UserPageVo>> listPage(UserPageDTO dto) {
+    public Result<PageResult<UserPageRespDTO>> listPage(UserPageReqDTO dto) {
         return Result.success(userService.listPage(dto));
     }
 
@@ -52,7 +46,7 @@ public class UserController {
     @GetMapping("/get_one")
     @PreAuthorize("hasAnyAuthority('user:get_one')")
     @Operation(summary = "用户详情")
-    public Result<UserVo> getOne(@RequestParam Long userId) {
+    public Result<UserRespDTO> getOne(@RequestParam Long userId) {
         return Result.success(userService.getOne(userId));
     }
 
@@ -67,7 +61,7 @@ public class UserController {
     @PostMapping("/save_one")
     @PreAuthorize("hasAnyAuthority('user:save_one')")
     @Operation(summary = "用户新增")
-    public Result saveOne(@RequestBody @Valid UserInsertDTO dto) {
+    public Result saveOne(@RequestBody @Valid UserInsertReqDTO dto) {
         userService.saveOne(dto);
         return Result.success();
     }
@@ -75,7 +69,7 @@ public class UserController {
     @PutMapping("/update_one")
     @PreAuthorize("hasAnyAuthority('user:update_one')")
     @Operation(summary = "用户更新")
-    public Result updateOne(@RequestBody @Valid UserUpdateDTO dto) {
+    public Result updateOne(@RequestBody @Valid UserUpdateReqDTO dto) {
         userService.updateOne(dto);
         return Result.success();
     }
@@ -90,7 +84,7 @@ public class UserController {
 
     @GetMapping("/list_all")
     @Operation(summary = "用户查询")
-    public Result<List<UserSelectVO>> listAll(UserSelectDTO dto) {
+    public Result<List<UserSelectRespDTO>> listAll(UserSelectReqDTO dto) {
         return Result.success(userService.listAll(dto));
     }
 }

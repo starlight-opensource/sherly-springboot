@@ -1,13 +1,13 @@
 package com.guzi.sherly.controller;
 
-import com.guzi.sherly.admin.user.dto.UserUpdatePasswordDTO;
-import com.guzi.sherly.admin.useronline.dto.UserSelfUpdateDTO;
-import com.guzi.sherly.admin.useronline.vo.UserSelfVO;
+import com.guzi.sherly.admin.user.dto.UserUpdatePasswordReqDTO;
+import com.guzi.sherly.admin.useronline.dto.UserSelfRespDTO;
+import com.guzi.sherly.admin.useronline.dto.UserSelfUpdateReqDTO;
 import com.guzi.sherly.common.model.PageResult;
 import com.guzi.sherly.common.model.Result;
 import com.guzi.sherly.manager.OssManager;
-import com.guzi.sherly.modules.log.dto.OperationLogSelfPageDTO;
-import com.guzi.sherly.modules.log.vo.OperationLogPageVO;
+import com.guzi.sherly.modules.log.dto.OperationLogPageRespDTO;
+import com.guzi.sherly.modules.log.dto.OperationLogSelfPageReqDTO;
 import com.guzi.sherly.service.UserSelfService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -36,20 +36,20 @@ public class UserSelfController {
 
     @GetMapping("/get_self")
     @Operation(summary = "用户个人中心")
-    public Result<UserSelfVO> getSelf() {
+    public Result<UserSelfRespDTO> getSelf() {
         return Result.success(userSelfService.getSelf());
     }
 
     @PutMapping("/update_self")
     @Operation(summary = "用户个人中心更新")
-    public Result updateSelf(@RequestBody @Valid UserSelfUpdateDTO dto) {
+    public Result updateSelf(@RequestBody @Valid UserSelfUpdateReqDTO dto) {
         userSelfService.updateSelf(dto);
         return Result.success();
     }
 
     @PutMapping("/update_password")
     @Operation(summary = "用户修改密码")
-    public Result updatePassword(@RequestBody @Valid UserUpdatePasswordDTO dto) {
+    public Result updatePassword(@RequestBody @Valid UserUpdatePasswordReqDTO dto) {
         userSelfService.updatePassword(dto);
         return Result.success();
     }
@@ -64,7 +64,7 @@ public class UserSelfController {
 
     @GetMapping("/operation_log/list_page")
     @Operation(summary = "个人中心操作日志列表")
-    public Result<PageResult<OperationLogPageVO>> operationLog(OperationLogSelfPageDTO dto) {
+    public Result<PageResult<OperationLogPageRespDTO>> operationLog(OperationLogSelfPageReqDTO dto) {
         return Result.success(userSelfService.operationLogListPage(dto));
     }
 }

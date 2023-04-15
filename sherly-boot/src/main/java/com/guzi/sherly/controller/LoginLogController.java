@@ -3,8 +3,8 @@ package com.guzi.sherly.controller;
 import com.guzi.sherly.common.model.PageResult;
 import com.guzi.sherly.common.model.Result;
 import com.guzi.sherly.manager.LoginLogManager;
-import com.guzi.sherly.modules.log.dto.LoginLogPageDTO;
-import com.guzi.sherly.modules.log.vo.LoginLogPageVO;
+import com.guzi.sherly.modules.log.dto.LoginLogPageReqDTO;
+import com.guzi.sherly.modules.log.dto.LoginLogPageRespDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -32,7 +32,7 @@ public class LoginLogController {
     @GetMapping("/list_page")
     @PreAuthorize("hasAnyAuthority('login_log:list_page')")
     @Operation(summary = "登录日志分页")
-    public Result<PageResult<LoginLogPageVO>> listPage(LoginLogPageDTO dto) {
+    public Result<PageResult<LoginLogPageRespDTO>> listPage(LoginLogPageReqDTO dto) {
         return Result.success(loginLogManager.listPage(dto));
     }
 

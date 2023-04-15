@@ -3,8 +3,8 @@ package com.guzi.sherly.admin.role.dao;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.guzi.sherly.admin.role.dto.RolePageDTO;
-import com.guzi.sherly.admin.role.dto.RoleSelectDTO;
+import com.guzi.sherly.admin.role.dto.RolePageReqDTO;
+import com.guzi.sherly.admin.role.dto.RoleSelectReqDTO;
 import com.guzi.sherly.admin.role.mapper.RoleMapper;
 import com.guzi.sherly.admin.role.model.RoleDO;
 import com.guzi.sherly.modules.mybatisplus.service.SherlyServiceImpl;
@@ -25,7 +25,7 @@ public class RoleDao extends SherlyServiceImpl<RoleMapper, RoleDO> {
      * @param dto
      * @return
      */
-    public IPage<RoleDO> listPage(RolePageDTO dto) {
+    public IPage<RoleDO> listPage(RolePageReqDTO dto) {
         SherlyLambdaQueryWrapper<RoleDO> wrapper = new SherlyLambdaQueryWrapper<>();
         wrapper
                 .likeIfExist(RoleDO::getRoleName, dto.getRoleName());
@@ -48,7 +48,7 @@ public class RoleDao extends SherlyServiceImpl<RoleMapper, RoleDO> {
      * @param dto
      * @return
      */
-    public List<RoleDO> listAll(RoleSelectDTO dto) {
+    public List<RoleDO> listAll(RoleSelectReqDTO dto) {
         LambdaQueryWrapper<RoleDO> wrapper = new LambdaQueryWrapper<>();
         return this.list(wrapper);
     }

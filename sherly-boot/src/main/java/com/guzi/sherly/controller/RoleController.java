@@ -1,12 +1,6 @@
 package com.guzi.sherly.controller;
 
-import com.guzi.sherly.admin.role.dto.RoleInsertDTO;
-import com.guzi.sherly.admin.role.dto.RolePageDTO;
-import com.guzi.sherly.admin.role.dto.RoleSelectDTO;
-import com.guzi.sherly.admin.role.dto.RoleUpdateDTO;
-import com.guzi.sherly.admin.role.vo.RolePageVO;
-import com.guzi.sherly.admin.role.vo.RoleSelectVO;
-import com.guzi.sherly.admin.role.vo.RoleVO;
+import com.guzi.sherly.admin.role.dto.*;
 import com.guzi.sherly.common.model.PageResult;
 import com.guzi.sherly.common.model.Result;
 import com.guzi.sherly.service.RoleService;
@@ -36,21 +30,21 @@ public class RoleController {
     @GetMapping("/list_page")
     @PreAuthorize("hasAnyAuthority('role:list_page')")
     @Operation(summary = "角色分页")
-    public Result<PageResult<RolePageVO>> list(RolePageDTO dto) {
+    public Result<PageResult<RolePageRespDTO>> list(RolePageReqDTO dto) {
         return Result.success(roleService.listPage(dto));
     }
 
     @GetMapping("/get_one")
     @PreAuthorize("hasAnyAuthority('role:get_one')")
     @Operation(summary = "角色详情")
-    public Result<RoleVO> getOne(@RequestParam Long roleId) {
+    public Result<RoleRespDTO> getOne(@RequestParam Long roleId) {
         return Result.success(roleService.getOne(roleId));
     }
 
     @PostMapping("/save_one")
     @PreAuthorize("hasAnyAuthority('role:save_one')")
     @Operation(summary = "角色新增")
-    public Result saveOne(@RequestBody @Valid RoleInsertDTO dto) {
+    public Result saveOne(@RequestBody @Valid RoleInsertReqDTO dto) {
         roleService.saveOne(dto);
         return Result.success();
     }
@@ -58,7 +52,7 @@ public class RoleController {
     @PutMapping("/update_one")
     @PreAuthorize("hasAnyAuthority('role:update_one')")
     @Operation(summary = "角色更新")
-    public Result updateOne(@RequestBody @Valid RoleUpdateDTO dto) {
+    public Result updateOne(@RequestBody @Valid RoleUpdateReqDTO dto) {
         roleService.updateOne(dto);
         return Result.success();
     }
@@ -73,7 +67,7 @@ public class RoleController {
 
     @GetMapping("/list_all")
     @Operation(summary = "角色查询")
-    public Result<List<RoleSelectVO>> listAll(RoleSelectDTO dto) {
+    public Result<List<RoleSelectRespDTO>> listAll(RoleSelectReqDTO dto) {
         return Result.success(roleService.listAll(dto));
     }
 }

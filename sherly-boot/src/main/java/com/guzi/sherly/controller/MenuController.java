@@ -1,8 +1,8 @@
 package com.guzi.sherly.controller;
 
-import com.guzi.sherly.admin.menu.dto.MenuInsertDTO;
-import com.guzi.sherly.admin.menu.dto.MenuUpdateDTO;
-import com.guzi.sherly.admin.menu.vo.MenuVO;
+import com.guzi.sherly.admin.menu.dto.MenuInsertReqDTO;
+import com.guzi.sherly.admin.menu.dto.MenuRespDTO;
+import com.guzi.sherly.admin.menu.dto.MenuUpdateReqDTO;
 import com.guzi.sherly.common.model.Result;
 import com.guzi.sherly.service.MenuService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -30,14 +30,14 @@ public class MenuController {
 
     @GetMapping("/list_tree")
     @Operation(summary = "查询菜单树")
-    public Result<List<MenuVO>> listTree() {
+    public Result<List<MenuRespDTO>> listTree() {
         return Result.success(menuService.listTree());
     }
 
     @PostMapping("/save_one")
     @PreAuthorize("hasAnyAuthority('menu:save_one')")
     @Operation(summary = "菜单新增")
-    public Result saveOne(@RequestBody @Valid MenuInsertDTO dto) {
+    public Result saveOne(@RequestBody @Valid MenuInsertReqDTO dto) {
         menuService.saveOne(dto);
         return Result.success();
     }
@@ -53,7 +53,7 @@ public class MenuController {
     @PutMapping("/update_one")
     @PreAuthorize("hasAnyAuthority('menu:update_one')")
     @Operation(summary = "菜单修改")
-    public Result updateOne(@RequestBody @Valid MenuUpdateDTO dto) {
+    public Result updateOne(@RequestBody @Valid MenuUpdateReqDTO dto) {
         menuService.updateOne(dto);
         return Result.success();
     }

@@ -1,6 +1,6 @@
 package com.guzi.sherly.controller;
 
-import com.guzi.sherly.admin.generic.vo.BasicInfoVO;
+import com.guzi.sherly.admin.generic.dto.BasicInfoRespDTO;
 import com.guzi.sherly.common.model.Result;
 import com.guzi.sherly.service.GenericService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -27,7 +27,7 @@ public class GenericController {
 
     @GetMapping("/basic_data")
     @Operation(summary = "用户登录基本信息")
-    public Result<BasicInfoVO> getBasicData() {
+    public Result<BasicInfoRespDTO> getBasicData() {
         return Result.success(genericService.getBasicData());
     }
 

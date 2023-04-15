@@ -1,10 +1,10 @@
 package com.guzi.sherly.service;
 
 import com.guzi.sherly.admin.menu.dao.MenuDao;
-import com.guzi.sherly.admin.menu.dto.MenuInsertDTO;
-import com.guzi.sherly.admin.menu.dto.MenuUpdateDTO;
+import com.guzi.sherly.admin.menu.dto.MenuInsertReqDTO;
+import com.guzi.sherly.admin.menu.dto.MenuRespDTO;
+import com.guzi.sherly.admin.menu.dto.MenuUpdateReqDTO;
 import com.guzi.sherly.admin.menu.model.MenuDO;
-import com.guzi.sherly.admin.menu.vo.MenuVO;
 import com.guzi.sherly.admin.role.dao.RoleMenuDao;
 import com.guzi.sherly.common.exception.BizException;
 import org.springframework.beans.BeanUtils;
@@ -36,15 +36,15 @@ public class MenuService {
      * 查询菜单树
      * @return
      */
-    public List<MenuVO> listTree() {
+    public List<MenuRespDTO> listTree() {
         List<MenuDO> list = menuDao.list();
 
         // 对象转换成vo类型
-        List<MenuVO> all = list.stream().map(e -> {
-            MenuVO menuVO = new MenuVO();
-            BeanUtils.copyProperties(e, menuVO);
-            return menuVO;
-        }).sorted(Comparator.comparing(MenuVO::getSort)).collect(Collectors.toList());
+        List<MenuRespDTO> all = list.stream().map(e -> {
+            MenuRespDTO menuRespDTO = new MenuRespDTO();
+            BeanUtils.copyProperties(e, menuRespDTO);
+            return menuRespDTO;
+        }).sorted(Comparator.comparing(MenuRespDTO::getSort)).collect(Collectors.toList());
 
         return all.stream().filter(e -> Objects.equals(e.getParentId(), ROOT_PARENT_ID))
                 .peek(e -> e.setChildren(getChildren(e, all)))
@@ -57,7 +57,7 @@ public class MenuService {
      * @param all
      * @return
      */
-    private List<MenuVO> getChildren(MenuVO parent, List<MenuVO> all) {
+    private List<MenuRespDTO> getChildren(MenuRespDTO parent, List<MenuRespDTO> all) {
         return all.stream()
                 .filter(e -> Objects.equals(e.getParentId(), parent.getMenuId()))
                 .peek(e -> e.setChildren(getChildren(e, all)))
@@ -68,7 +68,7 @@ public class MenuService {
      * 菜单新增
      * @param dto
      */
-    public void saveOne(MenuInsertDTO dto) {
+    public void saveOne(MenuInsertReqDTO dto) {
         MenuDO menuDO = new MenuDO();
         BeanUtils.copyProperties(dto, menuDO);
         menuDao.save(menuDO);
@@ -92,7 +92,7 @@ public class MenuService {
      * 菜单更新
      * @param dto
      */
-    public void updateOne(MenuUpdateDTO dto) {
+    public void updateOne(MenuUpdateReqDTO dto) {
         if (Objects.equals(dto.getParentId(), dto.getMenuId())) {
             throw new BizException(MENU_PARENT_SELF);
         }

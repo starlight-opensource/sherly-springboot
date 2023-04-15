@@ -4,8 +4,8 @@ import cn.hutool.core.io.IoUtil;
 import com.guzi.sherly.common.model.PageResult;
 import com.guzi.sherly.common.model.Result;
 import com.guzi.sherly.manager.OssManager;
-import com.guzi.sherly.modules.oss.dto.OssFilePageDTO;
-import com.guzi.sherly.modules.oss.vo.OssFilePageVO;
+import com.guzi.sherly.modules.oss.dto.OssFilePageReqDTO;
+import com.guzi.sherly.modules.oss.dto.OssFilePageRespDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.MediaType;
@@ -35,7 +35,7 @@ public class OssController {
     @GetMapping("/list_page")
     @PreAuthorize("hasAnyAuthority('oss:list_page')")
     @Operation(summary = "文件分页")
-    public Result<PageResult<OssFilePageVO>> listPage(OssFilePageDTO dto) {
+    public Result<PageResult<OssFilePageRespDTO>> listPage(OssFilePageReqDTO dto) {
         return Result.success(ossManager.listPage(dto));
     }
 

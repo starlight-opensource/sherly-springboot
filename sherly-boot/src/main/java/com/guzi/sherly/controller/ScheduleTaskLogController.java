@@ -3,9 +3,9 @@ package com.guzi.sherly.controller;
 import com.guzi.sherly.common.model.PageResult;
 import com.guzi.sherly.common.model.Result;
 import com.guzi.sherly.manager.ScheduleTaskLogManager;
-import com.guzi.sherly.modules.quartz.dto.ScheduleTaskLogPageDTO;
-import com.guzi.sherly.modules.quartz.vo.ScheduleTaskLogPageVO;
-import com.guzi.sherly.modules.quartz.vo.ScheduleTaskLogVO;
+import com.guzi.sherly.modules.quartz.dto.ScheduleTaskLogPageReqDTO;
+import com.guzi.sherly.modules.quartz.dto.ScheduleTaskLogPageRespDTO;
+import com.guzi.sherly.modules.quartz.dto.ScheduleTaskLogRespDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.validation.annotation.Validated;
@@ -31,13 +31,13 @@ public class ScheduleTaskLogController {
 
     @GetMapping("/list_page")
     @Operation(summary = "定时任务日志分页")
-    public Result<PageResult<ScheduleTaskLogPageVO>> listPage(ScheduleTaskLogPageDTO dto) {
+    public Result<PageResult<ScheduleTaskLogPageRespDTO>> listPage(ScheduleTaskLogPageReqDTO dto) {
         return Result.success(scheduleTaskLogManager.listPage(dto));
     }
 
     @GetMapping("/get_one")
     @Operation(summary = "定时任务日志详情")
-    public Result<ScheduleTaskLogVO> getOne(@RequestParam Long scheduleTaskLogId) {
+    public Result<ScheduleTaskLogRespDTO> getOne(@RequestParam Long scheduleTaskLogId) {
         return Result.success(scheduleTaskLogManager.getOne(scheduleTaskLogId));
     }
 }

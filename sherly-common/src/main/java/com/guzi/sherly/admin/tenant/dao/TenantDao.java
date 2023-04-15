@@ -3,7 +3,7 @@ package com.guzi.sherly.admin.tenant.dao;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.guzi.sherly.admin.tenant.dto.TenantPageDTO;
+import com.guzi.sherly.admin.tenant.dto.TenantPageReqDTO;
 import com.guzi.sherly.admin.tenant.mapper.TenantMapper;
 import com.guzi.sherly.admin.tenant.model.TenantDO;
 import com.guzi.sherly.modules.mybatisplus.service.SherlyServiceImpl;
@@ -40,7 +40,7 @@ public class TenantDao extends SherlyServiceImpl<TenantMapper, TenantDO> {
      * @param dto
      * @return
      */
-    public IPage<TenantDO> listPage(TenantPageDTO dto) {
+    public IPage<TenantDO> listPage(TenantPageReqDTO dto) {
         SherlyLambdaQueryWrapper<TenantDO> wrapper = new SherlyLambdaQueryWrapper<>();
         wrapper
                 .likeIfExist(TenantDO::getTenantName, dto.getTenantName())

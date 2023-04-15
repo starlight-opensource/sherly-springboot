@@ -4,7 +4,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.guzi.sherly.modules.mybatisplus.service.SherlyServiceImpl;
 import com.guzi.sherly.modules.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
-import com.guzi.sherly.modules.oss.dto.OssFilePageDTO;
+import com.guzi.sherly.modules.oss.dto.OssFilePageReqDTO;
 import com.guzi.sherly.modules.oss.mapper.OssFileMapper;
 import com.guzi.sherly.modules.oss.model.OssFileDO;
 import org.springframework.stereotype.Service;
@@ -20,7 +20,7 @@ public class OssFileDao extends SherlyServiceImpl<OssFileMapper, OssFileDO> {
      * @param dto
      * @return
      */
-    public IPage<OssFileDO> listPage(OssFilePageDTO dto) {
+    public IPage<OssFileDO> listPage(OssFilePageReqDTO dto) {
         SherlyLambdaQueryWrapper<OssFileDO> wrapper = new SherlyLambdaQueryWrapper<>();
         wrapper
                 .likeIfExist(OssFileDO::getFileName, dto.getFileName())

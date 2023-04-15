@@ -3,10 +3,10 @@ package com.guzi.sherly.controller;
 import com.guzi.sherly.common.model.PageResult;
 import com.guzi.sherly.common.model.Result;
 import com.guzi.sherly.modules.log.annotation.SherlyLog;
-import com.guzi.sherly.modules.log.dto.OperationLogPageDTO;
+import com.guzi.sherly.modules.log.dto.OperationLogPageReqDTO;
+import com.guzi.sherly.modules.log.dto.OperationLogPageRespDTO;
+import com.guzi.sherly.modules.log.dto.OperationLogRespDTO;
 import com.guzi.sherly.modules.log.service.OperationLogManager;
-import com.guzi.sherly.modules.log.vo.OperationLogPageVO;
-import com.guzi.sherly.modules.log.vo.OperationLogVO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -32,7 +32,7 @@ public class OperationLogController {
     @PreAuthorize("hasAnyAuthority('operation_log:list_page')")
     @Operation(summary = "操作日志分页")
     @SherlyLog(noRecord = true)
-    public Result<PageResult<OperationLogPageVO>> listPage(OperationLogPageDTO dto) {
+    public Result<PageResult<OperationLogPageRespDTO>> listPage(OperationLogPageReqDTO dto) {
         return Result.success(operationLogManager.listPage(dto));
     }
 
@@ -40,7 +40,7 @@ public class OperationLogController {
     @PreAuthorize("hasAnyAuthority('operation_log:get_one')")
     @Operation(summary = "操作日志详情")
     @SherlyLog(noRecord = true)
-    public Result<OperationLogVO> getOne(@RequestParam Long logId) {
+    public Result<OperationLogRespDTO> getOne(@RequestParam Long logId) {
         return Result.success(operationLogManager.getOne(logId));
     }
 

@@ -2,9 +2,9 @@ package com.guzi.sherly.controller;
 
 import com.guzi.sherly.common.model.Result;
 import com.guzi.sherly.manager.EmailManager;
-import com.guzi.sherly.modules.email.dto.EmailConfigDTO;
-import com.guzi.sherly.modules.email.dto.EmailSendDTO;
-import com.guzi.sherly.modules.email.vo.EmailConfigVO;
+import com.guzi.sherly.modules.email.dto.EmailConfigReqDTO;
+import com.guzi.sherly.modules.email.dto.EmailConfigRespDTO;
+import com.guzi.sherly.modules.email.dto.EmailSendReqDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -30,14 +30,14 @@ public class EmailController {
     @GetMapping("/get_one")
     @PreAuthorize("hasAnyAuthority('email:get_one')")
     @Operation(summary = "邮件配置详情")
-    public Result<EmailConfigVO> getOne() {
+    public Result<EmailConfigRespDTO> getOne() {
         return Result.success(emailManager.getOne());
     }
 
     @PostMapping("/save_or_update")
     @PreAuthorize("hasAnyAuthority('email:save_or_update')")
     @Operation(summary = "邮件配置保存或修改")
-    public Result saveOrUpdateOne(@RequestBody @Valid EmailConfigDTO dto) {
+    public Result saveOrUpdateOne(@RequestBody @Valid EmailConfigReqDTO dto) {
         emailManager.saveOrUpdate(dto);
         return Result.success();
     }
@@ -45,7 +45,7 @@ public class EmailController {
     @PostMapping("/send")
     @PreAuthorize("hasAnyAuthority('email:send')")
     @Operation(summary = "邮件发送")
-    public Result send(@RequestBody @Valid EmailSendDTO dto) {
+    public Result send(@RequestBody @Valid EmailSendReqDTO dto) {
         emailManager.send(dto);
         return Result.success();
     }

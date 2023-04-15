@@ -5,7 +5,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.guzi.sherly.common.enums.UsableEnum;
 import com.guzi.sherly.modules.mybatisplus.service.SherlyServiceImpl;
 import com.guzi.sherly.modules.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
-import com.guzi.sherly.modules.quartz.dto.ScheduleTaskPageDTO;
+import com.guzi.sherly.modules.quartz.dto.ScheduleTaskPageReqDTO;
 import com.guzi.sherly.modules.quartz.mapper.ScheduleTaskMapper;
 import com.guzi.sherly.modules.quartz.model.ScheduleTaskDO;
 import org.springframework.stereotype.Service;
@@ -21,7 +21,7 @@ public class ScheduleTaskDao extends SherlyServiceImpl<ScheduleTaskMapper, Sched
      * @param dto
      * @return
      */
-    public Page<ScheduleTaskDO> listPage(ScheduleTaskPageDTO dto) {
+    public Page<ScheduleTaskDO> listPage(ScheduleTaskPageReqDTO dto) {
         SherlyLambdaQueryWrapper<ScheduleTaskDO> wrapper = new SherlyLambdaQueryWrapper<>();
         return this.page(new Page<>(dto.getCurrent(), dto.getSize()), wrapper);
     }

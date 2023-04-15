@@ -3,12 +3,12 @@ package com.guzi.sherly.manager;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.guzi.sherly.common.model.PageResult;
 import com.guzi.sherly.modules.notice.dao.NoticeDao;
-import com.guzi.sherly.modules.notice.dto.NoticeClearListDTO;
-import com.guzi.sherly.modules.notice.dto.NoticePageDTO;
-import com.guzi.sherly.modules.notice.dto.NoticeResetListDTO;
+import com.guzi.sherly.modules.notice.dto.NoticeClearListReqDTO;
+import com.guzi.sherly.modules.notice.dto.NoticePageReqDTO;
+import com.guzi.sherly.modules.notice.dto.NoticePageRespDTO;
+import com.guzi.sherly.modules.notice.dto.NoticeResetListReqDTO;
 import com.guzi.sherly.modules.notice.enums.NoticeTypeEnum;
 import com.guzi.sherly.modules.notice.model.NoticeDO;
-import com.guzi.sherly.modules.notice.vo.NoticePageVO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
@@ -51,10 +51,10 @@ public class NoticeManager {
      * @param dto
      * @return
      */
-    public PageResult<NoticePageVO> listPage(NoticePageDTO dto) {
+    public PageResult<NoticePageRespDTO> listPage(NoticePageReqDTO dto) {
         Page<NoticeDO> page = noticeDao.listPage(dto);
-        List<NoticePageVO> result = page.getRecords().stream().map(e -> {
-            NoticePageVO vo = new NoticePageVO();
+        List<NoticePageRespDTO> result = page.getRecords().stream().map(e -> {
+            NoticePageRespDTO vo = new NoticePageRespDTO();
             BeanUtils.copyProperties(e, vo);
             return vo;
         }).collect(Collectors.toList());
@@ -66,7 +66,7 @@ public class NoticeManager {
      * 消息部分设置已读
      * @param dto
      */
-    public void clearList(NoticeClearListDTO dto) {
+    public void clearList(NoticeClearListReqDTO dto) {
         List<Long> noticeIds = dto.getNoticeIds();
         noticeDao.clearList(noticeIds);
     }
@@ -82,7 +82,7 @@ public class NoticeManager {
      * 消息部分设置未读
      * @param dto
      */
-    public void resetList(NoticeResetListDTO dto) {
+    public void resetList(NoticeResetListReqDTO dto) {
         List<Long> noticeIds = dto.getNoticeIds();
         noticeDao.resetList(noticeIds);
     }

@@ -11,10 +11,10 @@ import com.guzi.sherly.modules.oss.client.OssClient;
 import com.guzi.sherly.modules.oss.client.OssClientFactory;
 import com.guzi.sherly.modules.oss.dao.OssConfigDao;
 import com.guzi.sherly.modules.oss.dao.OssFileDao;
-import com.guzi.sherly.modules.oss.dto.OssFilePageDTO;
+import com.guzi.sherly.modules.oss.dto.OssFilePageReqDTO;
+import com.guzi.sherly.modules.oss.dto.OssFilePageRespDTO;
 import com.guzi.sherly.modules.oss.model.OssConfigDO;
 import com.guzi.sherly.modules.oss.model.OssFileDO;
-import com.guzi.sherly.modules.oss.vo.OssFilePageVO;
 import com.guzi.sherly.modules.security.util.SecurityUtil;
 import lombok.SneakyThrows;
 import org.springframework.beans.BeanUtils;
@@ -120,17 +120,17 @@ public class OssManager {
      * @param dto
      * @return
      */
-    public PageResult<OssFilePageVO> listPage(OssFilePageDTO dto) {
+    public PageResult<OssFilePageRespDTO> listPage(OssFilePageReqDTO dto) {
         OssClient ossClient = this.getOssClient();
         if (ossClient == null) {
             return PageResult.buildEmpty();
         }
         IPage<OssFileDO> page = ossFileDao.listPage(dto);
 
-        List<OssFilePageVO> result = page.getRecords().stream().map(e -> {
-            OssFilePageVO ossFilePageVO = new OssFilePageVO();
-            BeanUtils.copyProperties(e, ossFilePageVO);
-            return ossFilePageVO;
+        List<OssFilePageRespDTO> result = page.getRecords().stream().map(e -> {
+            OssFilePageRespDTO ossFilePageRespDTO = new OssFilePageRespDTO();
+            BeanUtils.copyProperties(e, ossFilePageRespDTO);
+            return ossFilePageRespDTO;
         }).collect(Collectors.toList());
 
         return PageResult.build(result, page.getTotal());

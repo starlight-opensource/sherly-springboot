@@ -1,10 +1,10 @@
 package com.guzi.sherly.modules.log.service;
 
 import com.guzi.sherly.common.model.PageResult;
-import com.guzi.sherly.modules.log.dto.OperationLogPageDTO;
+import com.guzi.sherly.modules.log.dto.OperationLogPageReqDTO;
+import com.guzi.sherly.modules.log.dto.OperationLogPageRespDTO;
+import com.guzi.sherly.modules.log.dto.OperationLogRespDTO;
 import com.guzi.sherly.modules.log.model.OperationLogDO;
-import com.guzi.sherly.modules.log.vo.OperationLogPageVO;
-import com.guzi.sherly.modules.log.vo.OperationLogVO;
 import org.springframework.scheduling.annotation.Async;
 
 /**
@@ -25,14 +25,14 @@ public interface OperationLogManager {
      * @param dto
      * @return
      */
-    PageResult<OperationLogPageVO> listPage(OperationLogPageDTO dto);
+    PageResult<OperationLogPageRespDTO> listPage(OperationLogPageReqDTO dto);
 
     /**
      * 日志详情
      * @param logId
      * @return
      */
-    OperationLogVO getOne(Long logId);
+    OperationLogRespDTO getOne(Long logId);
 
     /**
      * 日志清空

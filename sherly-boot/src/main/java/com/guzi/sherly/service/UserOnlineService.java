@@ -1,8 +1,8 @@
 package com.guzi.sherly.service;
 
-import com.guzi.sherly.admin.user.dto.UserOnlineSelectDTO;
+import com.guzi.sherly.admin.user.dto.UserOnlineSelectReqDTO;
 import com.guzi.sherly.admin.useronline.model.UserOnline;
-import com.guzi.sherly.admin.userself.vo.UserOnlineSelectVO;
+import com.guzi.sherly.admin.userself.dto.UserOnlineSelectRespDTO;
 import com.guzi.sherly.common.constants.RedisKey;
 import com.guzi.sherly.modules.security.model.RedisSecurityModel;
 import com.guzi.sherly.modules.security.util.SecurityUtil;
@@ -32,7 +32,7 @@ public class UserOnlineService {
      * @return
      */
     @SneakyThrows
-    public List<UserOnlineSelectVO> listAll(UserOnlineSelectDTO dto) {
+    public List<UserOnlineSelectRespDTO> listAll(UserOnlineSelectReqDTO dto) {
         // 获取所有在线用户的redisKey
         Set<String> keys = redisTemplate.keys(RedisKey.SESSION_ID + "*");
 
@@ -41,7 +41,7 @@ public class UserOnlineService {
             return Collections.emptyList();
         }
 
-        List<UserOnlineSelectVO> result = new ArrayList<>();
+        List<UserOnlineSelectRespDTO> result = new ArrayList<>();
         for (String key : keys) {
 
             RedisSecurityModel redisSecurityModel = (RedisSecurityModel) redisTemplate.opsForValue().get(key);
@@ -59,12 +59,12 @@ public class UserOnlineService {
             if (dto.getPhone() != null && !userOnline.getPhone().contains(dto.getPhone())) {
                 continue;
             }
-            UserOnlineSelectVO vo = new UserOnlineSelectVO();
+            UserOnlineSelectRespDTO vo = new UserOnlineSelectRespDTO();
             BeanUtils.copyProperties(userOnline, vo);
             vo.setSessionId(sessionId);
             result.add(vo);
         }
-        return result.stream().sorted(Comparator.comparing(UserOnlineSelectVO::getLoginTime).reversed()).collect(Collectors.toList());
+        return result.stream().sorted(Comparator.comparing(UserOnlineSelectRespDTO::getLoginTime).reversed()).collect(Collectors.toList());
     }
 
     /**

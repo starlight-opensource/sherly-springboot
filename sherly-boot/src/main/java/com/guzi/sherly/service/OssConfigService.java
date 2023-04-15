@@ -6,13 +6,9 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.guzi.sherly.common.model.PageResult;
 import com.guzi.sherly.modules.oss.client.OssClientFactory;
 import com.guzi.sherly.modules.oss.dao.OssConfigDao;
-import com.guzi.sherly.modules.oss.dto.OssConfigInsertDTO;
-import com.guzi.sherly.modules.oss.dto.OssConfigPageDTO;
-import com.guzi.sherly.modules.oss.dto.OssConfigUpdateDTO;
+import com.guzi.sherly.modules.oss.dto.*;
 import com.guzi.sherly.modules.oss.model.OssClientConfig;
 import com.guzi.sherly.modules.oss.model.OssConfigDO;
-import com.guzi.sherly.modules.oss.vo.OssConfigPageVO;
-import com.guzi.sherly.modules.oss.vo.OssConfigVO;
 import com.guzi.sherly.modules.security.util.SecurityUtil;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
@@ -44,11 +40,11 @@ public class OssConfigService {
      * @param dto
      * @return
      */
-    public PageResult<OssConfigPageVO> listPage(OssConfigPageDTO dto) {
+    public PageResult<OssConfigPageRespDTO> listPage(OssConfigPageReqDTO dto) {
         IPage<OssConfigDO> page = ossConfigDao.page(new Page<>(dto.getCurrent(), dto.getSize()));
 
-        List<OssConfigPageVO> result = page.getRecords().stream().map(e -> {
-            OssConfigPageVO vo = new OssConfigPageVO();
+        List<OssConfigPageRespDTO> result = page.getRecords().stream().map(e -> {
+            OssConfigPageRespDTO vo = new OssConfigPageRespDTO();
             BeanUtils.copyProperties(e, vo);
             return vo;
         }).collect(Collectors.toList());
@@ -61,13 +57,13 @@ public class OssConfigService {
      * @param configId
      * @return
      */
-    public OssConfigVO getOne(Long configId) {
+    public OssConfigRespDTO getOne(Long configId) {
         OssConfigDO ossConfigDO = ossConfigDao.getById(configId);
         OssClientConfig config = ossConfigDO.getConfig();
         String configStr = JSONUtil.toJsonStr(config);
         Map<String, Object> map = JSONUtil.toBean(configStr, Map.class);
 
-        OssConfigVO vo = new OssConfigVO();
+        OssConfigRespDTO vo = new OssConfigRespDTO();
         BeanUtils.copyProperties(ossConfigDO, vo);
         vo.setConfig(map);
 
@@ -78,7 +74,7 @@ public class OssConfigService {
      * 对象存储配置新增
      * @param dto
      */
-    public void saveOne(OssConfigInsertDTO dto) {
+    public void saveOne(OssConfigInsertReqDTO dto) {
         OssConfigDO ossConfigDO = new OssConfigDO();
         BeanUtils.copyProperties(dto, ossConfigDO);
         ossConfigDO.setUsable(DISABLE);
@@ -90,7 +86,7 @@ public class OssConfigService {
      * 对象存储配置更新
      * @param dto
      */
-    public void updateOne(OssConfigUpdateDTO dto) {
+    public void updateOne(OssConfigUpdateReqDTO dto) {
         OssConfigDO ossConfigDO = new OssConfigDO();
         BeanUtils.copyProperties(dto, ossConfigDO);
         ossConfigDO.setConfig(parseConfig(dto.getConfig()));

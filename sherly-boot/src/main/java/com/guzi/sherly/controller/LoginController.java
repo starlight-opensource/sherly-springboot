@@ -1,8 +1,8 @@
 package com.guzi.sherly.controller;
 
-import com.guzi.sherly.admin.login.dto.LoginDTO;
-import com.guzi.sherly.admin.login.vo.LoginTenantVO;
-import com.guzi.sherly.admin.login.vo.LoginVO;
+import com.guzi.sherly.admin.login.dto.LoginReqDTO;
+import com.guzi.sherly.admin.login.dto.LoginRespDTO;
+import com.guzi.sherly.admin.login.dto.LoginTenantRespDTO;
 import com.guzi.sherly.common.model.Result;
 import com.guzi.sherly.modules.log.annotation.SherlyLog;
 import com.guzi.sherly.service.LoginService;
@@ -32,7 +32,7 @@ public class LoginController {
     @PostMapping("/login")
     @Operation(summary = "登录")
     @SherlyLog(noRecord = true)
-    public Result<LoginVO> login(@RequestBody @Valid LoginDTO dto, HttpServletRequest request) {
+    public Result<LoginRespDTO> login(@RequestBody @Valid LoginReqDTO dto, HttpServletRequest request) {
         return Result.success(loginService.login(dto, request));
     }
 
@@ -47,14 +47,14 @@ public class LoginController {
     @GetMapping("/available_list")
     @Operation(summary = "可用租户列表")
     @SherlyLog(noRecord = true)
-    public Result<List<LoginTenantVO>> availableList(@RequestParam String phone) {
+    public Result<List<LoginTenantRespDTO>> availableList(@RequestParam String phone) {
         return Result.success(loginService.availableList(phone));
     }
 
     @PostMapping("/available_list_check")
     @Operation(summary = "可用租户列表")
     @SherlyLog(noRecord = true)
-    public Result<List<LoginTenantVO>> availableListCheck(@RequestBody LoginDTO dto) {
+    public Result<List<LoginTenantRespDTO>> availableListCheck(@RequestBody LoginReqDTO dto) {
         return Result.success(loginService.availableListCheck(dto));
     }
 

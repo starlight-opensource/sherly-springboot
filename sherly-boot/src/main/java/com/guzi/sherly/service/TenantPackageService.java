@@ -3,15 +3,9 @@ package com.guzi.sherly.service;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.guzi.sherly.admin.tenant.dao.TenantPackageDao;
 import com.guzi.sherly.admin.tenant.dao.TenantPackageMenuDao;
-import com.guzi.sherly.admin.tenant.dto.TenantPackageInsertDTO;
-import com.guzi.sherly.admin.tenant.dto.TenantPackagePageDTO;
-import com.guzi.sherly.admin.tenant.dto.TenantPackageSelectDTO;
-import com.guzi.sherly.admin.tenant.dto.TenantPackageUpdateDTO;
+import com.guzi.sherly.admin.tenant.dto.*;
 import com.guzi.sherly.admin.tenant.model.TenantPackageDO;
 import com.guzi.sherly.admin.tenant.model.TenantPackageMenuDO;
-import com.guzi.sherly.admin.tenant.vo.TenantPackagePageVO;
-import com.guzi.sherly.admin.tenant.vo.TenantPackageSelectVO;
-import com.guzi.sherly.admin.tenant.vo.TenantPackageVO;
 import com.guzi.sherly.common.enums.UsableEnum;
 import com.guzi.sherly.common.model.PageResult;
 import org.springframework.beans.BeanUtils;
@@ -43,13 +37,13 @@ public class TenantPackageService {
      * @param dto
      * @return
      */
-    public PageResult<TenantPackagePageVO> listPage(TenantPackagePageDTO dto) {
+    public PageResult<TenantPackagePageRespDTO> listPage(TenantPackagePageReqDTO dto) {
         IPage<TenantPackageDO> page = tenantPackageDao.listPage(dto);
 
-        List<TenantPackagePageVO> result = page.getRecords().stream().map(e -> {
-            TenantPackagePageVO tenantPackagePageVO = new TenantPackagePageVO();
-            BeanUtils.copyProperties(e, tenantPackagePageVO);
-            return tenantPackagePageVO;
+        List<TenantPackagePageRespDTO> result = page.getRecords().stream().map(e -> {
+            TenantPackagePageRespDTO tenantPackagePageRespDTO = new TenantPackagePageRespDTO();
+            BeanUtils.copyProperties(e, tenantPackagePageRespDTO);
+            return tenantPackagePageRespDTO;
         }).collect(Collectors.toList());
 
         return PageResult.build(result, page.getTotal());
@@ -59,7 +53,7 @@ public class TenantPackageService {
      * 租户套餐新增
      * @param dto
      */
-    public void saveOne(TenantPackageInsertDTO dto) {
+    public void saveOne(TenantPackageInsertReqDTO dto) {
         TenantPackageDO tenantPackageDO = new TenantPackageDO();
         BeanUtils.copyProperties(dto, tenantPackageDO);
         tenantPackageDO.setUsable(ENABLE);
@@ -87,7 +81,7 @@ public class TenantPackageService {
      * 租户套餐更新
      * @param dto
      */
-    public void updateOne(TenantPackageUpdateDTO dto) {
+    public void updateOne(TenantPackageUpdateReqDTO dto) {
         TenantPackageDO tenantPackageDO = new TenantPackageDO();
         BeanUtils.copyProperties(dto, tenantPackageDO);
         tenantPackageDao.updateById(tenantPackageDO);
@@ -106,13 +100,13 @@ public class TenantPackageService {
      * @param dto
      * @return
      */
-    public List<TenantPackageSelectVO> listAll(TenantPackageSelectDTO dto) {
+    public List<TenantPackageSelectRespDTO> listAll(TenantPackageSelectReqDTO dto) {
         List<TenantPackageDO> tenantPackageDOs = tenantPackageDao.listAll(dto);
 
         return tenantPackageDOs.stream().map(e -> {
-            TenantPackageSelectVO tenantPackageSelectVO = new TenantPackageSelectVO();
-            BeanUtils.copyProperties(e, tenantPackageSelectVO);
-            return tenantPackageSelectVO;
+            TenantPackageSelectRespDTO tenantPackageSelectRespDTO = new TenantPackageSelectRespDTO();
+            BeanUtils.copyProperties(e, tenantPackageSelectRespDTO);
+            return tenantPackageSelectRespDTO;
         }).collect(Collectors.toList());
     }
 
@@ -130,13 +124,13 @@ public class TenantPackageService {
      * @param tenantPackageId
      * @return
      */
-    public TenantPackageVO getOne(Long tenantPackageId) {
+    public TenantPackageRespDTO getOne(Long tenantPackageId) {
         TenantPackageDO tenantPackageDO = tenantPackageDao.getById(tenantPackageId);
-        TenantPackageVO tenantPackageVO = new TenantPackageVO();
-        BeanUtils.copyProperties(tenantPackageDO, tenantPackageVO);
+        TenantPackageRespDTO tenantPackageRespDTO = new TenantPackageRespDTO();
+        BeanUtils.copyProperties(tenantPackageDO, tenantPackageRespDTO);
         List<TenantPackageMenuDO> tenantPackageMenuDOs = tenantPackageMenuDao.listByTenantPackageId(tenantPackageId);
         List<Long> menuIds = tenantPackageMenuDOs.stream().map(TenantPackageMenuDO::getMenuId).collect(Collectors.toList());
-        tenantPackageVO.setMenuIds(menuIds);
-        return tenantPackageVO;
+        tenantPackageRespDTO.setMenuIds(menuIds);
+        return tenantPackageRespDTO;
     }
 }

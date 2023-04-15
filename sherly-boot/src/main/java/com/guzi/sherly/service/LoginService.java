@@ -4,9 +4,9 @@ import cn.hutool.core.util.StrUtil;
 import cn.hutool.extra.servlet.ServletUtil;
 import com.guzi.sherly.admin.accountuser.dao.AccountUserDao;
 import com.guzi.sherly.admin.accountuser.model.AccountUserDO;
-import com.guzi.sherly.admin.login.dto.LoginDTO;
-import com.guzi.sherly.admin.login.vo.LoginTenantVO;
-import com.guzi.sherly.admin.login.vo.LoginVO;
+import com.guzi.sherly.admin.login.dto.LoginReqDTO;
+import com.guzi.sherly.admin.login.dto.LoginRespDTO;
+import com.guzi.sherly.admin.login.dto.LoginTenantRespDTO;
 import com.guzi.sherly.admin.tenant.dao.TenantDao;
 import com.guzi.sherly.admin.tenant.model.TenantDO;
 import com.guzi.sherly.admin.user.dao.UserDao;
@@ -83,7 +83,7 @@ public class LoginService {
      * @return
      */
     @Transactional(rollbackFor = Exception.class)
-    public LoginVO login(LoginDTO dto, HttpServletRequest request) {
+    public LoginRespDTO login(LoginReqDTO dto, HttpServletRequest request) {
 
         // 因为登录前不存在Authentication，必须手动设置特殊操作数据库code，
         SecurityModel securityModel = new SecurityModel();
@@ -122,19 +122,19 @@ public class LoginService {
         String sessionId = loginUserDetails.getSessionId();
 
         // 生成token返回前端
-        LoginVO loginVO = new LoginVO(JwtUtil.generateToken(sessionId));
+        LoginRespDTO loginRespDTO = new LoginRespDTO(JwtUtil.generateToken(sessionId));
 
         // 记录日志
         loginLogManager.saveOne(request, dto.getPhone(), SUCCESS, PASSWORD);
 
-        return loginVO;
+        return loginRespDTO;
     }
 
     /**
      * 处理登录时携带租户code情况
      * @param dto
      */
-    private void dealWithTenantCode(LoginDTO dto) {
+    private void dealWithTenantCode(LoginReqDTO dto) {
         if (StrUtil.isNotBlank(dto.getTenantCode())) {
             TenantDO tenantDO = tenantDao.getByTenantCode(dto.getTenantCode());
             // 如果租户不存在
@@ -183,7 +183,7 @@ public class LoginService {
      * @param phone
      * @return
      */
-    public List<LoginTenantVO> availableList(String phone) {
+    public List<LoginTenantRespDTO> availableList(String phone) {
 
         AccountUserDO accountUserDO = accountUserDao.getByPhone(phone);
         List<String> tenantCodes = StrUtil.split(accountUserDO.getTenantData(), ",");
@@ -193,7 +193,7 @@ public class LoginService {
         }
 
         return tenantDOs.stream().map(e -> {
-            LoginTenantVO vo = new LoginTenantVO();
+            LoginTenantRespDTO vo = new LoginTenantRespDTO();
             BeanUtils.copyProperties(e, vo);
             return vo;
         }).collect(Collectors.toList());
@@ -241,7 +241,7 @@ public class LoginService {
      * @param dto
      * @return
      */
-    public List<LoginTenantVO> availableListCheck(LoginDTO dto) {
+    public List<LoginTenantRespDTO> availableListCheck(LoginReqDTO dto) {
         AccountUserDO accountUserDO = accountUserDao.getByPhone(dto.getPhone());
         if (accountUserDO == null) {
             throw new BizException(NO_REGISTER);
@@ -257,7 +257,7 @@ public class LoginService {
         }
 
         return tenantDOs.stream().map(e -> {
-            LoginTenantVO vo = new LoginTenantVO();
+            LoginTenantRespDTO vo = new LoginTenantRespDTO();
             BeanUtils.copyProperties(e, vo);
             return vo;
         }).collect(Collectors.toList());

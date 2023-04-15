@@ -4,12 +4,12 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.guzi.sherly.common.enums.UsableEnum;
 import com.guzi.sherly.common.model.PageResult;
 import com.guzi.sherly.modules.quartz.dao.ScheduleTaskDao;
-import com.guzi.sherly.modules.quartz.dto.ScheduleTaskInsertDTO;
-import com.guzi.sherly.modules.quartz.dto.ScheduleTaskPageDTO;
-import com.guzi.sherly.modules.quartz.dto.ScheduleTaskUpdateDTO;
+import com.guzi.sherly.modules.quartz.dto.ScheduleTaskInsertReqDTO;
+import com.guzi.sherly.modules.quartz.dto.ScheduleTaskPageReqDTO;
+import com.guzi.sherly.modules.quartz.dto.ScheduleTaskPageRespDTO;
+import com.guzi.sherly.modules.quartz.dto.ScheduleTaskUpdateReqDTO;
 import com.guzi.sherly.modules.quartz.model.ScheduleTaskDO;
 import com.guzi.sherly.modules.quartz.util.ScheduleTaskUtil;
-import com.guzi.sherly.modules.quartz.vo.ScheduleTaskPageVO;
 import lombok.SneakyThrows;
 import org.quartz.Scheduler;
 import org.springframework.beans.BeanUtils;
@@ -55,13 +55,13 @@ public class ScheduleTaskManager {
      * @param dto
      * @return
      */
-    public PageResult<ScheduleTaskPageVO> listPage(ScheduleTaskPageDTO dto) {
+    public PageResult<ScheduleTaskPageRespDTO> listPage(ScheduleTaskPageReqDTO dto) {
         Page<ScheduleTaskDO> page = scheduleTaskDao.listPage(dto);
 
-        List<ScheduleTaskPageVO> result = page.getRecords().stream().map(e -> {
-            ScheduleTaskPageVO scheduleTaskPageVO = new ScheduleTaskPageVO();
-            BeanUtils.copyProperties(e, scheduleTaskPageVO);
-            return scheduleTaskPageVO;
+        List<ScheduleTaskPageRespDTO> result = page.getRecords().stream().map(e -> {
+            ScheduleTaskPageRespDTO scheduleTaskPageRespDTO = new ScheduleTaskPageRespDTO();
+            BeanUtils.copyProperties(e, scheduleTaskPageRespDTO);
+            return scheduleTaskPageRespDTO;
         }).collect(Collectors.toList());
 
         return PageResult.build(result, page.getTotal());
@@ -71,7 +71,7 @@ public class ScheduleTaskManager {
      * 定时任务新增
      * @param dto
      */
-    public void saveOne(ScheduleTaskInsertDTO dto) {
+    public void saveOne(ScheduleTaskInsertReqDTO dto) {
         ScheduleTaskDO scheduleTaskDO = new ScheduleTaskDO();
         BeanUtils.copyProperties(dto, scheduleTaskDO);
         scheduleTaskDao.save(scheduleTaskDO);
@@ -102,7 +102,7 @@ public class ScheduleTaskManager {
      * @param dto
      */
     @SneakyThrows
-    public void updateOne(ScheduleTaskUpdateDTO dto) {
+    public void updateOne(ScheduleTaskUpdateReqDTO dto) {
         ScheduleTaskDO scheduleTaskDO = new ScheduleTaskDO();
         BeanUtils.copyProperties(dto, scheduleTaskDO);
         scheduleTaskDao.updateById(scheduleTaskDO);

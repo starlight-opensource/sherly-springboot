@@ -1,7 +1,7 @@
 package com.guzi.sherly.controller;
 
-import com.guzi.sherly.admin.user.dto.UserOnlineSelectDTO;
-import com.guzi.sherly.admin.userself.vo.UserOnlineSelectVO;
+import com.guzi.sherly.admin.user.dto.UserOnlineSelectReqDTO;
+import com.guzi.sherly.admin.userself.dto.UserOnlineSelectRespDTO;
 import com.guzi.sherly.common.model.Result;
 import com.guzi.sherly.service.UserOnlineService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -30,7 +30,7 @@ public class UserOnlineController {
     @GetMapping("/list_all")
     @PreAuthorize("hasAnyAuthority('user_online:list_all')")
     @Operation(summary = "在线用户列表")
-    public Result<List<UserOnlineSelectVO>> listAll(@Valid UserOnlineSelectDTO dto) {
+    public Result<List<UserOnlineSelectRespDTO>> listAll(@Valid UserOnlineSelectReqDTO dto) {
         return Result.success(userOnlineService.listAll(dto));
     }
 

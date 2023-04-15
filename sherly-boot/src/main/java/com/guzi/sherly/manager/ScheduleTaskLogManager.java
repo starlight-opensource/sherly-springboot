@@ -3,10 +3,10 @@ package com.guzi.sherly.manager;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.guzi.sherly.common.model.PageResult;
 import com.guzi.sherly.modules.quartz.dao.ScheduleTaskLogDao;
-import com.guzi.sherly.modules.quartz.dto.ScheduleTaskLogPageDTO;
+import com.guzi.sherly.modules.quartz.dto.ScheduleTaskLogPageReqDTO;
+import com.guzi.sherly.modules.quartz.dto.ScheduleTaskLogPageRespDTO;
+import com.guzi.sherly.modules.quartz.dto.ScheduleTaskLogRespDTO;
 import com.guzi.sherly.modules.quartz.model.ScheduleTaskLogDO;
-import com.guzi.sherly.modules.quartz.vo.ScheduleTaskLogPageVO;
-import com.guzi.sherly.modules.quartz.vo.ScheduleTaskLogVO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
@@ -24,10 +24,10 @@ public class ScheduleTaskLogManager {
     @Resource
     private ScheduleTaskLogDao scheduleTaskLogDao;
 
-    public PageResult<ScheduleTaskLogPageVO> listPage(ScheduleTaskLogPageDTO dto) {
+    public PageResult<ScheduleTaskLogPageRespDTO> listPage(ScheduleTaskLogPageReqDTO dto) {
         Page<ScheduleTaskLogDO> page = scheduleTaskLogDao.listPage(dto);
-        List<ScheduleTaskLogPageVO> result = page.getRecords().stream().map(e -> {
-            ScheduleTaskLogPageVO vo = new ScheduleTaskLogPageVO();
+        List<ScheduleTaskLogPageRespDTO> result = page.getRecords().stream().map(e -> {
+            ScheduleTaskLogPageRespDTO vo = new ScheduleTaskLogPageRespDTO();
             BeanUtils.copyProperties(e, vo);
             return vo;
         }).collect(Collectors.toList());
@@ -35,9 +35,9 @@ public class ScheduleTaskLogManager {
     }
 
 
-    public ScheduleTaskLogVO getOne(Long scheduleTaskLogId) {
+    public ScheduleTaskLogRespDTO getOne(Long scheduleTaskLogId) {
         ScheduleTaskLogDO scheduleTaskLogDO = scheduleTaskLogDao.getById(scheduleTaskLogId);
-        ScheduleTaskLogVO vo = new ScheduleTaskLogVO();
+        ScheduleTaskLogRespDTO vo = new ScheduleTaskLogRespDTO();
         BeanUtils.copyProperties(scheduleTaskLogDO, vo);
         return vo;
     }
