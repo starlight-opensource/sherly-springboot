@@ -37,7 +37,7 @@ public class EmailController {
     @PostMapping("/save_or_update")
     @PreAuthorize("hasAnyAuthority('email:save_or_update')")
     @Operation(summary = "邮件配置保存或修改")
-    public Result saveOrUpdateOne(@RequestBody @Valid EmailConfigReqDTO dto) {
+    public Result<?> saveOrUpdateOne(@RequestBody @Valid EmailConfigReqDTO dto) {
         emailManager.saveOrUpdate(dto);
         return Result.success();
     }
@@ -45,7 +45,7 @@ public class EmailController {
     @PostMapping("/send")
     @PreAuthorize("hasAnyAuthority('email:send')")
     @Operation(summary = "邮件发送")
-    public Result send(@RequestBody @Valid EmailSendReqDTO dto) {
+    public Result<?> send(@RequestBody @Valid EmailSendReqDTO dto) {
         emailManager.send(dto);
         return Result.success();
     }

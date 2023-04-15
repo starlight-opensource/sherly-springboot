@@ -37,7 +37,7 @@ public class DepartmentController {
     @PostMapping("/save_one")
     @PreAuthorize("hasAnyAuthority('department:save_one')")
     @Operation(summary = "部门新增")
-    public Result saveOne(@RequestBody @Valid DepartmentInsertReqDTO dto) {
+    public Result<?> saveOne(@RequestBody @Valid DepartmentInsertReqDTO dto) {
         departmentService.saveOne(dto);
         return Result.success();
     }
@@ -45,7 +45,7 @@ public class DepartmentController {
     @PutMapping("/update_one")
     @PreAuthorize("hasAnyAuthority('department:update_one')")
     @Operation(summary = "部门更新")
-    public Result updateOne(@RequestBody @Valid DepartmentUpdateReqDTO dto) {
+    public Result<?> updateOne(@RequestBody @Valid DepartmentUpdateReqDTO dto) {
         departmentService.updateOne(dto);
         return Result.success();
     }
@@ -53,7 +53,7 @@ public class DepartmentController {
     @DeleteMapping("/remove_one")
     @PreAuthorize("hasAnyAuthority('department:remove_one')")
     @Operation(summary = "部门删除")
-    public Result removeOne(@RequestParam Long departmentId) {
+    public Result<?> removeOne(@RequestParam Long departmentId) {
         departmentService.removeOne(departmentId);
         return Result.success();
     }

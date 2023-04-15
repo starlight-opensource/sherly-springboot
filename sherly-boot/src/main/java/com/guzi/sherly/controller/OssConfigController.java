@@ -6,6 +6,7 @@ import com.guzi.sherly.modules.oss.dto.*;
 import com.guzi.sherly.service.OssConfigService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springdoc.api.annotations.ParameterObject;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -30,7 +31,7 @@ public class OssConfigController {
     @GetMapping("/list_page")
     @PreAuthorize("hasAnyAuthority('oss_config:list_page')")
     @Operation(summary = "对象存储配置分页")
-    public Result<PageResult<OssConfigPageRespDTO>> listPage(OssConfigPageReqDTO dto) {
+    public Result<PageResult<OssConfigPageRespDTO>> listPage(@ParameterObject OssConfigPageReqDTO dto) {
         return Result.success(ossConfigService.listPage(dto));
     }
 
@@ -44,7 +45,7 @@ public class OssConfigController {
     @PutMapping("/enable_one")
     @PreAuthorize("hasAnyAuthority('oss_config:enable_one')")
     @Operation(summary = "对象存储配置激活")
-    public Result enableOne(@RequestParam Long configId) {
+    public Result<?> enableOne(@RequestParam Long configId) {
         ossConfigService.enableOne(configId);
         return Result.success();
     }
@@ -52,7 +53,7 @@ public class OssConfigController {
     @PostMapping("/save_one")
     @PreAuthorize("hasAnyAuthority('oss_config:save_one')")
     @Operation(summary = "对象存储配置新增")
-    public Result saveOne(@RequestBody @Valid OssConfigInsertReqDTO dto) {
+    public Result<?> saveOne(@RequestBody @Valid OssConfigInsertReqDTO dto) {
         ossConfigService.saveOne(dto);
         return Result.success();
     }

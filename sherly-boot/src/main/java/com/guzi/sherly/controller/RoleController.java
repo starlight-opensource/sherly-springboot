@@ -6,6 +6,7 @@ import com.guzi.sherly.common.model.Result;
 import com.guzi.sherly.service.RoleService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springdoc.api.annotations.ParameterObject;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -30,7 +31,7 @@ public class RoleController {
     @GetMapping("/list_page")
     @PreAuthorize("hasAnyAuthority('role:list_page')")
     @Operation(summary = "角色分页")
-    public Result<PageResult<RolePageRespDTO>> list(RolePageReqDTO dto) {
+    public Result<PageResult<RolePageRespDTO>> list(@ParameterObject RolePageReqDTO dto) {
         return Result.success(roleService.listPage(dto));
     }
 
@@ -44,7 +45,7 @@ public class RoleController {
     @PostMapping("/save_one")
     @PreAuthorize("hasAnyAuthority('role:save_one')")
     @Operation(summary = "角色新增")
-    public Result saveOne(@RequestBody @Valid RoleInsertReqDTO dto) {
+    public Result<?> saveOne(@RequestBody @Valid RoleInsertReqDTO dto) {
         roleService.saveOne(dto);
         return Result.success();
     }
@@ -52,7 +53,7 @@ public class RoleController {
     @PutMapping("/update_one")
     @PreAuthorize("hasAnyAuthority('role:update_one')")
     @Operation(summary = "角色更新")
-    public Result updateOne(@RequestBody @Valid RoleUpdateReqDTO dto) {
+    public Result<?> updateOne(@RequestBody @Valid RoleUpdateReqDTO dto) {
         roleService.updateOne(dto);
         return Result.success();
     }
@@ -60,7 +61,7 @@ public class RoleController {
     @DeleteMapping("/remove_one")
     @PreAuthorize("hasAnyAuthority('role:remove_one')")
     @Operation(summary = "角色删除")
-    public Result removeOne(@RequestParam Long roleId) {
+    public Result<?> removeOne(@RequestParam Long roleId) {
         roleService.removeOne(roleId);
         return Result.success();
     }

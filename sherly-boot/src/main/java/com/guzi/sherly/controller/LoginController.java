@@ -39,7 +39,7 @@ public class LoginController {
     @GetMapping("/logout")
     @Operation(summary = "登出")
     @SherlyLog(noRecord = true)
-    public Result logout() {
+    public Result<?> logout() {
         loginService.logout();
         return Result.success();
     }
@@ -60,7 +60,7 @@ public class LoginController {
 
     @PutMapping("/login_change")
     @Operation(summary = "切换登录租户")
-    public Result loginChange(@RequestParam String tenantCode, HttpServletRequest request) {
+    public Result<?> loginChange(@RequestParam String tenantCode, HttpServletRequest request) {
         loginService.loginChange(tenantCode, request);
         return Result.success();
     }

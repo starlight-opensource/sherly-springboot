@@ -8,6 +8,7 @@ import com.guzi.sherly.modules.oss.dto.OssFilePageReqDTO;
 import com.guzi.sherly.modules.oss.dto.OssFilePageRespDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springdoc.api.annotations.ParameterObject;
 import org.springframework.http.MediaType;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
@@ -35,7 +36,7 @@ public class OssController {
     @GetMapping("/list_page")
     @PreAuthorize("hasAnyAuthority('oss:list_page')")
     @Operation(summary = "文件分页")
-    public Result<PageResult<OssFilePageRespDTO>> listPage(OssFilePageReqDTO dto) {
+    public Result<PageResult<OssFilePageRespDTO>> listPage(@ParameterObject OssFilePageReqDTO dto) {
         return Result.success(ossManager.listPage(dto));
     }
 

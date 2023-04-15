@@ -39,7 +39,7 @@ public class LoginLogController {
     @DeleteMapping("/remove_all")
     @PreAuthorize("hasAnyAuthority('login_log:remove_all')")
     @Operation(summary = "登录日志清空")
-    public Result removeAll() {
+    public Result<?> removeAll() {
         loginLogManager.removeAll();
         return Result.success();
     }

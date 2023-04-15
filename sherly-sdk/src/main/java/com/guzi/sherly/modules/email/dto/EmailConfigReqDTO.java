@@ -42,12 +42,12 @@ public class EmailConfigReqDTO {
     private String senderEmail;
 
     /** ssl启用状态 */
-    @Schema(description = "发件人邮箱")
+    @Schema(description = "ssl启用状态")
     @NotBlank
-    private UsableEnum SslFlag;
+    private UsableEnum sslFlag;
 
     /** startTLS启用状态 */
-    @Schema(description = "发件人邮箱")
+    @Schema(description = "startTLS启用状态")
     @NotBlank
     private UsableEnum startTlsFlag;
 }

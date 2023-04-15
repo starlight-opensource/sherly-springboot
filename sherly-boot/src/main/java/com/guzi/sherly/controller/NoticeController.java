@@ -9,11 +9,9 @@ import com.guzi.sherly.modules.notice.dto.NoticePageRespDTO;
 import com.guzi.sherly.modules.notice.dto.NoticeResetListReqDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springdoc.api.annotations.ParameterObject;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
 
@@ -32,27 +30,27 @@ public class NoticeController {
 
     @GetMapping("/list_page")
     @Operation(summary = "消息分页")
-    public Result<PageResult<NoticePageRespDTO>> listPage(NoticePageReqDTO dto) {
+    public Result<PageResult<NoticePageRespDTO>> listPage(@ParameterObject NoticePageReqDTO dto) {
         return Result.success(noticeManager.listPage(dto));
     }
 
     @PutMapping("/clear_list")
     @Operation(summary = "消息部分设置已读")
-    public Result clearList(NoticeClearListReqDTO dto) {
+    public Result<?> clearList(@RequestBody NoticeClearListReqDTO dto) {
         noticeManager.clearList(dto);
         return Result.success();
     }
 
     @PutMapping("/clear_all")
     @Operation(summary = "消息全部设置已读")
-    public Result clearAll() {
+    public Result<?> clearAll() {
         noticeManager.clearAll();
         return Result.success();
     }
 
     @PutMapping("/reset_list")
     @Operation(summary = "消息部分设置未读")
-    public Result resetList(NoticeResetListReqDTO dto) {
+    public Result<?> resetList(@RequestBody NoticeResetListReqDTO dto) {
         noticeManager.resetList(dto);
         return Result.success();
     }

@@ -37,7 +37,7 @@ public class MenuController {
     @PostMapping("/save_one")
     @PreAuthorize("hasAnyAuthority('menu:save_one')")
     @Operation(summary = "菜单新增")
-    public Result saveOne(@RequestBody @Valid MenuInsertReqDTO dto) {
+    public Result<?> saveOne(@RequestBody @Valid MenuInsertReqDTO dto) {
         menuService.saveOne(dto);
         return Result.success();
     }
@@ -45,7 +45,7 @@ public class MenuController {
     @DeleteMapping("/remove_one")
     @PreAuthorize("hasAnyAuthority('menu:remove_one')")
     @Operation(summary = "菜单删除")
-    public Result removeOne(@RequestParam Long menuId) {
+    public Result<?> removeOne(@RequestParam Long menuId) {
         menuService.removeOne(menuId);
         return Result.success();
     }
@@ -53,7 +53,7 @@ public class MenuController {
     @PutMapping("/update_one")
     @PreAuthorize("hasAnyAuthority('menu:update_one')")
     @Operation(summary = "菜单修改")
-    public Result updateOne(@RequestBody @Valid MenuUpdateReqDTO dto) {
+    public Result<?> updateOne(@RequestBody @Valid MenuUpdateReqDTO dto) {
         menuService.updateOne(dto);
         return Result.success();
     }

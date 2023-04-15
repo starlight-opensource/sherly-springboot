@@ -1,5 +1,6 @@
 package com.guzi.sherly.modules.email.dto;
 
+import com.guzi.sherly.common.enums.UsableEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
@@ -34,6 +35,14 @@ public class EmailConfigRespDTO {
     /** 发件人邮箱 */
     @Schema(description = "发件人邮箱")
     private String senderEmail;
+
+    /** ssl启用状态 */
+    @Schema(description = "ssl启用状态")
+    private UsableEnum sslFlag;
+
+    /** startTLS启用状态 */
+    @Schema(description = "startTLS启用状态")
+    private UsableEnum startTlsFlag;
 
     /** 创建时间 */
     @Schema(description = "创建时间")

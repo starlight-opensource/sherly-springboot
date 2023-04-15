@@ -8,6 +8,7 @@ import com.guzi.sherly.modules.quartz.dto.ScheduleTaskLogPageRespDTO;
 import com.guzi.sherly.modules.quartz.dto.ScheduleTaskLogRespDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springdoc.api.annotations.ParameterObject;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -31,7 +32,7 @@ public class ScheduleTaskLogController {
 
     @GetMapping("/list_page")
     @Operation(summary = "定时任务日志分页")
-    public Result<PageResult<ScheduleTaskLogPageRespDTO>> listPage(ScheduleTaskLogPageReqDTO dto) {
+    public Result<PageResult<ScheduleTaskLogPageRespDTO>> listPage(@ParameterObject ScheduleTaskLogPageReqDTO dto) {
         return Result.success(scheduleTaskLogManager.listPage(dto));
     }
 

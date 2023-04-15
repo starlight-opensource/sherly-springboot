@@ -9,6 +9,7 @@ import com.guzi.sherly.modules.log.dto.OperationLogRespDTO;
 import com.guzi.sherly.modules.log.service.OperationLogManager;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springdoc.api.annotations.ParameterObject;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -32,7 +33,7 @@ public class OperationLogController {
     @PreAuthorize("hasAnyAuthority('operation_log:list_page')")
     @Operation(summary = "操作日志分页")
     @SherlyLog(noRecord = true)
-    public Result<PageResult<OperationLogPageRespDTO>> listPage(OperationLogPageReqDTO dto) {
+    public Result<PageResult<OperationLogPageRespDTO>> listPage(@ParameterObject OperationLogPageReqDTO dto) {
         return Result.success(operationLogManager.listPage(dto));
     }
 
@@ -47,7 +48,7 @@ public class OperationLogController {
     @DeleteMapping("/remove_all")
     @PreAuthorize("hasAnyAuthority('operation_log:remove_all')")
     @Operation(summary = "操作日志清空")
-    public Result removeAll() {
+    public Result<?> removeAll() {
         operationLogManager.removeAll();
         return Result.success();
     }

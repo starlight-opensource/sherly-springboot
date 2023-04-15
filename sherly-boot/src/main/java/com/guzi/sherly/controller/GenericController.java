@@ -33,7 +33,7 @@ public class GenericController {
 
     @GetMapping("heart_beat")
     @Operation(summary = "心跳检测")
-    public Result heartBeat() {
+    public Result<?> heartBeat() {
         return Result.success();
     }
 }

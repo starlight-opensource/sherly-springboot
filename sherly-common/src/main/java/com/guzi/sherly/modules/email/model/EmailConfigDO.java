@@ -36,7 +36,7 @@ public class EmailConfigDO extends BaseModel {
     private String senderEmail;
 
     /** ssl启用状态 */
-    private UsableEnum SslFlag;
+    private UsableEnum sslFlag;
 
     /** startTLS启用状态 */
     private UsableEnum startTlsFlag;

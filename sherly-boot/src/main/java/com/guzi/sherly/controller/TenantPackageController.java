@@ -7,6 +7,7 @@ import com.guzi.sherly.common.model.Result;
 import com.guzi.sherly.service.TenantPackageService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springdoc.api.annotations.ParameterObject;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -29,34 +30,34 @@ public class TenantPackageController {
 
     @GetMapping("/list_page")
     @Operation(summary = "租户套餐分页")
-    public Result<PageResult<TenantPackagePageRespDTO>> listPage(TenantPackagePageReqDTO dto) {
+    public Result<PageResult<TenantPackagePageRespDTO>> listPage(@ParameterObject TenantPackagePageReqDTO dto) {
         return Result.success(tenantPackageService.listPage(dto));
     }
 
     @PostMapping("/save_one")
     @Operation(summary = "租户套餐新增")
-    public Result saveOne(@RequestBody @Valid TenantPackageInsertReqDTO dto) {
+    public Result<?> saveOne(@RequestBody @Valid TenantPackageInsertReqDTO dto) {
         tenantPackageService.saveOne(dto);
         return Result.success();
     }
 
     @DeleteMapping("/remove_one")
     @Operation(summary = "租户套餐删除")
-    public Result removeOne(@RequestParam Long tenantPackageId) {
+    public Result<?> removeOne(@RequestParam Long tenantPackageId) {
         tenantPackageService.removeOne(tenantPackageId);
         return Result.success();
     }
 
     @PutMapping("/update_one")
     @Operation(summary = "租户套餐更新")
-    public Result updateOne(@RequestBody @Valid TenantPackageUpdateReqDTO dto) {
+    public Result<?> updateOne(@RequestBody @Valid TenantPackageUpdateReqDTO dto) {
         tenantPackageService.updateOne(dto);
         return Result.success();
     }
 
     @GetMapping("/list_all")
     @Operation(summary = "租户套餐查询")
-    public Result<List<TenantPackageSelectRespDTO>> listAll(TenantPackageSelectReqDTO dto) {
+    public Result<List<TenantPackageSelectRespDTO>> listAll(@ParameterObject TenantPackageSelectReqDTO dto) {
         return Result.success(tenantPackageService.listAll(dto));
     }
 
@@ -68,7 +69,7 @@ public class TenantPackageController {
 
     @PutMapping("/usable")
     @Operation(summary = "租户套餐可用性")
-    public Result usable(@RequestParam Long tenantPackageId, @RequestParam UsableEnum usable) {
+    public Result<?> usable(@RequestParam Long tenantPackageId, @RequestParam UsableEnum usable) {
         tenantPackageService.usable(tenantPackageId, usable);
         return Result.success();
     }
