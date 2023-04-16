@@ -40,8 +40,8 @@ public class EmailConfigRespDTO {
     @Schema(description = "ssl启用状态")
     private UsableEnum sslFlag;
 
-    /** startTLS启用状态 */
-    @Schema(description = "startTLS启用状态")
+    /** startTls */
+    @Schema(description = "startTls")
     private UsableEnum startTlsFlag;
 
     /** 创建时间 */

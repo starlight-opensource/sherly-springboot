@@ -6,6 +6,7 @@ import lombok.Data;
 
 import javax.validation.constraints.Email;
 import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
 
 /**
  * @author 谷子毅
@@ -43,11 +44,11 @@ public class EmailConfigReqDTO {
 
     /** ssl启用状态 */
     @Schema(description = "ssl启用状态")
-    @NotBlank
+    @NotNull
     private UsableEnum sslFlag;
 
-    /** startTLS启用状态 */
-    @Schema(description = "startTLS启用状态")
-    @NotBlank
+    /** startTls */
+    @Schema(description = "startTls")
+    @NotNull
     private UsableEnum startTlsFlag;
 }
