@@ -9,7 +9,7 @@ triggers:
         - test
 stages:
   - name: stage-763a6906
-    displayName: 未命名
+    displayName: maven构建
     strategy: naturally
     trigger: auto
     executor: []
@@ -45,7 +45,7 @@ stages:
         strategy:
           retry: '0'
   - name: stage-f03ac80f
-    displayName: 未命名
+    displayName: 主机部署
     strategy: naturally
     trigger: auto
     executor: []
@@ -73,6 +73,7 @@ stages:
           - echo 'Hello Gitee Go!'
           - ''
           - tar zxvf ~/gitee_go/deploy/output.tar.gz -C /root/sherly
+          - cd /root/sherly
           - sh run.sh restart
         notify: []
         strategy:
