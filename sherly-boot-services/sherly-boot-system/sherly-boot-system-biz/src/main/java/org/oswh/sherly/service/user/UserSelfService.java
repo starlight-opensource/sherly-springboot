@@ -1,0 +1,168 @@
+package org.oswh.sherly.service.user;
+
+
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import org.oswh.sherly.common.exception.BizException;
+import org.oswh.sherly.common.model.PageResult;
+import org.oswh.sherly.controller.log.dto.OperationLogPageReqDTO;
+import org.oswh.sherly.controller.log.dto.OperationLogPageRespDTO;
+import org.oswh.sherly.controller.log.dto.OperationLogSelfPageReqDTO;
+import org.oswh.sherly.controller.user.dto.UserSelfRespDTO;
+import org.oswh.sherly.controller.user.dto.UserSelfUpdateReqDTO;
+import org.oswh.sherly.controller.user.dto.UserUpdatePasswordReqDTO;
+import org.oswh.sherly.dao.department.DepartmentDao;
+import org.oswh.sherly.dao.log.OperationLogDao;
+import org.oswh.sherly.dao.role.RoleDao;
+import org.oswh.sherly.dao.user.AccountUserDao;
+import org.oswh.sherly.dao.user.UserDao;
+import org.oswh.sherly.dao.user.UserRoleDao;
+import org.oswh.sherly.manager.oss.OssManager;
+import org.oswh.sherly.model.*;
+import org.oswh.sherly.other.security.util.SecurityUtil;
+import org.springframework.beans.BeanUtils;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+import javax.annotation.Resource;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Collectors;
+
+import static org.oswh.sherly.common.exception.enums.AdminErrorEnum.USER_PASSWORD_ERROR;
+import static org.oswh.sherly.common.exception.enums.AdminErrorEnum.USER_PASSWORD_REPEAT;
+import static org.oswh.sherly.controller.user.enums.GenderEnum.MALE;
+
+/**
+ * @author 谷子毅
+ * @date 2022/7/13
+ */
+@Service
+public class UserSelfService {
+
+    @Resource
+    private PasswordEncoder passwordEncoder;
+
+    @Resource
+    private UserDao userDao;
+
+    @Resource
+    private UserRoleDao userRoleDao;
+
+    @Resource
+    private RoleDao roleDao;
+
+    @Resource
+    private DepartmentDao departmentDao;
+
+    @Resource
+    private AccountUserDao accountUserDao;
+
+    @Resource
+    private OperationLogDao operationLogDao;
+
+    @Resource
+    private OssManager ossManager;
+
+    /**
+     * 用户个人中心
+     *
+     * @return
+     */
+    public UserSelfRespDTO getSelf() {
+        UserDO userDO = userDao.getById(SecurityUtil.getUserId());
+
+        // 查询角色
+        List<UserRoleDO> userRoleDOs = userRoleDao.listByUserId(SecurityUtil.getUserId());
+        List<Long> roleIds = userRoleDOs.stream().map(UserRoleDO::getRoleId).collect(Collectors.toList());
+        List<RoleDO> roleDOs = roleDao.listByIds(roleIds);
+        List<String> roleNames = roleDOs.stream().map(RoleDO::getRoleName).collect(Collectors.toList());
+
+        // 查询部门
+        List<DepartmentDO> departmentDOList = departmentDao.list();
+        Map<Long, String> departmentIdMapName = departmentDOList.stream().collect(Collectors.toMap(DepartmentDO::getDepartmentId, DepartmentDO::getDepartmentName));
+
+        // 组装vo
+        UserSelfRespDTO vo = new UserSelfRespDTO();
+        BeanUtils.copyProperties(userDO, vo);
+        vo.setAvatar(ossManager.accessUrl(vo.getAvatar()));
+        vo.setRoleIds(roleIds);
+        vo.setRoleNames(roleNames);
+        vo.setGenderStr(vo.getGender() == MALE ? "男" : "女");
+        vo.setDepartmentName(departmentIdMapName.get(vo.getDepartmentId()));
+        vo.setTenantName(SecurityUtil.getTenantCode());
+
+        return vo;
+    }
+
+    /**
+     * 用户修改密码
+     * @param dto
+     */
+    public void updatePassword(UserUpdatePasswordReqDTO dto) {
+        if (Objects.equals(dto.getNewPassword(), dto.getOldPassword())) {
+            // 新旧密码相同
+            throw new BizException(USER_PASSWORD_REPEAT);
+        }
+
+        String phone = SecurityUtil.getPhone();
+        AccountUserDO accountUserDO = accountUserDao.getByPhone(phone);
+
+        // 旧密码正确性验证
+        boolean match = passwordEncoder.matches(dto.getOldPassword(), accountUserDO.getPassword());
+        if (!match) {
+            // 旧密码不正确
+            throw new BizException(USER_PASSWORD_ERROR);
+        }
+
+        // 密码加密后存储到db
+        accountUserDO.setPassword(passwordEncoder.encode(dto.getNewPassword()));
+        accountUserDao.updateById(accountUserDO);
+    }
+
+    /**
+     * 用户个人中心更新
+     * @param dto
+     */
+    public void updateSelf(UserSelfUpdateReqDTO dto) {
+        UserDO userDO = new UserDO();
+        userDO.setUserId(SecurityUtil.getUserId());
+        BeanUtils.copyProperties(dto, userDO);
+        userDao.updateById(userDO);
+    }
+
+    /**
+     * 用户修改头像
+     * @param avatarPath
+     */
+    public void updateAvatar(String avatarPath) {
+        UserDO userDO = new UserDO();
+        userDO.setUserId(SecurityUtil.getUserId());
+        userDO.setAvatar(avatarPath);
+        userDao.updateById(userDO);
+    }
+
+    /**
+     * 个人中心操作日志列表
+     * @param dto
+     * @return
+     */
+    public PageResult<OperationLogPageRespDTO> operationLogListPage(OperationLogSelfPageReqDTO dto) {
+        // 设置日志操作人为当前登录用户
+        OperationLogPageReqDTO operationLogPageReqDTO = new OperationLogPageReqDTO();
+        BeanUtils.copyProperties(dto, operationLogPageReqDTO);
+        operationLogPageReqDTO.setUserIds(Collections.singletonList(SecurityUtil.getUserId()));
+
+        // 分页查询操作日志
+        Page<OperationLogDO> page = operationLogDao.listPage(operationLogPageReqDTO);
+
+        List<OperationLogPageRespDTO> result = page.getRecords().stream().map(e -> {
+            OperationLogPageRespDTO vo = new OperationLogPageRespDTO();
+            BeanUtils.copyProperties(e, vo);
+            return vo;
+        }).collect(Collectors.toList());
+
+        return PageResult.build(result, page.getTotal());
+    }
+}
