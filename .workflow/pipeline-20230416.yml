@@ -37,7 +37,7 @@ stages:
         artifacts:
           - name: BUILD_ARTIFACT
             path:
-              - /root/workspace/guzi499/sherly-springboot/sherly-boot-services/sherly-boot-starter/target/sherly-springboot.jar
+              - /root/workspace/os-wh/sherly-springboot/sherly-boot-services/sherly-boot-starter/target/sherly-springboot.jar
         settings: []
         caches:
           - ~/.m2
