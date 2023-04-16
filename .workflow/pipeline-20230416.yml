@@ -75,6 +75,17 @@ stages:
           - tar zxvf ~/gitee_go/deploy/output.tar.gz -C /root/sherly
           - cd /root/sherly
           - sh run.sh restart
-        notify: []
+        notify:
+          - certificate: os-wh
+            events:
+              - success
+            content:
+              - repository
+              - pipeline
+              - task
+              - operator
+              - branch
+              - detail
+            type: weixin
         strategy:
           retry: '0'
