@@ -1,8 +1,10 @@
 package org.oswh.sherly.service.login;
 
+import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.extra.servlet.ServletUtil;
 import org.oswh.sherly.common.constants.RedisKey;
+import org.oswh.sherly.common.enums.UsableEnum;
 import org.oswh.sherly.common.exception.BizException;
 import org.oswh.sherly.common.util.GlobalPropertiesUtil;
 import org.oswh.sherly.common.util.IpUtil;
@@ -10,40 +12,41 @@ import org.oswh.sherly.common.util.JwtUtil;
 import org.oswh.sherly.controller.login.dto.LoginReqDTO;
 import org.oswh.sherly.controller.login.dto.LoginRespDTO;
 import org.oswh.sherly.controller.login.dto.LoginTenantRespDTO;
+import org.oswh.sherly.dao.menu.MenuDao;
+import org.oswh.sherly.dao.role.RoleMenuDao;
 import org.oswh.sherly.dao.tenant.TenantDao;
 import org.oswh.sherly.dao.user.AccountUserDao;
 import org.oswh.sherly.dao.user.UserDao;
+import org.oswh.sherly.dao.user.UserRoleDao;
 import org.oswh.sherly.manager.log.LoginLogManager;
-import org.oswh.sherly.model.AccountUserDO;
-import org.oswh.sherly.model.TenantDO;
-import org.oswh.sherly.model.UserDO;
-import org.oswh.sherly.model.UserOnline;
+import org.oswh.sherly.model.*;
 import org.oswh.sherly.other.security.model.LoginUserDetails;
 import org.oswh.sherly.other.security.model.RedisSecurityModel;
 import org.oswh.sherly.other.security.model.SecurityModel;
 import org.oswh.sherly.other.security.util.SecurityUtil;
 import org.springframework.beans.BeanUtils;
 import org.springframework.data.redis.core.RedisTemplate;
-import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
+import org.springframework.util.StringUtils;
 
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import static org.oswh.sherly.common.exception.enums.AdminErrorEnum.*;
 import static org.oswh.sherly.controller.log.enums.LoginResultEnum.*;
 import static org.oswh.sherly.controller.log.enums.LoginTypeEnum.PASSWORD;
+import static org.oswh.sherly.controller.menu.enums.MenuTypeEnum.DIR;
 
 /**
  * @author 谷子毅
@@ -51,9 +54,6 @@ import static org.oswh.sherly.controller.log.enums.LoginTypeEnum.PASSWORD;
  */
 @Service
 public class LoginService {
-
-    @Resource
-    private AuthenticationProvider authenticationProvider;
 
     @Resource
     private RedisTemplate<String, Object> redisTemplate;
@@ -68,13 +68,19 @@ public class LoginService {
     private TenantDao tenantDao;
 
     @Resource
-    private UserDetailsService userDetailsService;
-
-    @Resource
     private PasswordEncoder passwordEncoder;
 
     @Resource
     private LoginLogManager loginLogManager;
+
+    @Resource
+    private UserRoleDao userRoleDao;
+
+    @Resource
+    private MenuDao menuDao;
+
+    @Resource
+    private RoleMenuDao roleMenuDao;
 
     /**
      * 登录
@@ -93,14 +99,9 @@ public class LoginService {
         // 如果登录信息包含租户需要做的处理
         this.dealWithTenantCode(dto);
 
-        // 封装登录参数
-        UsernamePasswordAuthenticationToken authenticationToken =
-                new UsernamePasswordAuthenticationToken(dto.getPhone(), dto.getPassword());
-
-        // 登录校验
-        Authentication authentication;
+        LoginUserDetails loginUserDetails;
         try {
-            authentication = authenticationProvider.authenticate(authenticationToken);
+            loginUserDetails = this.authenticate(dto.getPhone(), dto.getPassword());
         } catch (Exception e) {
             if (e instanceof BizException) {
                 BizException exception = (BizException) e;
@@ -112,9 +113,6 @@ public class LoginService {
             }
             throw e;
         }
-
-        // 获取登录用户信息
-        LoginUserDetails loginUserDetails = (LoginUserDetails) authentication.getPrincipal();
 
         this.updateCache(loginUserDetails, null, request);
 
@@ -215,7 +213,7 @@ public class LoginService {
         accountUserDO.setLastLoginTenantCode(tenantCode);
         accountUserDao.updateById(accountUserDO);
 
-        LoginUserDetails loginUserDetails = (LoginUserDetails)userDetailsService.loadUserByUsername(phone);
+        LoginUserDetails loginUserDetails = this.loadUserByPhone(phone);
         this.updateCache(loginUserDetails, sessionId, request);
     }
 
@@ -261,5 +259,59 @@ public class LoginService {
             BeanUtils.copyProperties(e, vo);
             return vo;
         }).collect(Collectors.toList());
+    }
+
+    public LoginUserDetails authenticate(String phone, String password) {
+        LoginUserDetails userDetails = this.loadUserByPhone(phone);
+
+         if (passwordEncoder.matches(password, userDetails.getPassword())) {
+            return userDetails;
+        } else {
+            throw new BizException(ERR_USR_PWD);
+        }
+    }
+
+    public LoginUserDetails loadUserByPhone(String phone) {
+        // 查询用户账户信息
+        AccountUserDO accountUserDO = accountUserDao.getByPhone(phone);
+        if (accountUserDO == null) {
+            throw new BizException(NO_REGISTER);
+        }
+
+        // 租户过期校验
+        String lastLoginTenantCode = accountUserDO.getLastLoginTenantCode();
+        TenantDO tenantDO = tenantDao.getByTenantCode(lastLoginTenantCode);
+        if (tenantDO.getExpireTime().getTime() <= System.currentTimeMillis()) {
+            throw new BizException(TENANT_EXPIRED, tenantDO.getTenantName());
+        }
+
+        SecurityUtil.setOperateTenantCode(accountUserDO.getLastLoginTenantCode());
+
+        // 根据查询参数查询用户信息
+        UserDO userDO = userDao.getByPhone(phone);
+
+        if (userDO.getUsable() == UsableEnum.DISABLE) {
+            throw new BizException(FORBIDDEN);
+        }
+
+        List<UserRoleDO> userRoleDOs = userRoleDao.listByUserId(userDO.getUserId());
+        List<Long> roleIds = userRoleDOs.stream().map(UserRoleDO::getRoleId).collect(Collectors.toList());
+        List<RoleMenuDO> roleMenuDOs = roleMenuDao.listByRoleIds(roleIds);
+        List<Long> menuIds = roleMenuDOs.stream().map(RoleMenuDO::getMenuId).distinct().collect(Collectors.toList());
+
+        List<String> permissions = Collections.emptyList();
+        if (!CollectionUtils.isEmpty(menuIds)) {
+            List<MenuDO> menuDOs = menuDao.listByIds(menuIds);
+            permissions = menuDOs.stream().filter(e -> !Objects.equals(e.getMenuType(), DIR)).map(MenuDO::getPermission).filter(StringUtils::hasText).collect(Collectors.toList());
+        }
+
+        // 响应userDetails用于登录校验
+        LoginUserDetails loginUserDetails = new LoginUserDetails();
+        loginUserDetails.setUserDO(userDO);
+        loginUserDetails.setAccountUserDO(accountUserDO);
+        loginUserDetails.setPermissions(permissions);
+        loginUserDetails.setSessionId(IdUtil.randomUUID());
+
+        return loginUserDetails;
     }
 }

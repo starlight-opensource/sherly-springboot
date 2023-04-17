@@ -1,6 +1,8 @@
 package org.oswh.sherly.other.security.config;
 
 import org.oswh.sherly.other.security.filter.AuthenticationTokenFilter;
+import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
+import org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -23,6 +25,7 @@ import javax.annotation.Resource;
  */
 @Configuration
 @EnableGlobalMethodSecurity(prePostEnabled = true)
+@EnableAutoConfiguration(exclude = { UserDetailsServiceAutoConfiguration.class })
 public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
     @Resource
