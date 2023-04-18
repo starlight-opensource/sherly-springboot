@@ -3,7 +3,6 @@ package org.oswh.sherly.manager.oss;
 import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.StrUtil;
-import com.baomidou.mybatisplus.core.metadata.IPage;
 import lombok.SneakyThrows;
 import org.oswh.sherly.common.exception.BizException;
 import org.oswh.sherly.common.model.PageResult;
@@ -11,19 +10,16 @@ import org.oswh.sherly.common.security.util.SecurityUtil;
 import org.oswh.sherly.common.util.GlobalPropertiesUtil;
 import org.oswh.sherly.controller.oss.dto.OssFilePageReqDTO;
 import org.oswh.sherly.controller.oss.dto.OssFilePageRespDTO;
-import org.oswh.sherly.dao.oss.OssConfigDao;
-import org.oswh.sherly.dao.oss.OssFileDao;
+import org.oswh.sherly.mapper.oss.OssConfigMapper;
+import org.oswh.sherly.mapper.oss.OssFileMapper;
 import org.oswh.sherly.model.OssConfigDO;
 import org.oswh.sherly.model.OssFileDO;
 import org.oswh.sherly.other.oss.client.OssClient;
 import org.oswh.sherly.other.oss.client.OssClientFactory;
-import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
-import java.util.List;
-import java.util.stream.Collectors;
 
 import static org.oswh.sherly.common.exception.enums.AdminErrorEnum.NO_OSS_CONFIG;
 
@@ -35,13 +31,13 @@ import static org.oswh.sherly.common.exception.enums.AdminErrorEnum.NO_OSS_CONFI
 public class OssManager {
 
     @Resource
-    private OssFileDao ossFileDao;
+    private OssFileMapper ossFileMapper;
 
     @Resource
     private OssClientFactory ossClientFactory;
 
     @Resource
-    private OssConfigDao ossConfigDao;
+    private OssConfigMapper ossConfigMapper;
 
     /**
      * 文件上传
@@ -75,7 +71,7 @@ public class OssManager {
         ossFileDO.setFileName(fileName);
         ossFileDO.setPath(relativePath);
         ossFileDO.setSize((int) file.getSize());
-        ossFileDao.save(ossFileDO);
+        ossFileMapper.insert(ossFileDO);
 
         return relativePath;
     }
@@ -101,7 +97,7 @@ public class OssManager {
      */
     @SneakyThrows
     public void removeOne(Long fileId) {
-        ossFileDao.removeById(fileId);
+        ossFileMapper.deleteById(fileId);
     }
 
     /**
@@ -125,16 +121,7 @@ public class OssManager {
         if (ossClient == null) {
             return PageResult.buildEmpty();
         }
-        IPage<OssFileDO> page = ossFileDao.listPage(dto);
-
-        List<OssFilePageRespDTO> result = page.getRecords().stream().map(e -> {
-            OssFilePageRespDTO ossFilePageRespDTO = new OssFilePageRespDTO();
-            BeanUtils.copyProperties(e, ossFilePageRespDTO);
-            return ossFilePageRespDTO;
-        }).collect(Collectors.toList());
-
-        return PageResult.build(result, page.getTotal());
-
+        return ossFileMapper.listPage(dto);
     }
 
     /**
@@ -150,7 +137,7 @@ public class OssManager {
     private OssClient getOssClient() {
         OssClient ossClient = ossClientFactory.getOssClient(SecurityUtil.getTenantCode());
         if (ossClient == null) {
-            OssConfigDO ossConfigDO = ossConfigDao.getEnable();
+            OssConfigDO ossConfigDO = ossConfigMapper.getEnable();
             if (ossConfigDO == null) {
                 return null;
             }

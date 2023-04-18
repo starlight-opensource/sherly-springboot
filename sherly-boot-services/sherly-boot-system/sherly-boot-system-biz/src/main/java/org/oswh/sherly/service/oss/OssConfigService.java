@@ -1,12 +1,10 @@
 package org.oswh.sherly.service.oss;
 
 import cn.hutool.json.JSONUtil;
-import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.oswh.sherly.common.model.PageResult;
 import org.oswh.sherly.common.security.util.SecurityUtil;
 import org.oswh.sherly.controller.oss.dto.*;
-import org.oswh.sherly.dao.oss.OssConfigDao;
+import org.oswh.sherly.mapper.oss.OssConfigMapper;
 import org.oswh.sherly.model.OssClientConfig;
 import org.oswh.sherly.model.OssConfigDO;
 import org.oswh.sherly.other.oss.client.OssClientFactory;
@@ -30,7 +28,7 @@ import static org.oswh.sherly.common.enums.UsableEnum.ENABLE;
 public class OssConfigService {
 
     @Resource
-    private OssConfigDao ossConfigDao;
+    private OssConfigMapper ossConfigMapper;
 
     @Resource
     private OssClientFactory ossClientFactory;
@@ -41,15 +39,7 @@ public class OssConfigService {
      * @return
      */
     public PageResult<OssConfigPageRespDTO> listPage(OssConfigPageReqDTO dto) {
-        IPage<OssConfigDO> page = ossConfigDao.page(new Page<>(dto.getCurrent(), dto.getSize()));
-
-        List<OssConfigPageRespDTO> result = page.getRecords().stream().map(e -> {
-            OssConfigPageRespDTO vo = new OssConfigPageRespDTO();
-            BeanUtils.copyProperties(e, vo);
-            return vo;
-        }).collect(Collectors.toList());
-
-        return PageResult.build(result, page.getTotal());
+        return ossConfigMapper.selectPage(dto);
     }
 
     /**
@@ -58,7 +48,7 @@ public class OssConfigService {
      * @return
      */
     public OssConfigRespDTO getOne(Long configId) {
-        OssConfigDO ossConfigDO = ossConfigDao.getById(configId);
+        OssConfigDO ossConfigDO = ossConfigMapper.selectById(configId);
         OssClientConfig config = ossConfigDO.getConfig();
         String configStr = JSONUtil.toJsonStr(config);
         Map<String, Object> map = JSONUtil.toBean(configStr, Map.class);
@@ -79,7 +69,7 @@ public class OssConfigService {
         BeanUtils.copyProperties(dto, ossConfigDO);
         ossConfigDO.setUsable(DISABLE);
         ossConfigDO.setConfig(parseConfig(dto.getConfig()));
-        ossConfigDao.save(ossConfigDO);
+        ossConfigMapper.insert(ossConfigDO);
     }
 
     /**
@@ -90,7 +80,7 @@ public class OssConfigService {
         OssConfigDO ossConfigDO = new OssConfigDO();
         BeanUtils.copyProperties(dto, ossConfigDO);
         ossConfigDO.setConfig(parseConfig(dto.getConfig()));
-        ossConfigDao.updateById(ossConfigDO);
+        ossConfigMapper.updateById(ossConfigDO);
 
         // 如果是激活状态那么需要从clients容器中删除该租户的client
         if (ossConfigDO.getUsable() == ENABLE) {
@@ -113,8 +103,8 @@ public class OssConfigService {
      * @param configId
      */
     public void removeOne(Long configId) {
-        OssConfigDO config = ossConfigDao.getById(configId);
-        ossConfigDao.removeById(configId);
+        OssConfigDO config = ossConfigMapper.selectById(configId);
+        ossConfigMapper.deleteById(configId);
         if (Objects.equals(config.getUsable(), ENABLE)) {
             // 从clients容器中删除该租户的client
             ossClientFactory.removeOssClient(SecurityUtil.getTenantCode());
@@ -126,7 +116,7 @@ public class OssConfigService {
      * @param configId
      */
     public void enableOne(Long configId) {
-        List<OssConfigDO> list = ossConfigDao.list();
+        List<OssConfigDO> list = ossConfigMapper.selectList();
         list = list.stream().peek(e -> {
             e.setUsable(DISABLE);
             if (Objects.equals(configId, e.getConfigId())) {
@@ -134,7 +124,7 @@ public class OssConfigService {
             }
         }).collect(Collectors.toList());
 
-        ossConfigDao.updateBatchById(list);
+        ossConfigMapper.insertBatch(list);
 
         // 从clients容器中删除该租户的client
         ossClientFactory.removeOssClient(SecurityUtil.getTenantCode());
