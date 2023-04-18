@@ -9,7 +9,6 @@ import org.oswh.sherly.common.constants.RedisKey;
 import org.oswh.sherly.common.enums.UsableEnum;
 import org.oswh.sherly.common.exception.BizException;
 import org.oswh.sherly.common.security.model.SecurityModel;
-import org.oswh.sherly.common.security.model.UserOnline;
 import org.oswh.sherly.common.security.util.SecurityUtil;
 import org.oswh.sherly.common.util.GlobalPropertiesUtil;
 import org.oswh.sherly.common.util.IpUtil;

@@ -2,10 +2,10 @@ package org.oswh.sherly.service.user;
 
 import lombok.SneakyThrows;
 import org.oswh.sherly.common.constants.RedisKey;
-import org.oswh.sherly.common.security.model.UserOnline;
 import org.oswh.sherly.common.security.util.SecurityUtil;
 import org.oswh.sherly.controller.useronline.dto.UserOnlineSelectReqDTO;
 import org.oswh.sherly.controller.useronline.dto.UserOnlineSelectRespDTO;
+import org.oswh.sherly.model.UserOnline;
 import org.springframework.beans.BeanUtils;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
