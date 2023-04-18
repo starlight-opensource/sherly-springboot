@@ -5,13 +5,13 @@ import org.oswh.sherly.controller.generic.dto.BasicInfoRespDTO;
 import org.oswh.sherly.controller.generic.dto.BasicMenuInfoRespDTO;
 import org.oswh.sherly.controller.generic.dto.BasicRoleInfoRespDTO;
 import org.oswh.sherly.controller.generic.dto.BasicUserInfoRespDTO;
-import org.oswh.sherly.dao.menu.MenuDao;
 import org.oswh.sherly.dao.role.RoleDao;
 import org.oswh.sherly.dao.role.RoleMenuDao;
 import org.oswh.sherly.dao.tenant.TenantDao;
 import org.oswh.sherly.dao.user.UserDao;
 import org.oswh.sherly.dao.user.UserRoleDao;
 import org.oswh.sherly.manager.oss.OssManager;
+import org.oswh.sherly.mapper.menu.MenuMapper;
 import org.oswh.sherly.model.*;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
@@ -42,7 +42,7 @@ public class GenericService {
     private RoleDao roleDao;
 
     @Resource
-    private MenuDao menuDao;
+    private MenuMapper menuMapper;
 
     @Resource
     private RoleMenuDao roleMenuDao;
@@ -94,7 +94,7 @@ public class GenericService {
             basicInfoRespDTO.setBasicPermissionRespDTO(Collections.emptyList());
             return basicInfoRespDTO;
         }
-        List<MenuDO> menuDOs = menuDao.listByIds(menuIds);
+        List<MenuDO> menuDOs = menuMapper.selectBatchIds(menuIds);
 
         // 跳转相关
         List<MenuDO> jumps = menuDOs.stream().filter(e -> !Objects.equals(e.getMenuType(), BUTTON)).sorted(Comparator.comparing(MenuDO::getSort)).collect(Collectors.toList());

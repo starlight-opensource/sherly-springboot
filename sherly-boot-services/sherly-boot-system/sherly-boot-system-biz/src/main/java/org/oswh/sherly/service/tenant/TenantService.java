@@ -15,7 +15,6 @@ import org.oswh.sherly.common.util.ExecSqlUtil;
 import org.oswh.sherly.common.util.GlobalPropertiesUtil;
 import org.oswh.sherly.controller.tenant.dto.*;
 import org.oswh.sherly.controller.tenant.eo.TenantEO;
-import org.oswh.sherly.dao.menu.MenuDao;
 import org.oswh.sherly.dao.role.RoleDao;
 import org.oswh.sherly.dao.role.RoleMenuDao;
 import org.oswh.sherly.dao.tenant.TenantDao;
@@ -23,6 +22,7 @@ import org.oswh.sherly.dao.user.AccountUserDao;
 import org.oswh.sherly.dao.user.UserDao;
 import org.oswh.sherly.dao.user.UserRoleDao;
 import org.oswh.sherly.mapper.department.DepartmentMapper;
+import org.oswh.sherly.mapper.menu.MenuMapper;
 import org.oswh.sherly.model.*;
 import org.springframework.beans.BeanUtils;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -65,7 +65,7 @@ public class TenantService {
     private DepartmentMapper departmentMapper;
 
     @Resource
-    private MenuDao menuDao;
+    private MenuMapper menuMapper;
 
     @Resource
     private RoleMenuDao roleMenuDao;
@@ -200,13 +200,13 @@ public class TenantService {
         }
 
         List<Long> menuIds = dto.getMenuIds();
-        List<MenuDO> menuDOs = menuDao.listByIds(menuIds);
+        List<MenuDO> menuDOs = menuMapper.selectBatchIds(menuIds);
 
         SecurityUtil.setOperateTenantCode(tenantDO.getTenantCode());
 
         // 先清空菜单，再分配新的菜单
-        menuDao.removeAll();
-        menuDao.saveBatch(menuDOs);
+        menuMapper.removeAll();
+        menuMapper.insertBatch(menuDOs);
 
         // 处理角色菜单数据
         List<RoleDO> roleDOs = roleDao.list();
@@ -237,7 +237,7 @@ public class TenantService {
         TenantDO tenantDO = tenantDao.getById(tenantId);
 
         SecurityUtil.setOperateTenantCode(tenantDO.getTenantCode());
-        List<MenuDO> list = menuDao.list();
+        List<MenuDO> list = menuMapper.selectList();
         SecurityUtil.clearOperateTenantCode();
 
         return list.stream().map(MenuDO::getMenuId).collect(Collectors.toList());

@@ -16,13 +16,13 @@ import org.oswh.sherly.common.util.JwtUtil;
 import org.oswh.sherly.controller.login.dto.LoginReqDTO;
 import org.oswh.sherly.controller.login.dto.LoginRespDTO;
 import org.oswh.sherly.controller.login.dto.LoginTenantRespDTO;
-import org.oswh.sherly.dao.menu.MenuDao;
 import org.oswh.sherly.dao.role.RoleMenuDao;
 import org.oswh.sherly.dao.tenant.TenantDao;
 import org.oswh.sherly.dao.user.AccountUserDao;
 import org.oswh.sherly.dao.user.UserDao;
 import org.oswh.sherly.dao.user.UserRoleDao;
 import org.oswh.sherly.manager.log.LoginLogManager;
+import org.oswh.sherly.mapper.menu.MenuMapper;
 import org.oswh.sherly.model.*;
 import org.springframework.beans.BeanUtils;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -77,7 +77,7 @@ public class LoginService {
     private UserRoleDao userRoleDao;
 
     @Resource
-    private MenuDao menuDao;
+    private MenuMapper menuMapper;
 
     @Resource
     private RoleMenuDao roleMenuDao;
@@ -309,7 +309,7 @@ public class LoginService {
 
         List<String> permissions = Collections.emptyList();
         if (!CollectionUtils.isEmpty(menuIds)) {
-            List<MenuDO> menuDOs = menuDao.listByIds(menuIds);
+            List<MenuDO> menuDOs = menuMapper.selectBatchIds(menuIds);
             permissions = menuDOs.stream().filter(e -> !Objects.equals(e.getMenuType(), DIR)).map(MenuDO::getPermission).filter(StringUtils::hasText).collect(Collectors.toList());
         }
 

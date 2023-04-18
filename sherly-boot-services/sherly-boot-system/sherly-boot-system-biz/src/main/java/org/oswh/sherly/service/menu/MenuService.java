@@ -4,8 +4,8 @@ import org.oswh.sherly.common.exception.BizException;
 import org.oswh.sherly.controller.menu.dto.MenuInsertReqDTO;
 import org.oswh.sherly.controller.menu.dto.MenuRespDTO;
 import org.oswh.sherly.controller.menu.dto.MenuUpdateReqDTO;
-import org.oswh.sherly.dao.menu.MenuDao;
 import org.oswh.sherly.dao.role.RoleMenuDao;
+import org.oswh.sherly.mapper.menu.MenuMapper;
 import org.oswh.sherly.model.MenuDO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
@@ -27,7 +27,7 @@ import static org.oswh.sherly.common.exception.enums.AdminErrorEnum.*;
 public class MenuService {
 
     @Resource
-    private MenuDao menuDao;
+    private MenuMapper menuMapper;
 
     @Resource
     private RoleMenuDao roleMenuDao;
@@ -37,7 +37,7 @@ public class MenuService {
      * @return
      */
     public List<MenuRespDTO> listTree() {
-        List<MenuDO> list = menuDao.list();
+        List<MenuDO> list = menuMapper.selectList();
 
         // 对象转换成vo类型
         List<MenuRespDTO> all = list.stream().map(e -> {
@@ -71,7 +71,7 @@ public class MenuService {
     public void saveOne(MenuInsertReqDTO dto) {
         MenuDO menuDO = new MenuDO();
         BeanUtils.copyProperties(dto, menuDO);
-        menuDao.save(menuDO);
+        menuMapper.insert(menuDO);
     }
 
     /**
@@ -82,10 +82,10 @@ public class MenuService {
         if (roleMenuDao.countByMenuId(menuId) > 0) {
             throw new BizException(MENU_BOUND_ROLE);
         }
-        if (menuDao.countChildrenByMenuId(menuId) > 0) {
+        if (menuMapper.countChildrenByMenuId(menuId) > 0) {
             throw new BizException(MENU_HAS_CHILDREN);
         }
-        menuDao.removeById(menuId);
+        menuMapper.deleteById(menuId);
     }
 
     /**
@@ -98,7 +98,7 @@ public class MenuService {
         }
         MenuDO menuDO = new MenuDO();
         BeanUtils.copyProperties(dto, menuDO);
-        menuDao.updateById(menuDO);
+        menuMapper.updateById(menuDO);
     }
 
 }
