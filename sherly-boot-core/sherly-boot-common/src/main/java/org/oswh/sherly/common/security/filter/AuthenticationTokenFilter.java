@@ -1,9 +1,8 @@
-package org.oswh.sherly.other.security.filter;
+package org.oswh.sherly.common.security.filter;
 
 import org.oswh.sherly.common.constants.RedisKey;
+import org.oswh.sherly.common.security.model.SecurityModel;
 import org.oswh.sherly.common.util.JwtUtil;
-import org.oswh.sherly.other.security.model.RedisSecurityModel;
-import org.oswh.sherly.other.security.model.SecurityModel;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -54,17 +53,17 @@ public class AuthenticationTokenFilter extends OncePerRequestFilter {
         }
 
         // 从redis获取redisSecurityModel
-        RedisSecurityModel redisSecurityModel = (RedisSecurityModel) redisTemplate.opsForValue().get(RedisKey.SESSION_ID + sessionId);
-        if (redisSecurityModel == null) {
+        SecurityModel securityModel = (SecurityModel) redisTemplate.opsForValue().get(RedisKey.SESSION_ID + sessionId);
+        if (securityModel == null) {
             filterChain.doFilter(request, response);
             return;
         }
 
         // redis续期
         redisTemplate.expire(RedisKey.SESSION_ID + sessionId, 6, TimeUnit.HOURS);
+        redisTemplate.expire(RedisKey.USER_ONLINE + sessionId, 6, TimeUnit.HOURS);
 
-        SecurityModel securityModel = redisSecurityModel.getSecurityModel();
-        List<SimpleGrantedAuthority> authorities = redisSecurityModel.getPermissions().stream().map(SimpleGrantedAuthority::new).collect(Collectors.toList());
+        List<SimpleGrantedAuthority> authorities = securityModel.getPermissions().stream().map(SimpleGrantedAuthority::new).collect(Collectors.toList());
 
         // threadLocalModel存入当前执行线程
         UsernamePasswordAuthenticationToken authentication =

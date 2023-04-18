@@ -4,12 +4,12 @@ import cn.hutool.json.JSONUtil;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.oswh.sherly.common.model.PageResult;
+import org.oswh.sherly.common.security.util.SecurityUtil;
 import org.oswh.sherly.controller.oss.dto.*;
 import org.oswh.sherly.dao.oss.OssConfigDao;
 import org.oswh.sherly.model.OssClientConfig;
 import org.oswh.sherly.model.OssConfigDO;
 import org.oswh.sherly.other.oss.client.OssClientFactory;
-import org.oswh.sherly.other.security.util.SecurityUtil;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 

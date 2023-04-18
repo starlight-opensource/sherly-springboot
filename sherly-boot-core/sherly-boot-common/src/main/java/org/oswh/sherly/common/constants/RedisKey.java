@@ -9,4 +9,7 @@ public class RedisKey {
 
     /** 账户用户信息 【session:UUID】 */
     public static final String SESSION_ID = "session:";
+
+    /** 账户用户信息 【userOnline:UUID】 */
+    public static final String USER_ONLINE = "userOnline:";
 }

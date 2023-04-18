@@ -2,7 +2,7 @@ package org.oswh.sherly.other.mybatisplus.config;
 
 import com.baomidou.mybatisplus.core.handlers.MetaObjectHandler;
 import org.apache.ibatis.reflection.MetaObject;
-import org.oswh.sherly.other.security.util.SecurityUtil;
+import org.oswh.sherly.common.security.util.SecurityUtil;
 import org.springframework.stereotype.Component;
 
 import java.util.Date;

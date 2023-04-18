@@ -1,5 +1,6 @@
 package org.oswh.sherly.service.generic;
 
+import org.oswh.sherly.common.security.util.SecurityUtil;
 import org.oswh.sherly.controller.generic.dto.BasicInfoRespDTO;
 import org.oswh.sherly.controller.generic.dto.BasicMenuInfoRespDTO;
 import org.oswh.sherly.controller.generic.dto.BasicRoleInfoRespDTO;
@@ -12,7 +13,6 @@ import org.oswh.sherly.dao.user.UserDao;
 import org.oswh.sherly.dao.user.UserRoleDao;
 import org.oswh.sherly.manager.oss.OssManager;
 import org.oswh.sherly.model.*;
-import org.oswh.sherly.other.security.util.SecurityUtil;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;

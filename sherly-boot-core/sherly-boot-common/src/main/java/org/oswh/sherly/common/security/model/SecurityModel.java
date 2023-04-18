@@ -1,6 +1,8 @@
-package org.oswh.sherly.other.security.model;
+package org.oswh.sherly.common.security.model;
 
 import lombok.Data;
+
+import java.util.List;
 
 /**
  * SecurityModel对象，存储请求周期的用户信息
@@ -17,6 +19,9 @@ public class SecurityModel {
     /** 手机号 */
     private String phone;
 
+    /** 密码 */
+    private String password;
+
     /** 租户代码 */
     private String tenantCode;
 
@@ -31,4 +36,7 @@ public class SecurityModel {
 
     /** 会话编号 */
     private String sessionId;
+
+    /** 权限 */
+    private List<String> permissions;
 }

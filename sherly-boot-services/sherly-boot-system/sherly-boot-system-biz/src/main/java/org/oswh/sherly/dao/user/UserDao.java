@@ -13,6 +13,7 @@ import org.oswh.sherly.other.mybatisplus.service.SherlyServiceImpl;
 import org.oswh.sherly.other.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
 import org.springframework.stereotype.Service;
 
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -91,5 +92,14 @@ public class UserDao extends SherlyServiceImpl<UserMapper, UserDO> {
                 .eqIfExist(UserDO::getUsable, dto.getUsable())
                 .inIfExist(UserDO::getUserId, dto.getUserIds());
         return this.list(wrapper);
+    }
+
+    public void updateLoginMsg(Long userId, String ip) {
+        LambdaUpdateWrapper<UserDO> wrapper = new LambdaUpdateWrapper<>();
+        wrapper.set(UserDO::getLastLoginIp, ip)
+                .set(UserDO::getLastLoginTime, new Date())
+                .eq(UserDO::getUserId, userId);
+        this.update(wrapper);
+
     }
 }

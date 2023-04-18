@@ -3,9 +3,14 @@ package org.oswh.sherly.service.login;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.extra.servlet.ServletUtil;
+import cn.hutool.http.useragent.UserAgent;
+import cn.hutool.http.useragent.UserAgentUtil;
 import org.oswh.sherly.common.constants.RedisKey;
 import org.oswh.sherly.common.enums.UsableEnum;
 import org.oswh.sherly.common.exception.BizException;
+import org.oswh.sherly.common.security.model.SecurityModel;
+import org.oswh.sherly.common.security.model.UserOnline;
+import org.oswh.sherly.common.security.util.SecurityUtil;
 import org.oswh.sherly.common.util.GlobalPropertiesUtil;
 import org.oswh.sherly.common.util.IpUtil;
 import org.oswh.sherly.common.util.JwtUtil;
@@ -20,10 +25,6 @@ import org.oswh.sherly.dao.user.UserDao;
 import org.oswh.sherly.dao.user.UserRoleDao;
 import org.oswh.sherly.manager.log.LoginLogManager;
 import org.oswh.sherly.model.*;
-import org.oswh.sherly.other.security.model.LoginUserDetails;
-import org.oswh.sherly.other.security.model.RedisSecurityModel;
-import org.oswh.sherly.other.security.model.SecurityModel;
-import org.oswh.sherly.other.security.util.SecurityUtil;
 import org.springframework.beans.BeanUtils;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -99,9 +100,8 @@ public class LoginService {
         // 如果登录信息包含租户需要做的处理
         this.dealWithTenantCode(dto);
 
-        LoginUserDetails loginUserDetails;
         try {
-            loginUserDetails = this.authenticate(dto.getPhone(), dto.getPassword());
+            securityModel = this.authenticate(dto.getPhone(), dto.getPassword());
         } catch (Exception e) {
             if (e instanceof BizException) {
                 BizException exception = (BizException) e;
@@ -114,10 +114,10 @@ public class LoginService {
             throw e;
         }
 
-        this.updateCache(loginUserDetails, null, request);
+        this.updateCache(securityModel, request);
 
         // 获取sessionId作为token内容
-        String sessionId = loginUserDetails.getSessionId();
+        String sessionId = securityModel.getSessionId();
 
         // 生成token返回前端
         LoginRespDTO loginRespDTO = new LoginRespDTO(JwtUtil.generateToken(sessionId));
@@ -159,14 +159,12 @@ public class LoginService {
 
     /**
      * 更新用户登录信息
-     * @param userDO
+     * @param securityModel
      * @param request
      */
-    private void updateUser(UserDO userDO, HttpServletRequest request) {
+    private void updateUser(SecurityModel securityModel, HttpServletRequest request) {
         String ip = ServletUtil.getClientIP(request);
-        userDO.setLastLoginTime(new Date());
-        userDO.setLastLoginIp(ip);
-        userDao.updateById(userDO);
+        userDao.updateLoginMsg(securityModel.getUserId(), ip);
     }
 
     /**
@@ -174,6 +172,7 @@ public class LoginService {
      */
     public void logout() {
         redisTemplate.delete(RedisKey.SESSION_ID + SecurityUtil.getSessionId());
+        redisTemplate.delete(RedisKey.USER_ONLINE + SecurityUtil.getSessionId());
     }
 
     /**
@@ -204,7 +203,6 @@ public class LoginService {
     @Transactional(rollbackFor = Exception.class)
     public void loginChange(String tenantCode, HttpServletRequest request) {
         String phone = SecurityUtil.getPhone();
-        String sessionId = SecurityUtil.getSessionId();
 
         SecurityModel securityModel = new SecurityModel();
         securityModel.setTenantCode(GlobalPropertiesUtil.SHERLY_PROPERTIES.getDefaultDb());
@@ -213,25 +211,36 @@ public class LoginService {
         accountUserDO.setLastLoginTenantCode(tenantCode);
         accountUserDao.updateById(accountUserDO);
 
-        LoginUserDetails loginUserDetails = this.loadUserByPhone(phone);
-        this.updateCache(loginUserDetails, sessionId, request);
+        securityModel = this.loadUserByPhone(phone);
+        this.updateCache(securityModel, request);
     }
 
-    public void updateCache(LoginUserDetails loginUserDetails, String sessionId, HttpServletRequest request) {
+    public void updateCache(SecurityModel securityModel, HttpServletRequest request) {
         // redis缓存登录用户信息
-        RedisSecurityModel redisSecurityModel = loginUserDetails.getRedisSecurityModel(request);
-        UserOnline userOnline = redisSecurityModel.getUserOnline();
-        userOnline.setAddress(IpUtil.getAddress(userOnline.getIp()));
-        redisSecurityModel.setUserOnline(userOnline);
-        if (sessionId != null) {
-            redisSecurityModel.getSecurityModel().setSessionId(sessionId);
+
+        UserOnline userOnline = new UserOnline();
+        userOnline.setUserId(securityModel.getUserId());
+        userOnline.setPhone(securityModel.getPhone());
+        userOnline.setLoginTenantCode(securityModel.getTenantCode());
+        userOnline.setNickname(securityModel.getNickname());
+        userOnline.setRealName(securityModel.getRealName());
+        userOnline.setLoginTime(new Date());
+        String ip = ServletUtil.getClientIP(request);
+        String userAgent = request.getHeader("User-Agent");
+        UserAgent agent = UserAgentUtil.parse(userAgent);
+        if (userAgent != null) {
+            userOnline.setOs(agent.getOs().toString());
+            userOnline.setBrowser(agent.getBrowser().toString());
         }
+        userOnline.setIp(ip);
+        userOnline.setAddress(IpUtil.getAddress(userOnline.getIp()));
 
         // 权限信息更新到redis
-        redisTemplate.opsForValue().set(RedisKey.SESSION_ID + redisSecurityModel.getSecurityModel().getSessionId(), redisSecurityModel, 6, TimeUnit.HOURS);
+        redisTemplate.opsForValue().set(RedisKey.SESSION_ID + securityModel.getSessionId(), securityModel, 6, TimeUnit.HOURS);
+        redisTemplate.opsForValue().set(RedisKey.USER_ONLINE + securityModel.getSessionId(), securityModel, 6, TimeUnit.HOURS);
 
         // 更新用户信息
-        this.updateUser(loginUserDetails.getUserDO(), request);
+        this.updateUser(securityModel, request);
     }
 
     /**
@@ -261,17 +270,17 @@ public class LoginService {
         }).collect(Collectors.toList());
     }
 
-    public LoginUserDetails authenticate(String phone, String password) {
-        LoginUserDetails userDetails = this.loadUserByPhone(phone);
+    public SecurityModel authenticate(String phone, String password) {
+        SecurityModel securityModel = this.loadUserByPhone(phone);
 
-         if (passwordEncoder.matches(password, userDetails.getPassword())) {
-            return userDetails;
+        if (passwordEncoder.matches(password, securityModel.getPassword())) {
+            return securityModel;
         } else {
             throw new BizException(ERR_USR_PWD);
         }
     }
 
-    public LoginUserDetails loadUserByPhone(String phone) {
+    public SecurityModel loadUserByPhone(String phone) {
         // 查询用户账户信息
         AccountUserDO accountUserDO = accountUserDao.getByPhone(phone);
         if (accountUserDO == null) {
@@ -305,13 +314,18 @@ public class LoginService {
             permissions = menuDOs.stream().filter(e -> !Objects.equals(e.getMenuType(), DIR)).map(MenuDO::getPermission).filter(StringUtils::hasText).collect(Collectors.toList());
         }
 
-        // 响应userDetails用于登录校验
-        LoginUserDetails loginUserDetails = new LoginUserDetails();
-        loginUserDetails.setUserDO(userDO);
-        loginUserDetails.setAccountUserDO(accountUserDO);
-        loginUserDetails.setPermissions(permissions);
-        loginUserDetails.setSessionId(IdUtil.randomUUID());
+        // 响应SecurityModel用于登录校验
+        SecurityModel securityModel = new SecurityModel();
+        securityModel.setUserId(userDO.getUserId());
+        securityModel.setPhone(accountUserDO.getPhone());
+        securityModel.setPassword(accountUserDO.getPassword());
+        securityModel.setTenantCode(accountUserDO.getLastLoginTenantCode());
+        securityModel.setOperateTenantCode(accountUserDO.getLastLoginTenantCode());
+        securityModel.setNickname(userDO.getNickname());
+        securityModel.setRealName(userDO.getRealName());
+        securityModel.setSessionId(IdUtil.getSnowflakeNextIdStr());
+        securityModel.setPermissions(permissions);
 
-        return loginUserDetails;
+        return securityModel;
     }
 }

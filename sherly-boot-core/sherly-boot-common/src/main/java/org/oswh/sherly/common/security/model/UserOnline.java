@@ -1,4 +1,4 @@
-package org.oswh.sherly.model;
+package org.oswh.sherly.common.security.model;
 
 import lombok.Data;
 

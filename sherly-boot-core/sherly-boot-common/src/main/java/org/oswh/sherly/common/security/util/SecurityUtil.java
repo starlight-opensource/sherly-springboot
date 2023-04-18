@@ -1,6 +1,6 @@
-package org.oswh.sherly.other.security.util;
+package org.oswh.sherly.common.security.util;
 
-import org.oswh.sherly.other.security.model.SecurityModel;
+import org.oswh.sherly.common.security.model.SecurityModel;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;

@@ -2,11 +2,10 @@ package org.oswh.sherly.service.user;
 
 import lombok.SneakyThrows;
 import org.oswh.sherly.common.constants.RedisKey;
+import org.oswh.sherly.common.security.model.UserOnline;
+import org.oswh.sherly.common.security.util.SecurityUtil;
 import org.oswh.sherly.controller.useronline.dto.UserOnlineSelectReqDTO;
 import org.oswh.sherly.controller.useronline.dto.UserOnlineSelectRespDTO;
-import org.oswh.sherly.model.UserOnline;
-import org.oswh.sherly.other.security.model.RedisSecurityModel;
-import org.oswh.sherly.other.security.util.SecurityUtil;
 import org.springframework.beans.BeanUtils;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
@@ -34,7 +33,7 @@ public class UserOnlineService {
     @SneakyThrows
     public List<UserOnlineSelectRespDTO> listAll(UserOnlineSelectReqDTO dto) {
         // 获取所有在线用户的redisKey
-        Set<String> keys = redisTemplate.keys(RedisKey.SESSION_ID + "*");
+        Set<String> keys = redisTemplate.keys(RedisKey.USER_ONLINE + "*");
 
         // 如果key为空直接返回空
         if (CollectionUtils.isEmpty(keys)) {
@@ -44,12 +43,11 @@ public class UserOnlineService {
         List<UserOnlineSelectRespDTO> result = new ArrayList<>();
         for (String key : keys) {
 
-            RedisSecurityModel redisSecurityModel = (RedisSecurityModel) redisTemplate.opsForValue().get(key);
-            if (redisSecurityModel == null) {
+            UserOnline userOnline = (UserOnline) redisTemplate.opsForValue().get(key);
+            if (userOnline == null) {
                 continue;
             }
             String sessionId = key.split(":")[1];
-            UserOnline userOnline = redisSecurityModel.getUserOnline();
 
             // 只查询当前租户下登录用户
             if (!Objects.equals(SecurityUtil.getTenantCode(), userOnline.getLoginTenantCode())){
@@ -73,5 +71,6 @@ public class UserOnlineService {
      */
     public void forceQuit(String sessionId) {
         redisTemplate.delete(RedisKey.SESSION_ID + sessionId);
+        redisTemplate.delete(RedisKey.USER_ONLINE + sessionId);
     }
 }

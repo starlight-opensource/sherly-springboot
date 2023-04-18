@@ -1,6 +1,6 @@
-package org.oswh.sherly.other.security.config;
+package org.oswh.sherly.common.security.config;
 
-import org.oswh.sherly.other.security.filter.AuthenticationTokenFilter;
+import org.oswh.sherly.common.security.filter.AuthenticationTokenFilter;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration;
 import org.springframework.context.annotation.Bean;
