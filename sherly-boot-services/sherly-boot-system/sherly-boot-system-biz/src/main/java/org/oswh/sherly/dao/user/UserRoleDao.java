@@ -1,10 +1,10 @@
 package org.oswh.sherly.dao.user;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import org.oswh.sherly.common.mybatisplus.service.SherlyServiceImpl;
+import org.oswh.sherly.common.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
 import org.oswh.sherly.mapper.user.UserRoleMapper;
 import org.oswh.sherly.model.UserRoleDO;
-import org.oswh.sherly.other.mybatisplus.service.SherlyServiceImpl;
-import org.oswh.sherly.other.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;

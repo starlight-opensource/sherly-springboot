@@ -1,11 +1,11 @@
 package org.oswh.sherly.dao.quartz;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import org.oswh.sherly.common.mybatisplus.service.SherlyServiceImpl;
+import org.oswh.sherly.common.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
 import org.oswh.sherly.controller.quartz.dto.ScheduleTaskLogPageReqDTO;
 import org.oswh.sherly.mapper.quartz.ScheduleTaskLogMapper;
 import org.oswh.sherly.model.ScheduleTaskLogDO;
-import org.oswh.sherly.other.mybatisplus.service.SherlyServiceImpl;
-import org.oswh.sherly.other.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
 import org.springframework.stereotype.Service;
 
 /**

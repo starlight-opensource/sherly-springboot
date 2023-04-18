@@ -3,11 +3,11 @@ package org.oswh.sherly.dao.tenant;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import org.oswh.sherly.common.mybatisplus.service.SherlyServiceImpl;
+import org.oswh.sherly.common.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
 import org.oswh.sherly.controller.tenant.dto.TenantPageReqDTO;
 import org.oswh.sherly.mapper.tenant.TenantMapper;
 import org.oswh.sherly.model.TenantDO;
-import org.oswh.sherly.other.mybatisplus.service.SherlyServiceImpl;
-import org.oswh.sherly.other.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;

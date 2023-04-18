@@ -5,12 +5,12 @@ import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.oswh.sherly.common.enums.UsableEnum;
+import org.oswh.sherly.common.mybatisplus.service.SherlyServiceImpl;
+import org.oswh.sherly.common.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
 import org.oswh.sherly.controller.user.dto.UserPageReqDTO;
 import org.oswh.sherly.controller.user.dto.UserSelectReqDTO;
 import org.oswh.sherly.mapper.user.UserMapper;
 import org.oswh.sherly.model.UserDO;
-import org.oswh.sherly.other.mybatisplus.service.SherlyServiceImpl;
-import org.oswh.sherly.other.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;

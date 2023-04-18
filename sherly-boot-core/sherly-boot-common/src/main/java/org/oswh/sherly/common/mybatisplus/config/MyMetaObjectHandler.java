@@ -1,4 +1,4 @@
-package org.oswh.sherly.other.mybatisplus.config;
+package org.oswh.sherly.common.mybatisplus.config;
 
 import com.baomidou.mybatisplus.core.handlers.MetaObjectHandler;
 import org.apache.ibatis.reflection.MetaObject;

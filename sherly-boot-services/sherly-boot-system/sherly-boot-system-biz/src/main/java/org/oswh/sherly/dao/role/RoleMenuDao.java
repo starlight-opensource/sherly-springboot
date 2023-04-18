@@ -1,9 +1,9 @@
 package org.oswh.sherly.dao.role;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import org.oswh.sherly.common.mybatisplus.service.SherlyServiceImpl;
 import org.oswh.sherly.mapper.role.RoleMenuMapper;
 import org.oswh.sherly.model.RoleMenuDO;
-import org.oswh.sherly.other.mybatisplus.service.SherlyServiceImpl;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;

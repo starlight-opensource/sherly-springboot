@@ -1,9 +1,9 @@
 package org.oswh.sherly.dao.oss;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import org.oswh.sherly.common.mybatisplus.service.SherlyServiceImpl;
 import org.oswh.sherly.mapper.oss.OssConfigMapper;
 import org.oswh.sherly.model.OssConfigDO;
-import org.oswh.sherly.other.mybatisplus.service.SherlyServiceImpl;
 import org.springframework.stereotype.Service;
 
 import static org.oswh.sherly.common.enums.UsableEnum.ENABLE;

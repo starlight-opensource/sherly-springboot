@@ -1,9 +1,9 @@
 package org.oswh.sherly.dao.tenant;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import org.oswh.sherly.common.mybatisplus.service.SherlyServiceImpl;
 import org.oswh.sherly.mapper.tenant.TenantPackageMenuMapper;
 import org.oswh.sherly.model.TenantPackageMenuDO;
-import org.oswh.sherly.other.mybatisplus.service.SherlyServiceImpl;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

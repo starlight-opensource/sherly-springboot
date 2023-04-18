@@ -1,11 +1,11 @@
 package org.oswh.sherly.dao.log;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import org.oswh.sherly.common.mybatisplus.service.SherlyServiceImpl;
+import org.oswh.sherly.common.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
 import org.oswh.sherly.controller.log.dto.LoginLogPageReqDTO;
 import org.oswh.sherly.mapper.login.LoginLogMapper;
 import org.oswh.sherly.model.LoginLogDO;
-import org.oswh.sherly.other.mybatisplus.service.SherlyServiceImpl;
-import org.oswh.sherly.other.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
 import org.springframework.stereotype.Service;
 
 /**

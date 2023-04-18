@@ -1,0 +1,41 @@
+package org.oswh.sherly.common.mybatisplus.mapper;
+
+import com.baomidou.mybatisplus.core.conditions.Wrapper;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
+import org.oswh.sherly.common.model.PageQuery;
+import org.oswh.sherly.common.model.PageResult;
+import org.oswh.sherly.common.mybatisplus.util.SherlyMybatisPlusUtils;
+import org.oswh.sherly.common.util.BeanUtils;
+
+import java.util.Collection;
+import java.util.List;
+
+/**
+ * @author 谷子毅
+ * @date 2023/3/16
+ */
+public interface SherlyMapper<T> extends BaseMapper<T> {
+
+    default <R> PageResult<R> selectPage(PageQuery pageQuery, Class<R> clazz, Wrapper<T> wrapper) {
+        IPage<T> page = SherlyMybatisPlusUtils.getPage(pageQuery);
+        selectPage(page, wrapper);
+        List<R> result = BeanUtils.copyList(page.getRecords(), clazz);
+        return PageResult.build(result, page.getTotal());
+    }
+
+    default T selectOne(SFunction<T, ?> field, Object value) {
+        return selectOne(new LambdaQueryWrapper<T>().eq(field, value));
+    }
+
+    default List<T> selectList(SFunction<T, ?> field, Object value) {
+        return selectList(new LambdaQueryWrapper<T>().eq(field, value));
+    }
+
+    default List<T> selectList(SFunction<T, ?> field, Collection<?> value) {
+        return selectList(new LambdaQueryWrapper<T>().in(field, value));
+    }
+
+}

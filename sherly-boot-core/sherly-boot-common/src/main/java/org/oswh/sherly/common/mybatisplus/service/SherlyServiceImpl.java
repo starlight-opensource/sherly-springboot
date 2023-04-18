@@ -1,4 +1,4 @@
-package org.oswh.sherly.other.mybatisplus.service;
+package org.oswh.sherly.common.mybatisplus.service;
 
 import cn.hutool.core.collection.CollUtil;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;

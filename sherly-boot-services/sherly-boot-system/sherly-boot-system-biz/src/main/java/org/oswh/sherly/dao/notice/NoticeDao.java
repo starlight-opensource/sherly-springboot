@@ -2,12 +2,12 @@ package org.oswh.sherly.dao.notice;
 
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import org.oswh.sherly.common.mybatisplus.service.SherlyServiceImpl;
+import org.oswh.sherly.common.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
 import org.oswh.sherly.common.security.util.SecurityUtil;
 import org.oswh.sherly.controller.notice.dto.NoticePageReqDTO;
 import org.oswh.sherly.mapper.notice.NoticeMapper;
 import org.oswh.sherly.model.NoticeDO;
-import org.oswh.sherly.other.mybatisplus.service.SherlyServiceImpl;
-import org.oswh.sherly.other.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

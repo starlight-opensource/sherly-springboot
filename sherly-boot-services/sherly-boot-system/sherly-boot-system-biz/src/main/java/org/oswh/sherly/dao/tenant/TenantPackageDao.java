@@ -4,12 +4,12 @@ import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.oswh.sherly.common.enums.UsableEnum;
+import org.oswh.sherly.common.mybatisplus.service.SherlyServiceImpl;
+import org.oswh.sherly.common.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
 import org.oswh.sherly.controller.tenant.dto.TenantPackagePageReqDTO;
 import org.oswh.sherly.controller.tenant.dto.TenantPackageSelectReqDTO;
 import org.oswh.sherly.mapper.tenant.TenantPackageMapper;
 import org.oswh.sherly.model.TenantPackageDO;
-import org.oswh.sherly.other.mybatisplus.service.SherlyServiceImpl;
-import org.oswh.sherly.other.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

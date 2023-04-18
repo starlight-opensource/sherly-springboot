@@ -1,4 +1,4 @@
-package org.oswh.sherly.other.mybatisplus.wrapper;
+package org.oswh.sherly.common.mybatisplus.wrapper;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
