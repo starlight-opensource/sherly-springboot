@@ -30,6 +30,10 @@ public interface SherlyMapper<T> extends BaseMapper<T> {
         return selectOne(new LambdaQueryWrapper<T>().eq(field, value));
     }
 
+    default List<T> selectList() {
+        return selectList(null);
+    }
+
     default List<T> selectList(SFunction<T, ?> field, Object value) {
         return selectList(new LambdaQueryWrapper<T>().eq(field, value));
     }

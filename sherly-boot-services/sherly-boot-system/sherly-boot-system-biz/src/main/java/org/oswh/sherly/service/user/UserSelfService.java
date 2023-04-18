@@ -11,13 +11,13 @@ import org.oswh.sherly.controller.log.dto.OperationLogSelfPageReqDTO;
 import org.oswh.sherly.controller.user.dto.UserSelfRespDTO;
 import org.oswh.sherly.controller.user.dto.UserSelfUpdateReqDTO;
 import org.oswh.sherly.controller.user.dto.UserUpdatePasswordReqDTO;
-import org.oswh.sherly.dao.department.DepartmentDao;
 import org.oswh.sherly.dao.log.OperationLogDao;
 import org.oswh.sherly.dao.role.RoleDao;
 import org.oswh.sherly.dao.user.AccountUserDao;
 import org.oswh.sherly.dao.user.UserDao;
 import org.oswh.sherly.dao.user.UserRoleDao;
 import org.oswh.sherly.manager.oss.OssManager;
+import org.oswh.sherly.mapper.department.DepartmentMapper;
 import org.oswh.sherly.model.*;
 import org.springframework.beans.BeanUtils;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -54,7 +54,7 @@ public class UserSelfService {
     private RoleDao roleDao;
 
     @Resource
-    private DepartmentDao departmentDao;
+    private DepartmentMapper departmentMapper;
 
     @Resource
     private AccountUserDao accountUserDao;
@@ -80,7 +80,7 @@ public class UserSelfService {
         List<String> roleNames = roleDOs.stream().map(RoleDO::getRoleName).collect(Collectors.toList());
 
         // 查询部门
-        List<DepartmentDO> departmentDOList = departmentDao.list();
+        List<DepartmentDO> departmentDOList = departmentMapper.selectList();
         Map<Long, String> departmentIdMapName = departmentDOList.stream().collect(Collectors.toMap(DepartmentDO::getDepartmentId, DepartmentDO::getDepartmentName));
 
         // 组装vo

@@ -12,11 +12,11 @@ import org.oswh.sherly.common.security.util.SecurityUtil;
 import org.oswh.sherly.common.util.GlobalPropertiesUtil;
 import org.oswh.sherly.controller.user.dto.*;
 import org.oswh.sherly.controller.user.eo.UserEO;
-import org.oswh.sherly.dao.department.DepartmentDao;
 import org.oswh.sherly.dao.tenant.TenantDao;
 import org.oswh.sherly.dao.user.AccountUserDao;
 import org.oswh.sherly.dao.user.UserDao;
 import org.oswh.sherly.dao.user.UserRoleDao;
+import org.oswh.sherly.mapper.department.DepartmentMapper;
 import org.oswh.sherly.model.*;
 import org.springframework.beans.BeanUtils;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -53,7 +53,7 @@ public class UserService {
     private UserRoleDao userRoleDao;
 
     @Resource
-    private DepartmentDao departmentDao;
+    private DepartmentMapper departmentMapper;
 
     @Resource
     private AccountUserDao accountUserDao;
@@ -69,7 +69,7 @@ public class UserService {
     public PageResult<UserPageRespDTO> listPage(UserPageReqDTO dto) {
         // 分页查询
         IPage<UserDO> page = userDao.listPage(dto);
-        List<DepartmentDO> departmentDOList = departmentDao.list();
+        List<DepartmentDO> departmentDOList = departmentMapper.selectList();
 
         // 对象转换成vo类型
         List<UserPageRespDTO> result = page.getRecords().stream().map(e -> {
@@ -89,7 +89,7 @@ public class UserService {
     @SneakyThrows
     public void listExport(HttpServletResponse response) {
         List<UserDO> userDOList = userDao.list();
-        List<DepartmentDO> departmentDOList = departmentDao.list();
+        List<DepartmentDO> departmentDOList = departmentMapper.selectList();
         Map<Long, String> departmentIdMapName = departmentDOList.stream().collect(Collectors.toMap(DepartmentDO::getDepartmentId, DepartmentDO::getDepartmentName));
 
         List<UserEO> result = userDOList.stream().map(e -> {

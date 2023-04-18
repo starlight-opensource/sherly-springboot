@@ -15,7 +15,6 @@ import org.oswh.sherly.common.util.ExecSqlUtil;
 import org.oswh.sherly.common.util.GlobalPropertiesUtil;
 import org.oswh.sherly.controller.tenant.dto.*;
 import org.oswh.sherly.controller.tenant.eo.TenantEO;
-import org.oswh.sherly.dao.department.DepartmentDao;
 import org.oswh.sherly.dao.menu.MenuDao;
 import org.oswh.sherly.dao.role.RoleDao;
 import org.oswh.sherly.dao.role.RoleMenuDao;
@@ -23,6 +22,7 @@ import org.oswh.sherly.dao.tenant.TenantDao;
 import org.oswh.sherly.dao.user.AccountUserDao;
 import org.oswh.sherly.dao.user.UserDao;
 import org.oswh.sherly.dao.user.UserRoleDao;
+import org.oswh.sherly.mapper.department.DepartmentMapper;
 import org.oswh.sherly.model.*;
 import org.springframework.beans.BeanUtils;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -62,7 +62,7 @@ public class TenantService {
     private UserRoleDao userRoleDao;
 
     @Resource
-    private DepartmentDao departmentDao;
+    private DepartmentMapper departmentMapper;
 
     @Resource
     private MenuDao menuDao;
@@ -139,7 +139,7 @@ public class TenantService {
         departmentDO.setDepartmentName(dto.getTenantName());
         departmentDO.setParentId(ROOT_PARENT_ID);
         departmentDO.setSort(1);
-        departmentDao.save(departmentDO);
+        departmentMapper.insert(departmentDO);
 
         // 新建角色
         RoleDO roleDO = new RoleDO();

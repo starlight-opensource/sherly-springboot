@@ -5,8 +5,8 @@ import org.oswh.sherly.common.exception.BizException;
 import org.oswh.sherly.controller.department.dto.DepartmentInsertReqDTO;
 import org.oswh.sherly.controller.department.dto.DepartmentRespDTO;
 import org.oswh.sherly.controller.department.dto.DepartmentUpdateReqDTO;
-import org.oswh.sherly.dao.department.DepartmentDao;
 import org.oswh.sherly.dao.user.UserDao;
+import org.oswh.sherly.mapper.department.DepartmentMapper;
 import org.oswh.sherly.model.DepartmentDO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
@@ -29,7 +29,7 @@ import static org.oswh.sherly.common.exception.enums.AdminErrorEnum.*;
 public class DepartmentService {
 
     @Resource
-    private DepartmentDao departmentDao;
+    private DepartmentMapper departmentMapper;
 
     @Resource
     private UserDao userDao;
@@ -39,7 +39,7 @@ public class DepartmentService {
      * @return
      */
     public List<DepartmentRespDTO> listTree() {
-        List<DepartmentDO> list = departmentDao.list();
+        List<DepartmentDO> list = departmentMapper.selectList();
 
         // 对象转换成vo类型
         List<DepartmentRespDTO> all = list.stream()
@@ -76,14 +76,14 @@ public class DepartmentService {
      */
     public void saveOne(DepartmentInsertReqDTO dto) {
         // 查重
-        DepartmentDO one = departmentDao.getByDepartmentName(dto.getDepartmentName());
+        DepartmentDO one = departmentMapper.getByDepartmentName(dto.getDepartmentName());
         if (one != null) {
             throw new BizException(DEPARTMENT_REPEAT);
         }
 
         DepartmentDO departmentDO = new DepartmentDO();
         BeanUtils.copyProperties(dto, departmentDO);
-        departmentDao.save(departmentDO);
+        departmentMapper.insert(departmentDO);
 
     }
 
@@ -96,7 +96,7 @@ public class DepartmentService {
             throw new BizException(UPDATE_DEPT_ERROR);
         }
         // 查重 排除自身
-        DepartmentDO one = departmentDao.getByDepartmentName(dto.getDepartmentName());
+        DepartmentDO one = departmentMapper.getByDepartmentName(dto.getDepartmentName());
 
         // 如果待修改名称已存在且不为自身
         if (one != null && !Objects.equals(one.getDepartmentId(), dto.getDepartmentId())) {
@@ -105,7 +105,7 @@ public class DepartmentService {
 
         DepartmentDO departmentDO = new DepartmentDO();
         BeanUtils.copyProperties(dto, departmentDO);
-        departmentDao.updateById(departmentDO);
+        departmentMapper.updateById(departmentDO);
     }
 
     /**
@@ -117,7 +117,7 @@ public class DepartmentService {
         if (Objects.equals(departmentId, 1L)) {
             throw new BizException(DELETE_DEPT_ERROR);
         }
-        departmentDao.removeById(departmentId);
+        departmentMapper.deleteById(departmentId);
         userDao.updateDepartmentId(departmentId);
     }
 }
