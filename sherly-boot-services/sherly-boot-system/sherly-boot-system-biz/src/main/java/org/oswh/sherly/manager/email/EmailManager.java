@@ -6,7 +6,7 @@ import org.oswh.sherly.common.exception.BizException;
 import org.oswh.sherly.controller.email.dto.EmailConfigReqDTO;
 import org.oswh.sherly.controller.email.dto.EmailConfigRespDTO;
 import org.oswh.sherly.controller.email.dto.EmailSendReqDTO;
-import org.oswh.sherly.dao.email.EmailConfigDao;
+import org.oswh.sherly.mapper.email.EmailConfigMapper;
 import org.oswh.sherly.model.EmailConfigDO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
@@ -24,14 +24,14 @@ import static org.oswh.sherly.common.exception.enums.AdminErrorEnum.NO_EMAIL_CON
 public class EmailManager {
 
     @Resource
-    private EmailConfigDao emailConfigDao;
+    private EmailConfigMapper emailConfigMapper;
 
     /**
      * 邮箱配置查询
      * @return
      */
     public EmailConfigRespDTO getOne() {
-        EmailConfigDO emailConfigDO = emailConfigDao.getOne(null);
+        EmailConfigDO emailConfigDO = emailConfigMapper.selectOne();
         EmailConfigRespDTO emailConfigRespDTO = new EmailConfigRespDTO();
         if (emailConfigDO == null) {
             return emailConfigRespDTO;
@@ -47,7 +47,11 @@ public class EmailManager {
     public void saveOrUpdate(EmailConfigReqDTO dto) {
         EmailConfigDO emailConfigDO = new EmailConfigDO();
         BeanUtils.copyProperties(dto, emailConfigDO);
-        emailConfigDao.saveOrUpdate(emailConfigDO);
+        if (emailConfigDO.getId() == null) {
+            emailConfigMapper.insert(emailConfigDO);
+        } else {
+            emailConfigMapper.updateById(emailConfigDO);
+        }
     }
 
     /**
@@ -55,7 +59,7 @@ public class EmailManager {
      * @param dto
      */
     public void send(EmailSendReqDTO dto) {
-        EmailConfigDO emailConfigDO = emailConfigDao.getOne(null);
+        EmailConfigDO emailConfigDO = emailConfigMapper.selectOne();
         if (emailConfigDO == null) {
             throw new BizException(NO_EMAIL_CONFIG);
         }

@@ -1,15 +1,15 @@
 package org.oswh.sherly.manager.notice;
 
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.oswh.sherly.common.model.PageResult;
+import org.oswh.sherly.common.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
+import org.oswh.sherly.common.security.util.SecurityUtil;
 import org.oswh.sherly.controller.notice.dto.NoticeClearListReqDTO;
 import org.oswh.sherly.controller.notice.dto.NoticePageReqDTO;
 import org.oswh.sherly.controller.notice.dto.NoticePageRespDTO;
 import org.oswh.sherly.controller.notice.dto.NoticeResetListReqDTO;
 import org.oswh.sherly.controller.notice.enums.NoticeTypeEnum;
-import org.oswh.sherly.dao.notice.NoticeDao;
+import org.oswh.sherly.mapper.notice.NoticeMapper;
 import org.oswh.sherly.model.NoticeDO;
-import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -24,7 +24,7 @@ import java.util.stream.Collectors;
 public class NoticeManager {
 
     @Resource
-    private NoticeDao noticeDao;
+    private NoticeMapper noticeMapper;
 
     /**
      * 消息新增
@@ -43,7 +43,7 @@ public class NoticeManager {
             return noticeDO;
         }).collect(Collectors.toList());
 
-        noticeDao.saveBatch(list);
+        noticeMapper.insertBatch(list);
     }
 
     /**
@@ -52,14 +52,11 @@ public class NoticeManager {
      * @return
      */
     public PageResult<NoticePageRespDTO> listPage(NoticePageReqDTO dto) {
-        Page<NoticeDO> page = noticeDao.listPage(dto);
-        List<NoticePageRespDTO> result = page.getRecords().stream().map(e -> {
-            NoticePageRespDTO vo = new NoticePageRespDTO();
-            BeanUtils.copyProperties(e, vo);
-            return vo;
-        }).collect(Collectors.toList());
-
-        return PageResult.build(result, page.getTotal());
+        return noticeMapper.selectPage(dto, NoticePageRespDTO.class, new SherlyLambdaQueryWrapper<NoticeDO>()
+                .eqIfExist(NoticeDO::getNoticeUserId, dto.getNoticeUserId())
+                .eqIfExist(NoticeDO::getNoticeStatus, dto.getNoticeStatus())
+                .eqIfExist(NoticeDO::getNoticeType, dto.getNoticeType())
+        );
     }
 
     /**
@@ -68,14 +65,14 @@ public class NoticeManager {
      */
     public void clearList(NoticeClearListReqDTO dto) {
         List<Long> noticeIds = dto.getNoticeIds();
-        noticeDao.clearList(noticeIds);
+        noticeMapper.clearList(noticeIds);
     }
 
     /**
      * 消息全部设置已读
      */
     public void clearAll() {
-        noticeDao.clearAll();
+        noticeMapper.clearAll(SecurityUtil.getUserId());
     }
 
     /**
@@ -84,6 +81,6 @@ public class NoticeManager {
      */
     public void resetList(NoticeResetListReqDTO dto) {
         List<Long> noticeIds = dto.getNoticeIds();
-        noticeDao.resetList(noticeIds);
+        noticeMapper.resetList(noticeIds);
     }
 }

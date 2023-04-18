@@ -1,6 +1,6 @@
 package org.oswh.sherly.mapper.email;
 
-import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import org.oswh.sherly.common.mybatisplus.mapper.SherlyMapper;
 import org.oswh.sherly.model.EmailConfigDO;
 import org.springframework.stereotype.Repository;
 
@@ -9,5 +9,5 @@ import org.springframework.stereotype.Repository;
  * @date 2022/6/8
  */
 @Repository
-public interface EmailConfigMapper extends BaseMapper<EmailConfigDO> {
+public interface EmailConfigMapper extends SherlyMapper<EmailConfigDO> {
 }
