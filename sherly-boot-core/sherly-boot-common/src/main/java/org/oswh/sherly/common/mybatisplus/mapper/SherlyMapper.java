@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.toolkit.Db;
 import org.oswh.sherly.common.model.PageQuery;
 import org.oswh.sherly.common.model.PageResult;
@@ -25,6 +26,10 @@ public interface SherlyMapper<T> extends BaseMapper<T> {
         selectPage(page, wrapper);
         List<R> result = BeanUtils.copyList(page.getRecords(), clazz);
         return PageResult.build(result, page.getTotal());
+    }
+
+    default Page<T> selectPage(PageQuery pageQuery, Wrapper<T> wrapper) {
+        return SherlyMybatisPlusUtils.getPage(pageQuery);
     }
 
     default T selectOne() {

@@ -1,7 +1,11 @@
 package org.oswh.sherly.mapper.notice;
 
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import org.oswh.sherly.common.model.PageResult;
 import org.oswh.sherly.common.mybatisplus.mapper.SherlyMapper;
+import org.oswh.sherly.common.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
+import org.oswh.sherly.controller.notice.dto.NoticePageReqDTO;
+import org.oswh.sherly.controller.notice.dto.NoticePageRespDTO;
 import org.oswh.sherly.model.NoticeDO;
 import org.springframework.stereotype.Repository;
 
@@ -16,6 +20,18 @@ import static org.oswh.sherly.controller.notice.enums.NoticeStatusEnum.UNREAD;
  */
 @Repository
 public interface NoticeMapper extends SherlyMapper<NoticeDO> {
+    /**
+     * 消息分页
+     * @param dto
+     * @return
+     */
+    default PageResult<NoticePageRespDTO> selectPage(NoticePageReqDTO dto) {
+        return selectPage(dto, NoticePageRespDTO.class, new SherlyLambdaQueryWrapper<NoticeDO>()
+                .eqIfExist(NoticeDO::getNoticeUserId, dto.getNoticeUserId())
+                .eqIfExist(NoticeDO::getNoticeStatus, dto.getNoticeStatus())
+                .eqIfExist(NoticeDO::getNoticeType, dto.getNoticeType()));
+    }
+
     /**
      * 根据消息编号设置消息状态为未读
      * @param noticeIds

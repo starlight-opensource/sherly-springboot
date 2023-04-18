@@ -2,16 +2,14 @@ package org.oswh.sherly.manager.log;
 
 import cn.hutool.http.useragent.UserAgent;
 import cn.hutool.http.useragent.UserAgentUtil;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.oswh.sherly.common.model.PageResult;
 import org.oswh.sherly.common.util.IpUtil;
 import org.oswh.sherly.controller.log.dto.LoginLogPageReqDTO;
 import org.oswh.sherly.controller.log.dto.LoginLogPageRespDTO;
 import org.oswh.sherly.controller.log.enums.LoginResultEnum;
 import org.oswh.sherly.controller.log.enums.LoginTypeEnum;
-import org.oswh.sherly.dao.log.LoginLogDao;
+import org.oswh.sherly.mapper.login.LoginLogMapper;
 import org.oswh.sherly.model.LoginLogDO;
-import org.springframework.beans.BeanUtils;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
@@ -20,8 +18,6 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import java.util.Date;
-import java.util.List;
-import java.util.stream.Collectors;
 
 /**
  * @author 谷子毅
@@ -31,7 +27,7 @@ import java.util.stream.Collectors;
 public class LoginLogManager {
 
     @Resource
-    private LoginLogDao loginLogDao;
+    private LoginLogMapper loginLogMapper;
 
     /**
      * 日志分页
@@ -39,22 +35,14 @@ public class LoginLogManager {
      * @return
      */
     public PageResult<LoginLogPageRespDTO> listPage(LoginLogPageReqDTO dto) {
-        Page<LoginLogDO> page = loginLogDao.listPage(dto);
-
-        List<LoginLogPageRespDTO> result = page.getRecords().stream().map(e -> {
-            LoginLogPageRespDTO vo = new LoginLogPageRespDTO();
-            BeanUtils.copyProperties(e, vo);
-            return vo;
-        }).collect(Collectors.toList());
-
-        return PageResult.build(result, page.getTotal());
+        return loginLogMapper.selectPage(dto);
     }
 
     /**
      * 日志清空
      */
     public void removeAll() {
-        loginLogDao.removeAll();
+        loginLogMapper.removeAll();
     }
 
     /**
@@ -86,6 +74,6 @@ public class LoginLogManager {
         loginLogDO.setResult(result);
         loginLogDO.setCreateTime(new Date());
 
-        loginLogDao.save(loginLogDO);
+        loginLogMapper.insert(loginLogDO);
     }
 }

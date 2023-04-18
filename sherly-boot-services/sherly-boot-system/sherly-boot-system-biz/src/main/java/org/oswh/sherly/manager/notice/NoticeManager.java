@@ -1,7 +1,6 @@
 package org.oswh.sherly.manager.notice;
 
 import org.oswh.sherly.common.model.PageResult;
-import org.oswh.sherly.common.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
 import org.oswh.sherly.common.security.util.SecurityUtil;
 import org.oswh.sherly.controller.notice.dto.NoticeClearListReqDTO;
 import org.oswh.sherly.controller.notice.dto.NoticePageReqDTO;
@@ -52,11 +51,7 @@ public class NoticeManager {
      * @return
      */
     public PageResult<NoticePageRespDTO> listPage(NoticePageReqDTO dto) {
-        return noticeMapper.selectPage(dto, NoticePageRespDTO.class, new SherlyLambdaQueryWrapper<NoticeDO>()
-                .eqIfExist(NoticeDO::getNoticeUserId, dto.getNoticeUserId())
-                .eqIfExist(NoticeDO::getNoticeStatus, dto.getNoticeStatus())
-                .eqIfExist(NoticeDO::getNoticeType, dto.getNoticeType())
-        );
+        return noticeMapper.selectPage(dto);
     }
 
     /**
