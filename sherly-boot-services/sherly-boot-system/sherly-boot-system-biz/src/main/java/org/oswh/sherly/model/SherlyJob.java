@@ -5,7 +5,7 @@ import cn.hutool.json.JSONUtil;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.oswh.sherly.common.util.SpringContextHolder;
-import org.oswh.sherly.dao.quartz.ScheduleTaskLogDao;
+import org.oswh.sherly.mapper.quartz.ScheduleTaskLogMapper;
 import org.oswh.sherly.other.quartz.util.ScheduleTaskUtil;
 import org.quartz.DisallowConcurrentExecution;
 import org.quartz.Job;
@@ -30,7 +30,7 @@ import static org.oswh.sherly.controller.quartz.contants.ScheduleTaskConstants.S
 public class SherlyJob implements Job {
 
     @Resource
-    private ScheduleTaskLogDao scheduleTaskLogDao;
+    private ScheduleTaskLogMapper scheduleTaskLogMapper;
 
     ThreadLocal<Long> recordTime = new ThreadLocal<>();
 
@@ -94,7 +94,7 @@ public class SherlyJob implements Job {
             scheduleTaskLogDO.setException(JSONUtil.toJsonStr(list));
         }
         scheduleTaskLogDO.setCreateTime(new Date(recordTime.get()));
-        scheduleTaskLogDao.save(scheduleTaskLogDO);
+        scheduleTaskLogMapper.insert(scheduleTaskLogDO);
     }
 
     /**

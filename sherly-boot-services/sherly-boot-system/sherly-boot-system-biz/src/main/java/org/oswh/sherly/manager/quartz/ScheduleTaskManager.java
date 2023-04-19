@@ -1,6 +1,5 @@
 package org.oswh.sherly.manager.quartz;
 
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.SneakyThrows;
 import org.oswh.sherly.common.enums.UsableEnum;
 import org.oswh.sherly.common.model.PageResult;
@@ -8,7 +7,7 @@ import org.oswh.sherly.controller.quartz.dto.ScheduleTaskInsertReqDTO;
 import org.oswh.sherly.controller.quartz.dto.ScheduleTaskPageReqDTO;
 import org.oswh.sherly.controller.quartz.dto.ScheduleTaskPageRespDTO;
 import org.oswh.sherly.controller.quartz.dto.ScheduleTaskUpdateReqDTO;
-import org.oswh.sherly.dao.quartz.ScheduleTaskDao;
+import org.oswh.sherly.mapper.quartz.ScheduleTaskMapper;
 import org.oswh.sherly.model.ScheduleTaskDO;
 import org.oswh.sherly.other.quartz.util.ScheduleTaskUtil;
 import org.quartz.Scheduler;
@@ -18,7 +17,6 @@ import org.springframework.stereotype.Service;
 import javax.annotation.PostConstruct;
 import javax.annotation.Resource;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import static org.oswh.sherly.common.enums.UsableEnum.DISABLE;
 import static org.oswh.sherly.common.enums.UsableEnum.ENABLE;
@@ -32,7 +30,7 @@ import static org.oswh.sherly.other.quartz.util.ScheduleTaskUtil.getJobKey;
 public class ScheduleTaskManager {
 
     @Resource
-    private ScheduleTaskDao scheduleTaskDao;
+    private ScheduleTaskMapper scheduleTaskMapper;
 
     @Resource
     private Scheduler scheduler;
@@ -43,7 +41,7 @@ public class ScheduleTaskManager {
     @PostConstruct
     @SneakyThrows
     public void init() {
-        List<ScheduleTaskDO> list = scheduleTaskDao.list();
+        List<ScheduleTaskDO> list = scheduleTaskMapper.selectList();
         for (ScheduleTaskDO scheduleTaskDO : list) {
             ScheduleTaskUtil.createScheduleTaskJob(scheduler, scheduleTaskDO);
         }
@@ -56,15 +54,7 @@ public class ScheduleTaskManager {
      * @return
      */
     public PageResult<ScheduleTaskPageRespDTO> listPage(ScheduleTaskPageReqDTO dto) {
-        Page<ScheduleTaskDO> page = scheduleTaskDao.listPage(dto);
-
-        List<ScheduleTaskPageRespDTO> result = page.getRecords().stream().map(e -> {
-            ScheduleTaskPageRespDTO scheduleTaskPageRespDTO = new ScheduleTaskPageRespDTO();
-            BeanUtils.copyProperties(e, scheduleTaskPageRespDTO);
-            return scheduleTaskPageRespDTO;
-        }).collect(Collectors.toList());
-
-        return PageResult.build(result, page.getTotal());
+        return scheduleTaskMapper.listPage(dto);
     }
 
     /**
@@ -74,7 +64,7 @@ public class ScheduleTaskManager {
     public void saveOne(ScheduleTaskInsertReqDTO dto) {
         ScheduleTaskDO scheduleTaskDO = new ScheduleTaskDO();
         BeanUtils.copyProperties(dto, scheduleTaskDO);
-        scheduleTaskDao.save(scheduleTaskDO);
+        scheduleTaskMapper.insert(scheduleTaskDO);
         ScheduleTaskUtil.createScheduleTaskJob(scheduler, scheduleTaskDO);
     }
 
@@ -93,7 +83,7 @@ public class ScheduleTaskManager {
      */
     @SneakyThrows
     public void removeOne(Long scheduleTaskId) {
-        scheduleTaskDao.removeById(scheduleTaskId);
+        scheduleTaskMapper.deleteById(scheduleTaskId);
         scheduler.deleteJob(getJobKey(scheduleTaskId));
     }
 
@@ -105,7 +95,7 @@ public class ScheduleTaskManager {
     public void updateOne(ScheduleTaskUpdateReqDTO dto) {
         ScheduleTaskDO scheduleTaskDO = new ScheduleTaskDO();
         BeanUtils.copyProperties(dto, scheduleTaskDO);
-        scheduleTaskDao.updateById(scheduleTaskDO);
+        scheduleTaskMapper.updateById(scheduleTaskDO);
         scheduler.deleteJob(getJobKey(dto.getScheduleTaskId()));
         ScheduleTaskUtil.createScheduleTaskJob(scheduler, scheduleTaskDO);
     }
@@ -113,14 +103,14 @@ public class ScheduleTaskManager {
     /**
      * 定时任务禁用/启用
      * @param scheduleTaskId
-     * @param enable
+     * @param usable
      */
     @SneakyThrows
-    public void enableOne(Long scheduleTaskId, UsableEnum enable) {
-        scheduleTaskDao.enableOne(scheduleTaskId, enable);
-        if (enable == ENABLE) {
+    public void enableOne(Long scheduleTaskId, UsableEnum usable) {
+        scheduleTaskMapper.enableOne(scheduleTaskId, usable);
+        if (usable == ENABLE) {
             scheduler.resumeJob(getJobKey(scheduleTaskId));
-        } else if (enable == DISABLE) {
+        } else if (usable == DISABLE) {
             scheduler.pauseJob(getJobKey(scheduleTaskId));
         }
     }

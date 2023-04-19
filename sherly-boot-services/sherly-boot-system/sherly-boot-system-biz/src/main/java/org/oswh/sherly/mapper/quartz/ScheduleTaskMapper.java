@@ -1,6 +1,11 @@
 package org.oswh.sherly.mapper.quartz;
 
-import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import org.oswh.sherly.common.enums.UsableEnum;
+import org.oswh.sherly.common.model.PageResult;
+import org.oswh.sherly.common.mybatisplus.mapper.SherlyMapper;
+import org.oswh.sherly.controller.quartz.dto.ScheduleTaskPageReqDTO;
+import org.oswh.sherly.controller.quartz.dto.ScheduleTaskPageRespDTO;
 import org.oswh.sherly.model.ScheduleTaskDO;
 import org.springframework.stereotype.Repository;
 
@@ -9,5 +14,14 @@ import org.springframework.stereotype.Repository;
  * @date 2022/12/5
  */
 @Repository
-public interface ScheduleTaskMapper extends BaseMapper<ScheduleTaskDO> {
+public interface ScheduleTaskMapper extends SherlyMapper<ScheduleTaskDO> {
+    default PageResult<ScheduleTaskPageRespDTO> listPage(ScheduleTaskPageReqDTO dto) {
+        return selectPage(dto, ScheduleTaskPageRespDTO.class, null);
+    }
+
+    default void enableOne(Long scheduleTaskId, UsableEnum usable) {
+        update(new LambdaUpdateWrapper<ScheduleTaskDO>()
+                .set(ScheduleTaskDO::getUsable, usable)
+                .eq(ScheduleTaskDO::getScheduleTaskId, scheduleTaskId));
+    }
 }

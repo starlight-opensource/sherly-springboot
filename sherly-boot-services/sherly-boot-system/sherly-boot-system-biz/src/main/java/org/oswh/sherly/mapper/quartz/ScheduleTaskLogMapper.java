@@ -1,6 +1,10 @@
 package org.oswh.sherly.mapper.quartz;
 
-import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import org.oswh.sherly.common.model.PageResult;
+import org.oswh.sherly.common.mybatisplus.mapper.SherlyMapper;
+import org.oswh.sherly.common.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
+import org.oswh.sherly.controller.quartz.dto.ScheduleTaskLogPageReqDTO;
+import org.oswh.sherly.controller.quartz.dto.ScheduleTaskLogPageRespDTO;
 import org.oswh.sherly.model.ScheduleTaskLogDO;
 import org.springframework.stereotype.Repository;
 
@@ -9,5 +13,9 @@ import org.springframework.stereotype.Repository;
  * @date 2022/12/5
  */
 @Repository
-public interface ScheduleTaskLogMapper extends BaseMapper<ScheduleTaskLogDO> {
+public interface ScheduleTaskLogMapper extends SherlyMapper<ScheduleTaskLogDO> {
+    default PageResult<ScheduleTaskLogPageRespDTO> listPage(ScheduleTaskLogPageReqDTO dto) {
+        return selectPage(dto, ScheduleTaskLogPageRespDTO.class, new SherlyLambdaQueryWrapper<ScheduleTaskLogDO>()
+                .eqIfExist(ScheduleTaskLogDO::getScheduleTaskId, dto.getScheduleTaskId()));
+    }
 }
