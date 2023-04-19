@@ -4,7 +4,6 @@ import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.StrUtil;
 import com.alibaba.excel.EasyExcel;
 import com.alibaba.excel.write.style.column.LongestMatchColumnWidthStyleStrategy;
-import com.baomidou.mybatisplus.core.metadata.IPage;
 import lombok.SneakyThrows;
 import org.oswh.sherly.common.constants.SqlParam;
 import org.oswh.sherly.common.constants.SqlStatement;
@@ -15,11 +14,11 @@ import org.oswh.sherly.common.util.ExecSqlUtil;
 import org.oswh.sherly.common.util.GlobalPropertiesUtil;
 import org.oswh.sherly.controller.tenant.dto.*;
 import org.oswh.sherly.controller.tenant.eo.TenantEO;
-import org.oswh.sherly.dao.tenant.TenantDao;
 import org.oswh.sherly.mapper.department.DepartmentMapper;
 import org.oswh.sherly.mapper.menu.MenuMapper;
 import org.oswh.sherly.mapper.role.RoleMapper;
 import org.oswh.sherly.mapper.role.RoleMenuMapper;
+import org.oswh.sherly.mapper.tenant.TenantMapper;
 import org.oswh.sherly.mapper.user.AccountUserMapper;
 import org.oswh.sherly.mapper.user.UserMapper;
 import org.oswh.sherly.mapper.user.UserRoleMapper;
@@ -50,7 +49,7 @@ import static org.oswh.sherly.controller.user.enums.GenderEnum.MALE;
 public class TenantService {
 
     @Resource
-    private TenantDao tenantDao;
+    private TenantMapper tenantMapper;
 
     @Resource
     private UserMapper userMapper;
@@ -82,16 +81,7 @@ public class TenantService {
      * @return
      */
     public PageResult<TenantPageRespDTO> listPage(TenantPageReqDTO dto) {
-
-        IPage<TenantDO> page = tenantDao.listPage(dto);
-
-        List<TenantPageRespDTO> result = page.getRecords().stream().map(e -> {
-            TenantPageRespDTO vo = new TenantPageRespDTO();
-            BeanUtils.copyProperties(e, vo);
-            return vo;
-        }).collect(Collectors.toList());
-
-        return PageResult.build(result, page.getTotal());
+        return tenantMapper.listPage(dto);
     }
 
     /**
@@ -101,14 +91,14 @@ public class TenantService {
     @Transactional(rollbackFor = Exception.class)
     public void saveOne(TenantInsertReqDTO dto) {
         // 查重
-        TenantDO one = tenantDao.getByTenantNameOrTenantCode(dto.getTenantName(), dto.getTenantCode());
+        TenantDO one = tenantMapper.getByTenantNameOrTenantCode(dto.getTenantName(), dto.getTenantCode());
         if (one != null) {
             throw new BizException(TENANT_REPEAT);
         }
 
         TenantDO tenantDO = new TenantDO();
         BeanUtils.copyProperties(dto, tenantDO);
-        tenantDao.save(tenantDO);
+        tenantMapper.insert(tenantDO);
 
         // 执行sql语句创建新租户的数据库表
         ExecSqlUtil.execSql(SqlStatement.CREATE_TENANT, Collections.singletonMap(SqlParam.DATABASE, dto.getTenantCode()));
@@ -174,7 +164,7 @@ public class TenantService {
     public void updateOne(TenantUpdateReqDTO dto) {
         TenantDO tenantDO = new TenantDO();
         BeanUtils.copyProperties(dto, tenantDO);
-        tenantDao.updateById(tenantDO);
+        tenantMapper.updateById(tenantDO);
     }
 
     /**
@@ -185,7 +175,7 @@ public class TenantService {
         if (Objects.equals(tenantId, 1L)) {
             throw new BizException(DELETE_TENANT_ERROR);
         }
-        tenantDao.removeById(tenantId);
+        tenantMapper.deleteById(tenantId);
     }
 
     /**
@@ -194,7 +184,7 @@ public class TenantService {
      */
     @Transactional(rollbackFor = Exception.class)
     public void updateMenu(TenantMenuUpdateReqDTO dto) {
-        TenantDO tenantDO = tenantDao.getById(dto.getTenantId());
+        TenantDO tenantDO = tenantMapper.selectById(dto.getTenantId());
         if (tenantDO.getTenantCode().equals(GlobalPropertiesUtil.SHERLY_PROPERTIES.getDefaultDb())) {
             return;
         }
@@ -234,7 +224,7 @@ public class TenantService {
      * @return
      */
     public List<Long> listMenu(Long tenantId) {
-        TenantDO tenantDO = tenantDao.getById(tenantId);
+        TenantDO tenantDO = tenantMapper.selectById(tenantId);
 
         SecurityUtil.setOperateTenantCode(tenantDO.getTenantCode());
         List<MenuDO> list = menuMapper.selectList();
@@ -249,7 +239,7 @@ public class TenantService {
      */
     @SneakyThrows
     public void listExport(HttpServletResponse response) {
-        List<TenantDO> list = tenantDao.list();
+        List<TenantDO> list = tenantMapper.selectList();
 
         List<TenantEO> result = list.stream().map(e -> {
             TenantEO tenantEO = new TenantEO();

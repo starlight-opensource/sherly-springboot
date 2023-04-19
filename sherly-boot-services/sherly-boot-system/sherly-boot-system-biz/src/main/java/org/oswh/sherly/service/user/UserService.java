@@ -12,8 +12,8 @@ import org.oswh.sherly.common.security.util.SecurityUtil;
 import org.oswh.sherly.common.util.GlobalPropertiesUtil;
 import org.oswh.sherly.controller.user.dto.*;
 import org.oswh.sherly.controller.user.eo.UserEO;
-import org.oswh.sherly.dao.tenant.TenantDao;
 import org.oswh.sherly.mapper.department.DepartmentMapper;
+import org.oswh.sherly.mapper.tenant.TenantMapper;
 import org.oswh.sherly.mapper.user.AccountUserMapper;
 import org.oswh.sherly.mapper.user.UserMapper;
 import org.oswh.sherly.mapper.user.UserRoleMapper;
@@ -59,7 +59,7 @@ public class UserService {
     private AccountUserMapper accountUserMapper;
 
     @Resource
-    private TenantDao tenantDao;
+    private TenantMapper tenantMapper;
 
     /**
      * 用户分页
@@ -149,7 +149,7 @@ public class UserService {
         long userNum = userMapper.selectCount();
 
         // 注册用户上限校验
-        TenantDO tenantDO = tenantDao.getByTenantCode(SecurityUtil.getTenantCode());
+        TenantDO tenantDO = tenantMapper.getByTenantCode(SecurityUtil.getTenantCode());
         if (tenantDO.getUserLimit() <= userNum) {
             throw new BizException(USER_LIMIT);
         }

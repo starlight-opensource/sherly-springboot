@@ -5,11 +5,11 @@ import org.oswh.sherly.controller.generic.dto.BasicInfoRespDTO;
 import org.oswh.sherly.controller.generic.dto.BasicMenuInfoRespDTO;
 import org.oswh.sherly.controller.generic.dto.BasicRoleInfoRespDTO;
 import org.oswh.sherly.controller.generic.dto.BasicUserInfoRespDTO;
-import org.oswh.sherly.dao.tenant.TenantDao;
 import org.oswh.sherly.manager.oss.OssManager;
 import org.oswh.sherly.mapper.menu.MenuMapper;
 import org.oswh.sherly.mapper.role.RoleMapper;
 import org.oswh.sherly.mapper.role.RoleMenuMapper;
+import org.oswh.sherly.mapper.tenant.TenantMapper;
 import org.oswh.sherly.mapper.user.UserMapper;
 import org.oswh.sherly.mapper.user.UserRoleMapper;
 import org.oswh.sherly.model.*;
@@ -51,7 +51,7 @@ public class GenericService {
     private UserRoleMapper UserRoleMapper;
 
     @Resource
-    private TenantDao tenantDao;
+    private TenantMapper tenantMapper;
 
     @Resource
     private OssManager ossManager;
@@ -62,7 +62,7 @@ public class GenericService {
      */
     public BasicInfoRespDTO getBasicData() {
         Long userId = SecurityUtil.getUserId();
-        TenantDO tenantDO = tenantDao.getByTenantCode(SecurityUtil.getTenantCode());
+        TenantDO tenantDO = tenantMapper.getByTenantCode(SecurityUtil.getTenantCode());
 
         // 用户信息收集
         UserDO userDO = userMapper.selectById(userId);

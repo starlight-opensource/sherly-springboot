@@ -16,10 +16,10 @@ import org.oswh.sherly.common.util.JwtUtil;
 import org.oswh.sherly.controller.login.dto.LoginReqDTO;
 import org.oswh.sherly.controller.login.dto.LoginRespDTO;
 import org.oswh.sherly.controller.login.dto.LoginTenantRespDTO;
-import org.oswh.sherly.dao.tenant.TenantDao;
 import org.oswh.sherly.manager.log.LoginLogManager;
 import org.oswh.sherly.mapper.menu.MenuMapper;
 import org.oswh.sherly.mapper.role.RoleMenuMapper;
+import org.oswh.sherly.mapper.tenant.TenantMapper;
 import org.oswh.sherly.mapper.user.AccountUserMapper;
 import org.oswh.sherly.mapper.user.UserMapper;
 import org.oswh.sherly.mapper.user.UserRoleMapper;
@@ -65,7 +65,7 @@ public class LoginService {
     private AccountUserMapper accountUserMapper;
 
     @Resource
-    private TenantDao tenantDao;
+    private TenantMapper tenantMapper;
 
     @Resource
     private PasswordEncoder passwordEncoder;
@@ -133,7 +133,7 @@ public class LoginService {
      */
     private void dealWithTenantCode(LoginReqDTO dto) {
         if (StrUtil.isNotBlank(dto.getTenantCode())) {
-            TenantDO tenantDO = tenantDao.getByTenantCode(dto.getTenantCode());
+            TenantDO tenantDO = tenantMapper.getByTenantCode(dto.getTenantCode());
             // 如果租户不存在
             if (tenantDO == null) {
                 throw new BizException(TENANT_MISS);
@@ -183,7 +183,7 @@ public class LoginService {
 
         AccountUserDO accountUserDO = accountUserMapper.getByPhone(phone);
         List<String> tenantCodes = StrUtil.split(accountUserDO.getTenantData(), ",");
-        List<TenantDO> tenantDOs = tenantDao.listAvailableByTenantCodes(tenantCodes);
+        List<TenantDO> tenantDOs = tenantMapper.listAvailableByTenantCodes(tenantCodes);
         if (CollectionUtils.isEmpty(tenantDOs)) {
             throw new BizException(NO_TENANT);
         }
@@ -256,7 +256,7 @@ public class LoginService {
             throw new BizException(ERR_USR_PWD);
         }
         List<String> tenantCodes = StrUtil.split(accountUserDO.getTenantData(), ",");
-        List<TenantDO> tenantDOs = tenantDao.listAvailableByTenantCodes(tenantCodes);
+        List<TenantDO> tenantDOs = tenantMapper.listAvailableByTenantCodes(tenantCodes);
 
         if (CollectionUtils.isEmpty(tenantDOs)) {
             throw new BizException(NO_TENANT);
@@ -288,7 +288,7 @@ public class LoginService {
 
         // 租户过期校验
         String lastLoginTenantCode = accountUserDO.getLastLoginTenantCode();
-        TenantDO tenantDO = tenantDao.getByTenantCode(lastLoginTenantCode);
+        TenantDO tenantDO = tenantMapper.getByTenantCode(lastLoginTenantCode);
         if (tenantDO.getExpireTime().getTime() <= System.currentTimeMillis()) {
             throw new BizException(TENANT_EXPIRED, tenantDO.getTenantName());
         }
