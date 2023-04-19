@@ -15,14 +15,14 @@ import org.oswh.sherly.common.util.ExecSqlUtil;
 import org.oswh.sherly.common.util.GlobalPropertiesUtil;
 import org.oswh.sherly.controller.tenant.dto.*;
 import org.oswh.sherly.controller.tenant.eo.TenantEO;
-import org.oswh.sherly.dao.role.RoleDao;
-import org.oswh.sherly.dao.role.RoleMenuDao;
 import org.oswh.sherly.dao.tenant.TenantDao;
 import org.oswh.sherly.dao.user.AccountUserDao;
 import org.oswh.sherly.dao.user.UserDao;
 import org.oswh.sherly.dao.user.UserRoleDao;
 import org.oswh.sherly.mapper.department.DepartmentMapper;
 import org.oswh.sherly.mapper.menu.MenuMapper;
+import org.oswh.sherly.mapper.role.RoleMapper;
+import org.oswh.sherly.mapper.role.RoleMenuMapper;
 import org.oswh.sherly.model.*;
 import org.springframework.beans.BeanUtils;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -56,7 +56,7 @@ public class TenantService {
     private UserDao userDao;
 
     @Resource
-    private RoleDao roleDao;
+    private RoleMapper roleMapper;
 
     @Resource
     private UserRoleDao userRoleDao;
@@ -68,7 +68,7 @@ public class TenantService {
     private MenuMapper menuMapper;
 
     @Resource
-    private RoleMenuDao roleMenuDao;
+    private RoleMenuMapper roleMenuMapper;
 
     @Resource
     private PasswordEncoder passwordEncoder;
@@ -144,7 +144,7 @@ public class TenantService {
         // 新建角色
         RoleDO roleDO = new RoleDO();
         roleDO.setRoleName("超级管理员");
-        roleDao.save(roleDO);
+        roleMapper.insert(roleDO);
 
         // 新建用户
         UserDO userDO = new UserDO();
@@ -209,20 +209,20 @@ public class TenantService {
         menuMapper.insertBatch(menuDOs);
 
         // 处理角色菜单数据
-        List<RoleDO> roleDOs = roleDao.list();
+        List<RoleDO> roleDOs = roleMapper.selectList();
         roleDOs.forEach(e -> {
             // 如果是管理员
             if (Objects.equals(e.getRoleId(), 1L)) {
-                roleMenuDao.removeByRoleId(1L);
-                roleMenuDao.saveRoleMenu(1L, menuIds);
+                roleMenuMapper.removeByRoleId(1L);
+                roleMenuMapper.saveRoleMenu(1L, menuIds);
                 return;
             }
             // 如果是其他角色
-            List<RoleMenuDO> roleMenuDOs = roleMenuDao.listByRoleId(e.getRoleId());
+            List<RoleMenuDO> roleMenuDOs = roleMenuMapper.listByRoleId(e.getRoleId());
             List<Long> oldMenuIds = roleMenuDOs.stream().map(RoleMenuDO::getMenuId).collect(Collectors.toList());
             Set<Long> resultMenuIds = CollUtil.intersectionDistinct(menuIds, oldMenuIds);
-            roleMenuDao.removeByRoleId(e.getRoleId());
-            roleMenuDao.saveRoleMenu(e.getRoleId(), resultMenuIds);
+            roleMenuMapper.removeByRoleId(e.getRoleId());
+            roleMenuMapper.saveRoleMenu(e.getRoleId(), resultMenuIds);
         });
 
         SecurityUtil.clearOperateTenantCode();

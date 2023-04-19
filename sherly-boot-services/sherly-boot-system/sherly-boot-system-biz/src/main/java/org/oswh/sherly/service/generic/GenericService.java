@@ -5,13 +5,13 @@ import org.oswh.sherly.controller.generic.dto.BasicInfoRespDTO;
 import org.oswh.sherly.controller.generic.dto.BasicMenuInfoRespDTO;
 import org.oswh.sherly.controller.generic.dto.BasicRoleInfoRespDTO;
 import org.oswh.sherly.controller.generic.dto.BasicUserInfoRespDTO;
-import org.oswh.sherly.dao.role.RoleDao;
-import org.oswh.sherly.dao.role.RoleMenuDao;
 import org.oswh.sherly.dao.tenant.TenantDao;
 import org.oswh.sherly.dao.user.UserDao;
 import org.oswh.sherly.dao.user.UserRoleDao;
 import org.oswh.sherly.manager.oss.OssManager;
 import org.oswh.sherly.mapper.menu.MenuMapper;
+import org.oswh.sherly.mapper.role.RoleMapper;
+import org.oswh.sherly.mapper.role.RoleMenuMapper;
 import org.oswh.sherly.model.*;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
@@ -39,13 +39,13 @@ public class GenericService {
     private UserDao userDao;
 
     @Resource
-    private RoleDao roleDao;
+    private RoleMapper roleMapper;
 
     @Resource
     private MenuMapper menuMapper;
 
     @Resource
-    private RoleMenuDao roleMenuDao;
+    private RoleMenuMapper roleMenuMapper;
 
     @Resource
     private UserRoleDao userRoleDao;
@@ -75,7 +75,7 @@ public class GenericService {
         // 角色信息收集
         List<UserRoleDO> userRoleDOs = userRoleDao.listByUserId(userId);
         List<Long> roleIds = userRoleDOs.stream().map(UserRoleDO::getRoleId).collect(Collectors.toList());
-        List<RoleDO> roleDOs = roleDao.listByIds(roleIds);
+        List<RoleDO> roleDOs = roleMapper.selectBatchIds(roleIds);
         List<BasicRoleInfoRespDTO> roleRespDTOList = roleDOs.stream().map(e -> {
             BasicRoleInfoRespDTO basicRoleInfoRespDTO = new BasicRoleInfoRespDTO();
             BeanUtils.copyProperties(e, basicRoleInfoRespDTO);
@@ -83,7 +83,7 @@ public class GenericService {
         }).collect(Collectors.toList());
 
         // 菜单信息收集
-        List<RoleMenuDO> roleMenuDOs = roleMenuDao.listByRoleIds(roleIds);
+        List<RoleMenuDO> roleMenuDOs = roleMenuMapper.listByRoleIds(roleIds);
         List<Long> menuIds = roleMenuDOs.stream().map(RoleMenuDO::getMenuId).collect(Collectors.toList());
         if (CollectionUtils.isEmpty(menuIds)) {
             // 组装结果

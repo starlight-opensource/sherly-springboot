@@ -4,8 +4,8 @@ import org.oswh.sherly.common.exception.BizException;
 import org.oswh.sherly.controller.menu.dto.MenuInsertReqDTO;
 import org.oswh.sherly.controller.menu.dto.MenuRespDTO;
 import org.oswh.sherly.controller.menu.dto.MenuUpdateReqDTO;
-import org.oswh.sherly.dao.role.RoleMenuDao;
 import org.oswh.sherly.mapper.menu.MenuMapper;
+import org.oswh.sherly.mapper.role.RoleMenuMapper;
 import org.oswh.sherly.model.MenuDO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
@@ -30,7 +30,7 @@ public class MenuService {
     private MenuMapper menuMapper;
 
     @Resource
-    private RoleMenuDao roleMenuDao;
+    private RoleMenuMapper roleMenuMapper;
 
     /**
      * 查询菜单树
@@ -79,7 +79,7 @@ public class MenuService {
      * @param menuId
      */
     public void removeOne(Long menuId) {
-        if (roleMenuDao.countByMenuId(menuId) > 0) {
+        if (roleMenuMapper.countByMenuId(menuId) > 0) {
             throw new BizException(MENU_BOUND_ROLE);
         }
         if (menuMapper.countChildrenByMenuId(menuId) > 0) {

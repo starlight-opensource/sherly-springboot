@@ -1,12 +1,11 @@
 package org.oswh.sherly.service.role;
 
-import com.baomidou.mybatisplus.core.metadata.IPage;
 import org.oswh.sherly.common.exception.BizException;
 import org.oswh.sherly.common.model.PageResult;
 import org.oswh.sherly.controller.role.dto.*;
-import org.oswh.sherly.dao.role.RoleDao;
-import org.oswh.sherly.dao.role.RoleMenuDao;
 import org.oswh.sherly.dao.user.UserRoleDao;
+import org.oswh.sherly.mapper.role.RoleMapper;
+import org.oswh.sherly.mapper.role.RoleMenuMapper;
 import org.oswh.sherly.model.RoleDO;
 import org.oswh.sherly.model.RoleMenuDO;
 import org.springframework.beans.BeanUtils;
@@ -28,10 +27,10 @@ import static org.oswh.sherly.common.exception.enums.AdminErrorEnum.*;
 @Service
 public class RoleService {
     @Resource
-    private RoleDao roleDao;
+    private RoleMapper roleMapper;
 
     @Resource
-    private RoleMenuDao roleMenuDao;
+    private RoleMenuMapper roleMenuMapper;
 
     @Resource
     private UserRoleDao userRoleDao;
@@ -42,17 +41,7 @@ public class RoleService {
      * @return
      */
     public PageResult<RolePageRespDTO> listPage(RolePageReqDTO dto) {
-        // 分页查询
-        IPage<RoleDO> page = roleDao.listPage(dto);
-
-        // 对象转换成vo类型
-        List<RolePageRespDTO> result = page.getRecords().stream().map(e -> {
-            RolePageRespDTO vo = new RolePageRespDTO();
-            BeanUtils.copyProperties(e, vo);
-            return vo;
-        }).collect(Collectors.toList());
-
-        return PageResult.build(result, page.getTotal());
+        return roleMapper.listPage(dto);
     }
 
     /**
@@ -61,10 +50,10 @@ public class RoleService {
      * @return
      */
     public RoleRespDTO getOne(Long roleId) {
-        RoleDO roleDO = roleDao.getById(roleId);
+        RoleDO roleDO = roleMapper.selectById(roleId);
 
         // 查询菜单
-        List<RoleMenuDO> roleMenuDOs = roleMenuDao.listByRoleId(roleId);
+        List<RoleMenuDO> roleMenuDOs = roleMenuMapper.listByRoleId(roleId);
         List<Long> menuIds = roleMenuDOs.stream().map(RoleMenuDO::getMenuId).collect(Collectors.toList());
 
         // 组装vo
@@ -81,14 +70,14 @@ public class RoleService {
      */
     public void saveOne(RoleInsertReqDTO dto) {
         // 去重
-        RoleDO one = roleDao.getByRoleName(dto.getRoleName());
+        RoleDO one = roleMapper.getByRoleName(dto.getRoleName());
         if (one != null) {
             throw new BizException(ROLE_REPEAT);
         }
 
         RoleDO roleDO = new RoleDO();
         BeanUtils.copyProperties(dto, roleDO);
-        roleDao.save(roleDO);
+        roleMapper.insert(roleDO);
     }
 
     /**
@@ -98,7 +87,7 @@ public class RoleService {
     @Transactional(rollbackFor = Exception.class)
     public void updateOne(RoleUpdateReqDTO dto) {
         // 去重
-        RoleDO one = roleDao.getByRoleName(dto.getRoleName());
+        RoleDO one = roleMapper.getByRoleName(dto.getRoleName());
         // 如果待修改名称已存在且不为自身
         if (one != null && !Objects.equals(one.getRoleId(), dto.getRoleId())) {
             throw new BizException(ROLE_REPEAT);
@@ -106,14 +95,14 @@ public class RoleService {
 
         RoleDO roleDO = new RoleDO();
         BeanUtils.copyProperties(dto, roleDO);
-        roleDao.updateById(roleDO);
+        roleMapper.updateById(roleDO);
 
         // 先全部删除角色菜单数据
-        roleMenuDao.removeByRoleId(dto.getRoleId());
+        roleMenuMapper.removeByRoleId(dto.getRoleId());
 
         // 再保存角色菜单数据
         if (!CollectionUtils.isEmpty(dto.getMenuIds())) {
-            roleMenuDao.saveRoleMenu(dto.getRoleId(), dto.getMenuIds());
+            roleMenuMapper.saveRoleMenu(dto.getRoleId(), dto.getMenuIds());
         }
     }
 
@@ -130,10 +119,10 @@ public class RoleService {
             throw new BizException(ROLE_BOUND_USER);
         }
 
-        roleDao.removeById(roleId);
+        roleMapper.deleteById(roleId);
 
         // 删除角色菜单、用户角色数据
-        roleMenuDao.removeByRoleId(roleId);
+        roleMenuMapper.removeByRoleId(roleId);
         userRoleDao.removeUserRoleByRoleId(roleId);
     }
 
@@ -143,12 +132,6 @@ public class RoleService {
      * @return
      */
     public List<RoleSelectRespDTO> listAll(RoleSelectReqDTO dto) {
-        List<RoleDO> roleDOs = roleDao.listAll(dto);
-
-        return roleDOs.stream().map(e -> {
-            RoleSelectRespDTO vo = new RoleSelectRespDTO();
-            BeanUtils.copyProperties(e, vo);
-            return vo;
-        }).collect(Collectors.toList());
+        return roleMapper.selectList(dto);
     }
 }
