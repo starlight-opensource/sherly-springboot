@@ -32,6 +32,10 @@ public interface SherlyMapper<T> extends BaseMapper<T> {
         return SherlyMybatisPlusUtils.getPage(pageQuery);
     }
 
+    default Long selectCount() {
+        return selectCount(null);
+    }
+
     default Long selectCount(SFunction<T, ?> field, Object value) {
         return selectCount(new LambdaQueryWrapper<T>().eq(field, value));
     }
@@ -67,6 +71,10 @@ public interface SherlyMapper<T> extends BaseMapper<T> {
 
     default int update(Wrapper<T> wrapper) {
         return update(null, wrapper);
+    }
+
+    default int delete(SFunction<T, ?> field, Object value) {
+        return delete(new LambdaQueryWrapper<T>().eq(field, value));
     }
 
 }

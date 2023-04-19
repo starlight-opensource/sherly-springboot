@@ -17,12 +17,12 @@ import org.oswh.sherly.controller.login.dto.LoginReqDTO;
 import org.oswh.sherly.controller.login.dto.LoginRespDTO;
 import org.oswh.sherly.controller.login.dto.LoginTenantRespDTO;
 import org.oswh.sherly.dao.tenant.TenantDao;
-import org.oswh.sherly.dao.user.AccountUserDao;
-import org.oswh.sherly.dao.user.UserDao;
-import org.oswh.sherly.dao.user.UserRoleDao;
 import org.oswh.sherly.manager.log.LoginLogManager;
 import org.oswh.sherly.mapper.menu.MenuMapper;
 import org.oswh.sherly.mapper.role.RoleMenuMapper;
+import org.oswh.sherly.mapper.user.AccountUserMapper;
+import org.oswh.sherly.mapper.user.UserMapper;
+import org.oswh.sherly.mapper.user.UserRoleMapper;
 import org.oswh.sherly.model.*;
 import org.springframework.beans.BeanUtils;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -59,10 +59,10 @@ public class LoginService {
     private RedisTemplate<String, Object> redisTemplate;
 
     @Resource
-    private UserDao userDao;
+    private UserMapper userMapper;
 
     @Resource
-    private AccountUserDao accountUserDao;
+    private AccountUserMapper accountUserMapper;
 
     @Resource
     private TenantDao tenantDao;
@@ -74,7 +74,7 @@ public class LoginService {
     private LoginLogManager loginLogManager;
 
     @Resource
-    private UserRoleDao userRoleDao;
+    private UserRoleMapper userRoleMapper;
 
     @Resource
     private MenuMapper menuMapper;
@@ -140,7 +140,7 @@ public class LoginService {
             }
 
             // 如果在选择租户下无该账号
-            AccountUserDO accountUserDO = accountUserDao.getByPhone(dto.getPhone());
+            AccountUserDO accountUserDO = accountUserMapper.getByPhone(dto.getPhone());
             List<String> split = StrUtil.split(accountUserDO.getTenantData(), ",");
             if (!split.contains(dto.getTenantCode())) {
                 throw new BizException(NOT_IN_ACCOUNT);
@@ -152,7 +152,7 @@ public class LoginService {
             }
             // 校验租户是否可用，如果可用，那么最近登陆租户切换成该租户code
             accountUserDO.setLastLoginTenantCode(dto.getTenantCode());
-            accountUserDao.updateById(accountUserDO);
+            accountUserMapper.updateById(accountUserDO);
         }
     }
 
@@ -163,7 +163,7 @@ public class LoginService {
      */
     private void updateUser(SecurityModel securityModel, HttpServletRequest request) {
         String ip = ServletUtil.getClientIP(request);
-        userDao.updateLoginMsg(securityModel.getUserId(), ip);
+        userMapper.updateLoginMsg(securityModel.getUserId(), ip);
     }
 
     /**
@@ -181,7 +181,7 @@ public class LoginService {
      */
     public List<LoginTenantRespDTO> availableList(String phone) {
 
-        AccountUserDO accountUserDO = accountUserDao.getByPhone(phone);
+        AccountUserDO accountUserDO = accountUserMapper.getByPhone(phone);
         List<String> tenantCodes = StrUtil.split(accountUserDO.getTenantData(), ",");
         List<TenantDO> tenantDOs = tenantDao.listAvailableByTenantCodes(tenantCodes);
         if (CollectionUtils.isEmpty(tenantDOs)) {
@@ -206,9 +206,9 @@ public class LoginService {
         SecurityModel securityModel = new SecurityModel();
         securityModel.setTenantCode(GlobalPropertiesUtil.SHERLY_PROPERTIES.getDefaultDb());
         SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(securityModel, null));
-        AccountUserDO accountUserDO = accountUserDao.getByPhone(phone);
+        AccountUserDO accountUserDO = accountUserMapper.getByPhone(phone);
         accountUserDO.setLastLoginTenantCode(tenantCode);
-        accountUserDao.updateById(accountUserDO);
+        accountUserMapper.updateById(accountUserDO);
 
         securityModel = this.loadUserByPhone(phone);
         this.updateCache(securityModel, request);
@@ -248,7 +248,7 @@ public class LoginService {
      * @return
      */
     public List<LoginTenantRespDTO> availableListCheck(LoginReqDTO dto) {
-        AccountUserDO accountUserDO = accountUserDao.getByPhone(dto.getPhone());
+        AccountUserDO accountUserDO = accountUserMapper.getByPhone(dto.getPhone());
         if (accountUserDO == null) {
             throw new BizException(NO_REGISTER);
         }
@@ -281,7 +281,7 @@ public class LoginService {
 
     public SecurityModel loadUserByPhone(String phone) {
         // 查询用户账户信息
-        AccountUserDO accountUserDO = accountUserDao.getByPhone(phone);
+        AccountUserDO accountUserDO = accountUserMapper.getByPhone(phone);
         if (accountUserDO == null) {
             throw new BizException(NO_REGISTER);
         }
@@ -296,13 +296,13 @@ public class LoginService {
         SecurityUtil.setOperateTenantCode(accountUserDO.getLastLoginTenantCode());
 
         // 根据查询参数查询用户信息
-        UserDO userDO = userDao.getByPhone(phone);
+        UserDO userDO = userMapper.getByPhone(phone);
 
         if (userDO.getUsable() == UsableEnum.DISABLE) {
             throw new BizException(FORBIDDEN);
         }
 
-        List<UserRoleDO> userRoleDOs = userRoleDao.listByUserId(userDO.getUserId());
+        List<UserRoleDO> userRoleDOs = userRoleMapper.listByUserId(userDO.getUserId());
         List<Long> roleIds = userRoleDOs.stream().map(UserRoleDO::getRoleId).collect(Collectors.toList());
         List<RoleMenuDO> roleMenuDOs = roleMenuMapper.listByRoleIds(roleIds);
         List<Long> menuIds = roleMenuDOs.stream().map(RoleMenuDO::getMenuId).distinct().collect(Collectors.toList());

@@ -11,13 +11,13 @@ import org.oswh.sherly.controller.log.dto.OperationLogSelfPageReqDTO;
 import org.oswh.sherly.controller.user.dto.UserSelfRespDTO;
 import org.oswh.sherly.controller.user.dto.UserSelfUpdateReqDTO;
 import org.oswh.sherly.controller.user.dto.UserUpdatePasswordReqDTO;
-import org.oswh.sherly.dao.user.AccountUserDao;
-import org.oswh.sherly.dao.user.UserDao;
-import org.oswh.sherly.dao.user.UserRoleDao;
 import org.oswh.sherly.manager.oss.OssManager;
 import org.oswh.sherly.mapper.department.DepartmentMapper;
 import org.oswh.sherly.mapper.log.OperationLogMapper;
 import org.oswh.sherly.mapper.role.RoleMapper;
+import org.oswh.sherly.mapper.user.AccountUserMapper;
+import org.oswh.sherly.mapper.user.UserMapper;
+import org.oswh.sherly.mapper.user.UserRoleMapper;
 import org.oswh.sherly.model.*;
 import org.springframework.beans.BeanUtils;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -45,10 +45,10 @@ public class UserSelfService {
     private PasswordEncoder passwordEncoder;
 
     @Resource
-    private UserDao userDao;
+    private UserMapper userMapper;
 
     @Resource
-    private UserRoleDao userRoleDao;
+    private UserRoleMapper userRoleMapper;
 
     @Resource
     private RoleMapper roleMapper;
@@ -57,7 +57,7 @@ public class UserSelfService {
     private DepartmentMapper departmentMapper;
 
     @Resource
-    private AccountUserDao accountUserDao;
+    private AccountUserMapper accountUserMapper;
 
     @Resource
     private OperationLogMapper operationLogMapper;
@@ -71,10 +71,10 @@ public class UserSelfService {
      * @return
      */
     public UserSelfRespDTO getSelf() {
-        UserDO userDO = userDao.getById(SecurityUtil.getUserId());
+        UserDO userDO = userMapper.selectById(SecurityUtil.getUserId());
 
         // 查询角色
-        List<UserRoleDO> userRoleDOs = userRoleDao.listByUserId(SecurityUtil.getUserId());
+        List<UserRoleDO> userRoleDOs = userRoleMapper.listByUserId(SecurityUtil.getUserId());
         List<Long> roleIds = userRoleDOs.stream().map(UserRoleDO::getRoleId).collect(Collectors.toList());
         List<RoleDO> roleDOs = roleMapper.selectBatchIds(roleIds);
         List<String> roleNames = roleDOs.stream().map(RoleDO::getRoleName).collect(Collectors.toList());
@@ -107,7 +107,7 @@ public class UserSelfService {
         }
 
         String phone = SecurityUtil.getPhone();
-        AccountUserDO accountUserDO = accountUserDao.getByPhone(phone);
+        AccountUserDO accountUserDO = accountUserMapper.getByPhone(phone);
 
         // 旧密码正确性验证
         boolean match = passwordEncoder.matches(dto.getOldPassword(), accountUserDO.getPassword());
@@ -118,7 +118,7 @@ public class UserSelfService {
 
         // 密码加密后存储到db
         accountUserDO.setPassword(passwordEncoder.encode(dto.getNewPassword()));
-        accountUserDao.updateById(accountUserDO);
+        accountUserMapper.updateById(accountUserDO);
     }
 
     /**
@@ -129,7 +129,7 @@ public class UserSelfService {
         UserDO userDO = new UserDO();
         userDO.setUserId(SecurityUtil.getUserId());
         BeanUtils.copyProperties(dto, userDO);
-        userDao.updateById(userDO);
+        userMapper.updateById(userDO);
     }
 
     /**
@@ -140,7 +140,7 @@ public class UserSelfService {
         UserDO userDO = new UserDO();
         userDO.setUserId(SecurityUtil.getUserId());
         userDO.setAvatar(avatarPath);
-        userDao.updateById(userDO);
+        userMapper.updateById(userDO);
     }
 
     /**

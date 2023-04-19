@@ -5,8 +5,8 @@ import org.oswh.sherly.common.exception.BizException;
 import org.oswh.sherly.controller.department.dto.DepartmentInsertReqDTO;
 import org.oswh.sherly.controller.department.dto.DepartmentRespDTO;
 import org.oswh.sherly.controller.department.dto.DepartmentUpdateReqDTO;
-import org.oswh.sherly.dao.user.UserDao;
 import org.oswh.sherly.mapper.department.DepartmentMapper;
+import org.oswh.sherly.mapper.user.UserMapper;
 import org.oswh.sherly.model.DepartmentDO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
@@ -32,7 +32,7 @@ public class DepartmentService {
     private DepartmentMapper departmentMapper;
 
     @Resource
-    private UserDao userDao;
+    private UserMapper userMapper;
 
     /**
      * 查询部门树
@@ -118,6 +118,6 @@ public class DepartmentService {
             throw new BizException(DELETE_DEPT_ERROR);
         }
         departmentMapper.deleteById(departmentId);
-        userDao.updateDepartmentId(departmentId);
+        userMapper.updateDepartmentId(departmentId);
     }
 }

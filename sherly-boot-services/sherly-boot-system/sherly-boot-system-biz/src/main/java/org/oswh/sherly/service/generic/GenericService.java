@@ -6,12 +6,12 @@ import org.oswh.sherly.controller.generic.dto.BasicMenuInfoRespDTO;
 import org.oswh.sherly.controller.generic.dto.BasicRoleInfoRespDTO;
 import org.oswh.sherly.controller.generic.dto.BasicUserInfoRespDTO;
 import org.oswh.sherly.dao.tenant.TenantDao;
-import org.oswh.sherly.dao.user.UserDao;
-import org.oswh.sherly.dao.user.UserRoleDao;
 import org.oswh.sherly.manager.oss.OssManager;
 import org.oswh.sherly.mapper.menu.MenuMapper;
 import org.oswh.sherly.mapper.role.RoleMapper;
 import org.oswh.sherly.mapper.role.RoleMenuMapper;
+import org.oswh.sherly.mapper.user.UserMapper;
+import org.oswh.sherly.mapper.user.UserRoleMapper;
 import org.oswh.sherly.model.*;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
@@ -36,7 +36,7 @@ import static org.oswh.sherly.controller.menu.enums.MenuTypeEnum.DIR;
 public class GenericService {
 
     @Resource
-    private UserDao userDao;
+    private UserMapper userMapper;
 
     @Resource
     private RoleMapper roleMapper;
@@ -48,7 +48,7 @@ public class GenericService {
     private RoleMenuMapper roleMenuMapper;
 
     @Resource
-    private UserRoleDao userRoleDao;
+    private UserRoleMapper UserRoleMapper;
 
     @Resource
     private TenantDao tenantDao;
@@ -65,7 +65,7 @@ public class GenericService {
         TenantDO tenantDO = tenantDao.getByTenantCode(SecurityUtil.getTenantCode());
 
         // 用户信息收集
-        UserDO userDO = userDao.getById(userId);
+        UserDO userDO = userMapper.selectById(userId);
         BasicUserInfoRespDTO userRespDTO = new BasicUserInfoRespDTO();
         BeanUtils.copyProperties(userDO, userRespDTO);
         userRespDTO.setAvatar(ossManager.accessUrl(userRespDTO.getAvatar()));
@@ -73,7 +73,7 @@ public class GenericService {
         userRespDTO.setTenantName(tenantDO.getTenantName());
 
         // 角色信息收集
-        List<UserRoleDO> userRoleDOs = userRoleDao.listByUserId(userId);
+        List<UserRoleDO> userRoleDOs = UserRoleMapper.listByUserId(userId);
         List<Long> roleIds = userRoleDOs.stream().map(UserRoleDO::getRoleId).collect(Collectors.toList());
         List<RoleDO> roleDOs = roleMapper.selectBatchIds(roleIds);
         List<BasicRoleInfoRespDTO> roleRespDTOList = roleDOs.stream().map(e -> {

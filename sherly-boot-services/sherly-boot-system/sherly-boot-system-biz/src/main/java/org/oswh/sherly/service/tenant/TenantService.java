@@ -16,13 +16,13 @@ import org.oswh.sherly.common.util.GlobalPropertiesUtil;
 import org.oswh.sherly.controller.tenant.dto.*;
 import org.oswh.sherly.controller.tenant.eo.TenantEO;
 import org.oswh.sherly.dao.tenant.TenantDao;
-import org.oswh.sherly.dao.user.AccountUserDao;
-import org.oswh.sherly.dao.user.UserDao;
-import org.oswh.sherly.dao.user.UserRoleDao;
 import org.oswh.sherly.mapper.department.DepartmentMapper;
 import org.oswh.sherly.mapper.menu.MenuMapper;
 import org.oswh.sherly.mapper.role.RoleMapper;
 import org.oswh.sherly.mapper.role.RoleMenuMapper;
+import org.oswh.sherly.mapper.user.AccountUserMapper;
+import org.oswh.sherly.mapper.user.UserMapper;
+import org.oswh.sherly.mapper.user.UserRoleMapper;
 import org.oswh.sherly.model.*;
 import org.springframework.beans.BeanUtils;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -53,13 +53,13 @@ public class TenantService {
     private TenantDao tenantDao;
 
     @Resource
-    private UserDao userDao;
+    private UserMapper userMapper;
 
     @Resource
     private RoleMapper roleMapper;
 
     @Resource
-    private UserRoleDao userRoleDao;
+    private UserRoleMapper userRoleMapper;
 
     @Resource
     private DepartmentMapper departmentMapper;
@@ -74,7 +74,7 @@ public class TenantService {
     private PasswordEncoder passwordEncoder;
 
     @Resource
-    private AccountUserDao accountUserDao;
+    private AccountUserMapper accountUserMapper;
 
     /**
      * 租户条件分页
@@ -114,21 +114,21 @@ public class TenantService {
         ExecSqlUtil.execSql(SqlStatement.CREATE_TENANT, Collections.singletonMap(SqlParam.DATABASE, dto.getTenantCode()));
 
         // 新建用户租户
-        AccountUserDO accountUserDO = accountUserDao.getByPhone(dto.getContactPhone());
+        AccountUserDO accountUserDO = accountUserMapper.getByPhone(dto.getContactPhone());
         if (accountUserDO == null) {
             accountUserDO = new AccountUserDO();
             accountUserDO.setPhone(dto.getContactPhone());
             accountUserDO.setPassword(passwordEncoder.encode(GlobalPropertiesUtil.SHERLY_PROPERTIES.getDefaultPassword()));
             accountUserDO.setTenantData(dto.getTenantCode());
             accountUserDO.setLastLoginTenantCode(dto.getTenantCode());
-            accountUserDao.save(accountUserDO);
+            accountUserMapper.insert(accountUserDO);
         } else {
             List<String> split = StrUtil.split(accountUserDO.getTenantData(), ",");
             split.add(dto.getTenantCode());
             split = split.stream().filter(StrUtil::isNotBlank).collect(Collectors.toList());
             String tenantData = String.join(",", split);
             accountUserDO.setTenantData(tenantData);
-            accountUserDao.updateById(accountUserDO);
+            accountUserMapper.updateById(accountUserDO);
         }
 
         // 设置要操作的租户数据库
@@ -155,13 +155,13 @@ public class TenantService {
         userDO.setDepartmentId(departmentDO.getDepartmentId());
         userDO.setGender(MALE);
         userDO.setLastLoginTime(new Date());
-        userDao.save(userDO);
+        userMapper.insert(userDO);
 
         // 关联用户角色
         UserRoleDO userRoleDO = new UserRoleDO();
         userRoleDO.setRoleId(roleDO.getRoleId());
         userRoleDO.setUserId(userDO.getUserId());
-        userRoleDao.save(userRoleDO);
+        userRoleMapper.insert(userRoleDO);
 
         SecurityUtil.clearOperateTenantCode();
 

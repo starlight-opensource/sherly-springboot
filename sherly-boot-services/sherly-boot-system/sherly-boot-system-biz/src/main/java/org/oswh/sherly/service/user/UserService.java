@@ -13,10 +13,10 @@ import org.oswh.sherly.common.util.GlobalPropertiesUtil;
 import org.oswh.sherly.controller.user.dto.*;
 import org.oswh.sherly.controller.user.eo.UserEO;
 import org.oswh.sherly.dao.tenant.TenantDao;
-import org.oswh.sherly.dao.user.AccountUserDao;
-import org.oswh.sherly.dao.user.UserDao;
-import org.oswh.sherly.dao.user.UserRoleDao;
 import org.oswh.sherly.mapper.department.DepartmentMapper;
+import org.oswh.sherly.mapper.user.AccountUserMapper;
+import org.oswh.sherly.mapper.user.UserMapper;
+import org.oswh.sherly.mapper.user.UserRoleMapper;
 import org.oswh.sherly.model.*;
 import org.springframework.beans.BeanUtils;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -47,16 +47,16 @@ public class UserService {
     private PasswordEncoder passwordEncoder;
 
     @Resource
-    private UserDao userDao;
+    private UserMapper userMapper;
 
     @Resource
-    private UserRoleDao userRoleDao;
+    private UserRoleMapper userRoleMapper;
 
     @Resource
     private DepartmentMapper departmentMapper;
 
     @Resource
-    private AccountUserDao accountUserDao;
+    private AccountUserMapper accountUserMapper;
 
     @Resource
     private TenantDao tenantDao;
@@ -68,7 +68,7 @@ public class UserService {
      */
     public PageResult<UserPageRespDTO> listPage(UserPageReqDTO dto) {
         // 分页查询
-        IPage<UserDO> page = userDao.listPage(dto);
+        IPage<UserDO> page = userMapper.listPage(dto);
         List<DepartmentDO> departmentDOList = departmentMapper.selectList();
 
         // 对象转换成vo类型
@@ -88,7 +88,7 @@ public class UserService {
      */
     @SneakyThrows
     public void listExport(HttpServletResponse response) {
-        List<UserDO> userDOList = userDao.list();
+        List<UserDO> userDOList = userMapper.selectList();
         List<DepartmentDO> departmentDOList = departmentMapper.selectList();
         Map<Long, String> departmentIdMapName = departmentDOList.stream().collect(Collectors.toMap(DepartmentDO::getDepartmentId, DepartmentDO::getDepartmentName));
 
@@ -119,10 +119,10 @@ public class UserService {
      */
     public UserRespDTO getOne(Long userId) {
 
-        UserDO userDO = userDao.getById(userId);
+        UserDO userDO = userMapper.selectById(userId);
 
         // 查询角色
-        List<UserRoleDO> userRoleDOs = userRoleDao.listByUserId(userId);
+        List<UserRoleDO> userRoleDOs = userRoleMapper.listByUserId(userId);
         List<Long> roleIds = userRoleDOs.stream().map(UserRoleDO::getRoleId).collect(Collectors.toList());
 
         // 组装vo
@@ -141,12 +141,12 @@ public class UserService {
     public void saveOne(UserInsertReqDTO dto) {
         // 去重
         String phone = dto.getPhone();
-        UserDO one = userDao.getByPhone(phone);
+        UserDO one = userMapper.getByPhone(phone);
         if (one != null) {
             throw new BizException(USER_REPEAT);
         }
 
-        long userNum = userDao.count();
+        long userNum = userMapper.selectCount();
 
         // 注册用户上限校验
         TenantDO tenantDO = tenantDao.getByTenantCode(SecurityUtil.getTenantCode());
@@ -155,21 +155,21 @@ public class UserService {
         }
 
         // 同步用户账户信息
-        AccountUserDO accountUserDO = accountUserDao.getByPhone(phone);
+        AccountUserDO accountUserDO = accountUserMapper.getByPhone(phone);
         if (accountUserDO == null) {
             accountUserDO = new AccountUserDO();
             accountUserDO.setPhone(phone);
             accountUserDO.setPassword(passwordEncoder.encode(GlobalPropertiesUtil.SHERLY_PROPERTIES.getDefaultPassword()));
             accountUserDO.setTenantData(SecurityUtil.getTenantCode());
             accountUserDO.setLastLoginTenantCode(SecurityUtil.getTenantCode());
-            accountUserDao.save(accountUserDO);
+            accountUserMapper.insert(accountUserDO);
         } else {
             List<String> split = StrUtil.split(accountUserDO.getTenantData(), ",");
             split.add(SecurityUtil.getTenantCode());
             split = split.stream().filter(StrUtil::isNotBlank).collect(Collectors.toList());
             String tenantData = String.join(",", split);
             accountUserDO.setTenantData(tenantData);
-            accountUserDao.updateById(accountUserDO);
+            accountUserMapper.updateById(accountUserDO);
         }
 
         UserDO userDO = new UserDO();
@@ -177,10 +177,10 @@ public class UserService {
         userDO.setUsable(ENABLE);
         userDO.setAccountUserId(accountUserDO.getAccountUserId());
         userDO.setLastLoginTime(new Date());
-        userDao.save(userDO);
+        userMapper.insert(userDO);
 
         // 保存用户角色数据
-        userRoleDao.saveUserRole(userDO.getUserId(), dto.getRoleIds());
+        userRoleMapper.saveUserRole(userDO.getUserId(), dto.getRoleIds());
     }
 
     /**
@@ -194,10 +194,10 @@ public class UserService {
         }
         UserDO userDO = new UserDO();
         BeanUtils.copyProperties(dto, userDO);
-        userDao.updateById(userDO);
+        userMapper.updateById(userDO);
 
-        userRoleDao.removeUserRoleByUserId(dto.getUserId());
-        userRoleDao.saveUserRole(dto.getUserId(), dto.getRoleIds());
+        userRoleMapper.removeUserRoleByUserId(dto.getUserId());
+        userRoleMapper.saveUserRole(dto.getUserId(), dto.getRoleIds());
     }
 
     /**
@@ -210,15 +210,15 @@ public class UserService {
             throw new BizException(DELETE_USER_ERROR);
         }
 
-        UserDO userDO = userDao.getById(userId);
-        AccountUserDO accountUserDO = accountUserDao.getByPhone(userDO.getPhone());
+        UserDO userDO = userMapper.selectById(userId);
+        AccountUserDO accountUserDO = accountUserMapper.getByPhone(userDO.getPhone());
         List<String> split = StrUtil.split(accountUserDO.getTenantData(), ",");
         split.remove(SecurityUtil.getTenantCode());
         String tenantCode = String.join(",", split);
         accountUserDO.setTenantData(tenantCode);
-        accountUserDao.updateById(accountUserDO);
+        accountUserMapper.updateById(accountUserDO);
 
-        userDao.removeById(userId);
+        userMapper.deleteById(userId);
     }
 
     /**
@@ -229,7 +229,7 @@ public class UserService {
         if (Objects.equals(userId, 1L)) {
             throw new BizException(BAN_USER_ERROR);
         }
-        userDao.usable(userId, usable);
+        userMapper.usable(userId, usable);
     }
 
     /**
@@ -239,16 +239,10 @@ public class UserService {
      */
     public List<UserSelectRespDTO> listAll(UserSelectReqDTO dto) {
 
-        List<UserRoleDO> userRoleDOs = userRoleDao.listByRoleIds(dto.getRoleIds());
+        List<UserRoleDO> userRoleDOs = userRoleMapper.listByRoleIds(dto.getRoleIds());
         List<Long> userIds = userRoleDOs.stream().map(UserRoleDO::getUserId).collect(Collectors.toList());
         dto.setUserIds(userIds);
 
-        List<UserDO> userDOs = userDao.listAll(dto);
-
-        return userDOs.stream().map(e -> {
-            UserSelectRespDTO vo = new UserSelectRespDTO();
-            BeanUtils.copyProperties(e, vo);
-            return vo;
-        }).collect(Collectors.toList());
+        return userMapper.listAll(dto);
     }
 }

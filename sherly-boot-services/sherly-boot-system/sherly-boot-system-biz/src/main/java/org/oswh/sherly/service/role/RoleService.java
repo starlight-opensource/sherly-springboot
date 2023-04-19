@@ -3,9 +3,9 @@ package org.oswh.sherly.service.role;
 import org.oswh.sherly.common.exception.BizException;
 import org.oswh.sherly.common.model.PageResult;
 import org.oswh.sherly.controller.role.dto.*;
-import org.oswh.sherly.dao.user.UserRoleDao;
 import org.oswh.sherly.mapper.role.RoleMapper;
 import org.oswh.sherly.mapper.role.RoleMenuMapper;
+import org.oswh.sherly.mapper.user.UserRoleMapper;
 import org.oswh.sherly.model.RoleDO;
 import org.oswh.sherly.model.RoleMenuDO;
 import org.springframework.beans.BeanUtils;
@@ -33,7 +33,7 @@ public class RoleService {
     private RoleMenuMapper roleMenuMapper;
 
     @Resource
-    private UserRoleDao userRoleDao;
+    private UserRoleMapper userRoleMapper;
 
     /**
      * 角色分页
@@ -115,7 +115,7 @@ public class RoleService {
         if (Objects.equals(roleId, 1L)) {
             throw new BizException(DELETE_ROLE_ERROR);
         }
-        if (userRoleDao.countByRoleId(roleId) > 0) {
+        if (userRoleMapper.countByRoleId(roleId) > 0) {
             throw new BizException(ROLE_BOUND_USER);
         }
 
@@ -123,7 +123,7 @@ public class RoleService {
 
         // 删除角色菜单、用户角色数据
         roleMenuMapper.removeByRoleId(roleId);
-        userRoleDao.removeUserRoleByRoleId(roleId);
+        userRoleMapper.removeUserRoleByRoleId(roleId);
     }
 
     /**
