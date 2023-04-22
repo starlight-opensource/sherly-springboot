@@ -52,7 +52,7 @@ public class UserController {
     }
 
     @PutMapping("/usable")
-    @PreAuthorize("hasAnyAuthority('user:ban_one')")
+    @PreAuthorize("hasAnyAuthority('user:usable')")
     @Operation(summary = "用户禁用/启用")
     public Result<?> usable(@RequestParam Long userId, @RequestParam UsableEnum usable) {
         userService.usable(userId, usable);

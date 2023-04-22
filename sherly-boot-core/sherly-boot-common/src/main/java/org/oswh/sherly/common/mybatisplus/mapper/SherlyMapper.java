@@ -29,7 +29,8 @@ public interface SherlyMapper<T> extends BaseMapper<T> {
     }
 
     default Page<T> selectPage(PageQuery pageQuery, Wrapper<T> wrapper) {
-        return SherlyMybatisPlusUtils.getPage(pageQuery);
+        Page<T> page = SherlyMybatisPlusUtils.getPage(pageQuery);
+        return selectPage(page, wrapper);
     }
 
     default Long selectCount() {
