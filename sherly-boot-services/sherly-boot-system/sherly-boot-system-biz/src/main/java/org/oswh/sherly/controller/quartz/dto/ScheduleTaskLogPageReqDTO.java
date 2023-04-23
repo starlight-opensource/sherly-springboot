@@ -14,5 +14,5 @@ import org.oswh.sherly.common.model.PageQuery;
 public class ScheduleTaskLogPageReqDTO extends PageQuery {
     /** 定时任务编号 */
     @Schema(description = "定时任务编号")
-    private Long scheduleTaskId;
+    private String scheduleTaskId;
 }

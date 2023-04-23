@@ -75,13 +75,13 @@ public class UserSelfService {
 
         // 查询角色
         List<UserRoleDO> userRoleDOs = userRoleMapper.listByUserId(SecurityUtil.getUserId());
-        List<Long> roleIds = userRoleDOs.stream().map(UserRoleDO::getRoleId).collect(Collectors.toList());
+        List<String> roleIds = userRoleDOs.stream().map(UserRoleDO::getRoleId).collect(Collectors.toList());
         List<RoleDO> roleDOs = roleMapper.selectBatchIds(roleIds);
         List<String> roleNames = roleDOs.stream().map(RoleDO::getRoleName).collect(Collectors.toList());
 
         // 查询部门
         List<DepartmentDO> departmentDOList = departmentMapper.selectList();
-        Map<Long, String> departmentIdMapName = departmentDOList.stream().collect(Collectors.toMap(DepartmentDO::getDepartmentId, DepartmentDO::getDepartmentName));
+        Map<String, String> departmentIdMapName = departmentDOList.stream().collect(Collectors.toMap(DepartmentDO::getDepartmentId, DepartmentDO::getDepartmentName));
 
         // 组装vo
         UserSelfRespDTO vo = new UserSelfRespDTO();

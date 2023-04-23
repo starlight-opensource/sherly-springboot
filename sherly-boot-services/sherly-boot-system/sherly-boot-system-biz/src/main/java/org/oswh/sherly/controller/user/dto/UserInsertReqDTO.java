@@ -36,7 +36,7 @@ public class UserInsertReqDTO {
 
     /** 角色ids */
     @Schema(description = "角色ids")
-    private List<Long> roleIds;
+    private List<String> roleIds;
 
 
 }

@@ -12,7 +12,7 @@ import org.oswh.sherly.controller.user.enums.GenderEnum;
 public class BasicUserInfoRespDTO {
     /** 用户编号 */
     @Schema(description = "用户编号")
-    private Long userId;
+    private String userId;
 
     /** 昵称 */
     @Schema(description = "昵称")
@@ -40,7 +40,7 @@ public class BasicUserInfoRespDTO {
 
     /** 部门编号 */
     @Schema(description = "部门编号")
-    private Long departmentId;
+    private String departmentId;
 
     /** 租户代码 */
     @Schema(description = "租户代码")

@@ -36,7 +36,7 @@ public interface NoticeMapper extends SherlyMapper<NoticeDO> {
      * 根据消息编号设置消息状态为未读
      * @param noticeIds
      */
-    default void clearList(List<Long> noticeIds) {
+    default void clearList(List<String> noticeIds) {
         this.update(new LambdaUpdateWrapper<NoticeDO>()
                 .in(NoticeDO::getNoticeId, noticeIds)
                 .set(NoticeDO::getNoticeStatus, READ));
@@ -46,7 +46,7 @@ public interface NoticeMapper extends SherlyMapper<NoticeDO> {
      * 消息全部设置已读
      * @param userId
      */
-    default void clearAll(Long userId) {
+    default void clearAll(String userId) {
         this.update(new LambdaUpdateWrapper<NoticeDO>()
                 .in(NoticeDO::getNoticeUserId, userId)
                 .set(NoticeDO::getNoticeStatus, READ));
@@ -56,7 +56,7 @@ public interface NoticeMapper extends SherlyMapper<NoticeDO> {
      * 根据消息编号设置消息状态为未读
      * @param noticeIds
      */
-    default void resetList(List<Long> noticeIds) {
+    default void resetList(List<String> noticeIds) {
         this.update(new LambdaUpdateWrapper<NoticeDO>()
                 .in(NoticeDO::getNoticeId, noticeIds)
                 .set(NoticeDO::getNoticeStatus, UNREAD));

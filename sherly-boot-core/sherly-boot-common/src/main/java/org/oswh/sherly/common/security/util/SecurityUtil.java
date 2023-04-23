@@ -77,7 +77,7 @@ public final class SecurityUtil {
      * 获取userId
      * @return
      */
-    public static Long getUserId() {
+    public static String getUserId() {
         SecurityModel securityModel = (SecurityModel) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         return securityModel.getUserId();
     }

@@ -11,7 +11,7 @@ import lombok.Data;
 public class BasicRoleInfoRespDTO {
     /** 角色编号 */
     @Schema(description = "角色编号")
-    private Long roleId;
+    private String roleId;
 
     /** 角色名称 */
     @Schema(description = "角色名称")

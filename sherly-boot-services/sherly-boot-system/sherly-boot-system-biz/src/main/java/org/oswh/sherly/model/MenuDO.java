@@ -18,7 +18,7 @@ import org.oswh.sherly.controller.menu.enums.MenuTypeEnum;
 public class MenuDO extends BaseModel {
     /** 菜单编号 */
     @TableId(type = IdType.ASSIGN_ID)
-    private Long menuId;
+    private String menuId;
 
     /** 菜单名称 */
     private String menuName;
@@ -30,7 +30,7 @@ public class MenuDO extends BaseModel {
     private String permission;
 
     /** 父菜单编号 */
-    private Long parentId;
+    private String parentId;
 
     /** 菜单路径 */
     private String path;

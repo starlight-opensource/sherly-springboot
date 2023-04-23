@@ -14,8 +14,8 @@ public class TenantMenuUpdateReqDTO {
 
     /** 租户编号 */
     @NotNull
-    private Integer tenantId;
+    private String tenantId;
 
     /** 菜单ids */
-    private List<Long> menuIds;
+    private List<String> menuIds;
 }

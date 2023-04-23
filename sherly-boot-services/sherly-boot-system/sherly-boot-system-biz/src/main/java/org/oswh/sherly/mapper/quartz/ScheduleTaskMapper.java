@@ -19,7 +19,7 @@ public interface ScheduleTaskMapper extends SherlyMapper<ScheduleTaskDO> {
         return selectPage(dto, ScheduleTaskPageRespDTO.class, null);
     }
 
-    default void enableOne(Long scheduleTaskId, UsableEnum usable) {
+    default void enableOne(String scheduleTaskId, UsableEnum usable) {
         update(new LambdaUpdateWrapper<ScheduleTaskDO>()
                 .set(ScheduleTaskDO::getUsable, usable)
                 .eq(ScheduleTaskDO::getScheduleTaskId, scheduleTaskId));

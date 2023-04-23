@@ -15,7 +15,7 @@ import java.util.Date;
 public class LoginLogPageRespDTO {
     /** 日志编号 */
     @Schema(description = "日志编号")
-    private Long logId;
+    private String logId;
 
     /** 登录账号 */
     @Schema(description = "登录账号")

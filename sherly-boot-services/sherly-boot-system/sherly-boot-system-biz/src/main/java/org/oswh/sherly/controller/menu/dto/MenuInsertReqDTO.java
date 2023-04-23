@@ -31,7 +31,7 @@ public class MenuInsertReqDTO {
     /** 父菜单编号 */
     @Schema(description = "父菜单编号")
     @NotNull
-    private Long parentId;
+    private String parentId;
 
     /** 菜单路径  */
     @Schema(description = "菜单路径")

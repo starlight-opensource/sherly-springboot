@@ -13,7 +13,7 @@ import java.util.List;
 public class BasicMenuInfoRespDTO {
     /** 菜单编号 */
     @Schema(description = "菜单编号")
-    private Long menuId;
+    private String menuId;
 
     /** 菜单名称 */
     @Schema(description = "菜单名称")

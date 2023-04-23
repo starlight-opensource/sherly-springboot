@@ -17,7 +17,7 @@ public class MenuUpdateReqDTO {
     /** 菜单编号 */
     @Schema(description = "菜单编号")
     @NotNull
-    private Long menuId;
+    private String menuId;
 
     /** 菜单名称 */
     @Schema(description = "菜单名称")
@@ -36,7 +36,7 @@ public class MenuUpdateReqDTO {
     /** 父菜单编号 */
     @Schema(description = "父菜单编号")
     @NotNull
-    private Long parentId;
+    private String parentId;
 
     /** 菜单路径  */
     @Schema(description = "菜单路径")

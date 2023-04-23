@@ -14,7 +14,7 @@ import java.util.Date;
 public class ScheduleTaskPageRespDTO {
     /** 定时任务编号 */
     @Schema(description = "定时任务编号")
-    private Long scheduleTaskId;
+    private String scheduleTaskId;
 
     /** 定时任务名称 */
     @Schema(description = "定时任务名称")

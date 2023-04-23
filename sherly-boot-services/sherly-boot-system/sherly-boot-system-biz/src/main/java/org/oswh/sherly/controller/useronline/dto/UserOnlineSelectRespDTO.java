@@ -13,7 +13,7 @@ import java.util.Date;
 public class UserOnlineSelectRespDTO {
     /** 用户编号 */
     @Schema(description = "用户编号")
-    private Long userId;
+    private String userId;
 
     /** 手机号 */
     @Schema(description = "手机号")

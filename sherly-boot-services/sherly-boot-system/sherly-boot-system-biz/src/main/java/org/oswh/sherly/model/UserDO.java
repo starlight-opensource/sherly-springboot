@@ -21,10 +21,10 @@ import java.util.Date;
 public class UserDO extends BaseModel {
     /** 用户编号 */
     @TableId(type = IdType.ASSIGN_ID)
-    private Long userId;
+    private String userId;
 
     /** 账户用户编号 */
-    private Long accountUserId;
+    private String accountUserId;
 
     /** 昵称 */
     private String nickname;
@@ -45,7 +45,7 @@ public class UserDO extends BaseModel {
     private GenderEnum gender;
 
     /** 部门编号 */
-    private Long departmentId;
+    private String departmentId;
 
     /** 可用性 */
     private UsableEnum usable;

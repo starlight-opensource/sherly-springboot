@@ -17,7 +17,7 @@ public class NoticePageReqDTO extends PageQuery {
     private NoticeTypeEnum noticeType;
 
     /** 关联用户编号 */
-    private Long noticeUserId;
+    private String noticeUserId;
 
     /** 状态 */
     private NoticeStatusEnum noticeStatus;

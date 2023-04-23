@@ -13,7 +13,7 @@ import lombok.Data;
 public class UserSelectRespDTO {
     /** 用户编号 */
     @Schema(description = "用户编号")
-    private Long userId;
+    private String userId;
 
     /** 姓名 */
     @Schema(description = "姓名")

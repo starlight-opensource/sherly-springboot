@@ -72,7 +72,7 @@ public class TenantController {
     @GetMapping("/list_menu")
     @PreAuthorize("hasAnyAuthority('tenant:list_menu')")
     @Operation(summary = "租户菜单列表")
-    public Result<List<Long>> listMenu(@RequestParam Long tenantId) {
+    public Result<List<String>> listMenu(@RequestParam Long tenantId) {
         return Result.success(tenantService.listMenu(tenantId));
     }
 

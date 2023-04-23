@@ -17,7 +17,7 @@ import org.oswh.sherly.common.model.BaseModel;
 public class RoleDO extends BaseModel {
     /** 角色编号 */
     @TableId(type = IdType.ASSIGN_ID)
-    private Long roleId;
+    private String roleId;
 
     /** 角色名称 */
     private String roleName;

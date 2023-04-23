@@ -21,7 +21,7 @@ public interface RoleMenuMapper extends SherlyMapper<RoleMenuDO> {
      * @param roleId
      * @return
      */
-    default List<RoleMenuDO> listByRoleId(Long roleId) {
+    default List<RoleMenuDO> listByRoleId(String roleId) {
         return selectList(RoleMenuDO::getRoleId, roleId);
     }
 
@@ -29,7 +29,7 @@ public interface RoleMenuMapper extends SherlyMapper<RoleMenuDO> {
      * 根据角色id删除角色菜单数据
      * @param roleId
      */
-    default void removeByRoleId(Long roleId) {
+    default void removeByRoleId(String roleId) {
         delete(new SherlyLambdaQueryWrapper<RoleMenuDO>()
                 .eqIfExist(RoleMenuDO::getRoleId, roleId));
     }
@@ -39,9 +39,9 @@ public interface RoleMenuMapper extends SherlyMapper<RoleMenuDO> {
      * @param roleId
      * @param menuIds
      */
-    default void saveRoleMenu(Long roleId, Collection<Long> menuIds) {
+    default void saveRoleMenu(String roleId, Collection<String> menuIds) {
         List<RoleMenuDO> list = new ArrayList<>();
-        for (Long menuId : menuIds) {
+        for (String menuId : menuIds) {
             RoleMenuDO roleMenuDO = new RoleMenuDO();
             roleMenuDO.setRoleId(roleId);
             roleMenuDO.setMenuId(menuId);
@@ -55,7 +55,7 @@ public interface RoleMenuMapper extends SherlyMapper<RoleMenuDO> {
      * @param roleIds
      * @return
      */
-    default List<RoleMenuDO> listByRoleIds(List<Long> roleIds) {
+    default List<RoleMenuDO> listByRoleIds(List<String> roleIds) {
         return selectList(RoleMenuDO::getRoleId, roleIds);
     }
 

@@ -14,7 +14,7 @@ import java.util.List;
 public class DepartmentRespDTO {
     /** 部门编号 */
     @Schema(description = "部门编号")
-    private Long departmentId;
+    private String departmentId;
 
     /** 部门名称 */
     @Schema(description = "部门名称")
@@ -26,7 +26,7 @@ public class DepartmentRespDTO {
 
     /** 父部门编号 */
     @Schema(description = "父部门编号")
-    private Long parentId;
+    private String parentId;
 
     /** 排序 */
     @Schema(description = "排序")

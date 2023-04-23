@@ -36,7 +36,7 @@ public class UserPageReqDTO extends PageQuery {
 
     /** 部门ids */
     @Schema(description = "部门ids")
-    private List<Long> departmentIds;
+    private List<String> departmentIds;
 
     /** 可用性 */
     @Schema(description = "可用性")

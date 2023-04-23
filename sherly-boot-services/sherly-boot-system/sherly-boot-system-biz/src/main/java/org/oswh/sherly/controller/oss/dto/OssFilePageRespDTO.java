@@ -13,7 +13,7 @@ import java.util.Date;
 public class OssFilePageRespDTO {
     /** 文件编号 */
     @Schema(description = "文件编号")
-    private Long fileId;
+    private String fileId;
 
     /** 文件名称 */
     @Schema(description = "文件名称")

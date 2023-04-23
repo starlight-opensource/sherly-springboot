@@ -18,7 +18,7 @@ import java.util.Date;
 public class LoginLogDO {
     /** 日志编号 */
     @TableId(type = IdType.ASSIGN_ID)
-    private Long logId;
+    private String logId;
 
     /** 登录账号 */
     private String username;

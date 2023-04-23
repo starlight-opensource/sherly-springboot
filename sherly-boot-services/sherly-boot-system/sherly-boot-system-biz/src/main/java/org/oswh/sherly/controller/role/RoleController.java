@@ -38,7 +38,7 @@ public class RoleController {
     @GetMapping("/get_one")
     @PreAuthorize("hasAnyAuthority('role:get_one')")
     @Operation(summary = "角色详情")
-    public Result<RoleRespDTO> getOne(@RequestParam Long roleId) {
+    public Result<RoleRespDTO> getOne(@RequestParam String roleId) {
         return Result.success(roleService.getOne(roleId));
     }
 
@@ -61,7 +61,7 @@ public class RoleController {
     @DeleteMapping("/remove_one")
     @PreAuthorize("hasAnyAuthority('role:remove_one')")
     @Operation(summary = "角色删除")
-    public Result<?> removeOne(@RequestParam Long roleId) {
+    public Result<?> removeOne(@RequestParam String roleId) {
         roleService.removeOne(roleId);
         return Result.success();
     }

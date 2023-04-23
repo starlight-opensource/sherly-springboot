@@ -24,7 +24,7 @@ public class DepartmentInsertReqDTO {
     /** 父部门编号 */
     @Schema(description = "父部门编号")
     @NotNull
-    private Long parentId;
+    private String parentId;
 
     /** 排序 */
     @Schema(description = "排序")

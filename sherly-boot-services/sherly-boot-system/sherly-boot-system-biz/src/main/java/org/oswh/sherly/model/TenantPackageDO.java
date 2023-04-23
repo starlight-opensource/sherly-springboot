@@ -19,7 +19,7 @@ public class TenantPackageDO extends BaseModel {
 
     /** 租户套餐编号 */
     @TableId(type = IdType.ASSIGN_ID)
-    private Long tenantPackageId;
+    private String tenantPackageId;
 
     /** 租户套餐名称 */
     private String tenantPackageName;

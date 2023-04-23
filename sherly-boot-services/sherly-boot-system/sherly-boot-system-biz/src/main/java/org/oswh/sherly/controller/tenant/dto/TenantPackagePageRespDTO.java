@@ -14,7 +14,7 @@ import java.util.Date;
 public class TenantPackagePageRespDTO {
     /** 租户套餐编号 */
     @Schema(description = "租户套餐编号")
-    private Long tenantPackageId;
+    private String tenantPackageId;
 
     /** 租户套餐名称 */
     @Schema(description = "租户套餐名称")

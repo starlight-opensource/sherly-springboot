@@ -18,7 +18,7 @@ public class OperationLogDO {
 
     /** 日志编号 */
     @TableId(type = IdType.ASSIGN_ID)
-    private Long logId;
+    private String logId;
 
     /** 日志类型 */
     private LogTypeEnum type;
@@ -57,5 +57,5 @@ public class OperationLogDO {
     private Date createTime;
 
     /** 创建人编号 */
-    private Long createUserId;
+    private String createUserId;
 }

@@ -15,7 +15,7 @@ import java.util.List;
 public class MenuRespDTO {
     /** 菜单编号 */
     @Schema(description = "菜单编号")
-    private Long menuId;
+    private String menuId;
 
     /** 菜单类型 */
     @Schema(description = "菜单类型")
@@ -31,7 +31,7 @@ public class MenuRespDTO {
 
     /** 父菜单编号 */
     @Schema(description = "父菜单编号")
-    private Long parentId;
+    private String parentId;
 
     /** 菜单路径 */
     @Schema(description = "菜单路径")

@@ -15,7 +15,7 @@ public class AccountUserDO {
 
     /** 账户用户编号 */
     @TableId(type = IdType.ASSIGN_ID)
-    private Long accountUserId;
+    private String accountUserId;
 
     /** 手机号 */
     private String phone;

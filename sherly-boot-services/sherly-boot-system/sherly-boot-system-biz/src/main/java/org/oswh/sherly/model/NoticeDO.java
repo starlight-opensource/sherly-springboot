@@ -19,13 +19,13 @@ import org.oswh.sherly.controller.notice.enums.NoticeTypeEnum;
 public class NoticeDO extends SimpleBaseModel {
     /** 消息编号 */
     @TableId(type = IdType.ASSIGN_ID)
-    private Long noticeId;
+    private String noticeId;
 
     /** 消息类型 */
     private NoticeTypeEnum noticeType;
 
     /** 关联用户编号 */
-    private Long noticeUserId;
+    private String noticeUserId;
 
     /** 消息标题 */
     private String noticeTitle;

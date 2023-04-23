@@ -27,6 +27,6 @@ public class CommonConstants {
     /*=============================树形结构========================*/
 
     /** 顶级节点的父编号 */
-    public static final Long ROOT_PARENT_ID = 0L;
+    public static final String ROOT_PARENT_ID = "0";
 
 }

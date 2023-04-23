@@ -17,11 +17,11 @@ import org.oswh.sherly.common.model.BaseModel;
 public class RoleMenuDO extends BaseModel {
     /** 编号 */
     @TableId(type = IdType.ASSIGN_ID)
-    private Long id;
+    private String id;
 
     /** 角色编号 */
-    private Long roleId;
+    private String roleId;
 
     /** 菜单编号 */
-    private Long menuId;
+    private String menuId;
 }

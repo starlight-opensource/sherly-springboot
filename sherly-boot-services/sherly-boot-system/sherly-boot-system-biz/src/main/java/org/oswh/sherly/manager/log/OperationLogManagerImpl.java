@@ -45,14 +45,14 @@ public class OperationLogManagerImpl implements OperationLogManager {
         if (StrUtil.isNotBlank(dto.getRealName())) {
             UserSelectReqDTO userSelectReqDTO = new UserSelectReqDTO();
             userSelectReqDTO.setRealName(dto.getRealName());
-            List<Long> userIds = userMapper.listAll(userSelectReqDTO).stream().map(UserSelectRespDTO::getUserId).collect(Collectors.toList());
+            List<String> userIds = userMapper.listAll(userSelectReqDTO).stream().map(UserSelectRespDTO::getUserId).collect(Collectors.toList());
             dto.setUserIds(userIds);
         }
 
         Page<OperationLogDO> page = operationLogMapper.selectPage(dto);
 
-        List<Long> userIds = page.getRecords().stream().map(OperationLogDO::getCreateUserId).collect(Collectors.toList());
-        Map<Long, String> userMap = userMapper.selectBatchIds(userIds).stream().collect(Collectors.toMap(UserDO::getUserId, UserDO::getRealName));
+        List<String> userIds = page.getRecords().stream().map(OperationLogDO::getCreateUserId).collect(Collectors.toList());
+        Map<String, String> userMap = userMapper.selectBatchIds(userIds).stream().collect(Collectors.toMap(UserDO::getUserId, UserDO::getRealName));
         List<OperationLogPageRespDTO> result = page.getRecords().stream().map(e -> {
             OperationLogPageRespDTO vo = new OperationLogPageRespDTO();
             BeanUtils.copyProperties(e, vo);

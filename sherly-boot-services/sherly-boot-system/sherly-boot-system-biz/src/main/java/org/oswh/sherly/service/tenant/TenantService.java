@@ -189,7 +189,7 @@ public class TenantService {
             return;
         }
 
-        List<Long> menuIds = dto.getMenuIds();
+        List<String> menuIds = dto.getMenuIds();
         List<MenuDO> menuDOs = menuMapper.selectBatchIds(menuIds);
 
         SecurityUtil.setOperateTenantCode(tenantDO.getTenantCode());
@@ -202,15 +202,15 @@ public class TenantService {
         List<RoleDO> roleDOs = roleMapper.selectList();
         roleDOs.forEach(e -> {
             // 如果是管理员
-            if (Objects.equals(e.getRoleId(), 1L)) {
-                roleMenuMapper.removeByRoleId(1L);
-                roleMenuMapper.saveRoleMenu(1L, menuIds);
+            if (Objects.equals(e.getRoleId(), "1")) {
+                roleMenuMapper.removeByRoleId("1");
+                roleMenuMapper.saveRoleMenu("1", menuIds);
                 return;
             }
             // 如果是其他角色
             List<RoleMenuDO> roleMenuDOs = roleMenuMapper.listByRoleId(e.getRoleId());
-            List<Long> oldMenuIds = roleMenuDOs.stream().map(RoleMenuDO::getMenuId).collect(Collectors.toList());
-            Set<Long> resultMenuIds = CollUtil.intersectionDistinct(menuIds, oldMenuIds);
+            List<String> oldMenuIds = roleMenuDOs.stream().map(RoleMenuDO::getMenuId).collect(Collectors.toList());
+            Set<String> resultMenuIds = CollUtil.intersectionDistinct(menuIds, oldMenuIds);
             roleMenuMapper.removeByRoleId(e.getRoleId());
             roleMenuMapper.saveRoleMenu(e.getRoleId(), resultMenuIds);
         });
@@ -223,7 +223,7 @@ public class TenantService {
      * @param tenantId
      * @return
      */
-    public List<Long> listMenu(Long tenantId) {
+    public List<String> listMenu(Long tenantId) {
         TenantDO tenantDO = tenantMapper.selectById(tenantId);
 
         SecurityUtil.setOperateTenantCode(tenantDO.getTenantCode());

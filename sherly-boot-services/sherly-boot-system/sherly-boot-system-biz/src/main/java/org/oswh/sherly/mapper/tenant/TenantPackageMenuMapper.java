@@ -17,7 +17,7 @@ public interface TenantPackageMenuMapper extends SherlyMapper<TenantPackageMenuD
      * 根据租户套餐id删除租户套餐菜单
      * @param tenantPackageId
      */
-    default void removeMenuById(Long tenantPackageId) {
+    default void removeMenuById(String tenantPackageId) {
         delete(new SherlyLambdaQueryWrapper<TenantPackageMenuDO>()
                 .eq(TenantPackageMenuDO::getTenantPackageId, tenantPackageId));
     }

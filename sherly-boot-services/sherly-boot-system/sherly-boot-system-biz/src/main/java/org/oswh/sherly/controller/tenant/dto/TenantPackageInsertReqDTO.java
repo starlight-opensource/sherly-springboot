@@ -24,6 +24,6 @@ public class TenantPackageInsertReqDTO {
 
     /** 菜单ids */
     @Schema(description = "菜单ids")
-    private List<Long> menuIds;
+    private List<String> menuIds;
 
 }

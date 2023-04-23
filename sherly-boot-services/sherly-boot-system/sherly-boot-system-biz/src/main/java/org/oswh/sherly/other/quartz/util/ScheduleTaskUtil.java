@@ -27,7 +27,7 @@ public class ScheduleTaskUtil {
     public static void createScheduleTaskJob(Scheduler scheduler, ScheduleTaskDO scheduleTaskDO) {
         Class<SherlyJob> sherlyJobClass = SherlyJob.class;
 
-        Long scheduleTaskId = scheduleTaskDO.getScheduleTaskId();
+        String scheduleTaskId = scheduleTaskDO.getScheduleTaskId();
         String cronExpression = scheduleTaskDO.getCronExpression();
 
         JobDetail jobDetail = JobBuilder
@@ -65,7 +65,7 @@ public class ScheduleTaskUtil {
      * @param scheduleTaskId
      * @return
      */
-    public static JobKey getJobKey(Long scheduleTaskId) {
+    public static JobKey getJobKey(String scheduleTaskId) {
         return JobKey.jobKey(SCHEDULE_TASK_NAME + scheduleTaskId);
     }
 
@@ -74,7 +74,7 @@ public class ScheduleTaskUtil {
      * @param scheduleTaskId
      * @return
      */
-    public static TriggerKey getTriggerKey(Long scheduleTaskId) {
+    public static TriggerKey getTriggerKey(String scheduleTaskId) {
         return TriggerKey.triggerKey(SCHEDULE_TASK_NAME + scheduleTaskId);
     }
 

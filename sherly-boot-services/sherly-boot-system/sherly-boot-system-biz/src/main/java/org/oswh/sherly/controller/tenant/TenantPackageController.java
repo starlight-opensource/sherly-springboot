@@ -43,7 +43,7 @@ public class TenantPackageController {
 
     @DeleteMapping("/remove_one")
     @Operation(summary = "租户套餐删除")
-    public Result<?> removeOne(@RequestParam Long tenantPackageId) {
+    public Result<?> removeOne(@RequestParam String tenantPackageId) {
         tenantPackageService.removeOne(tenantPackageId);
         return Result.success();
     }

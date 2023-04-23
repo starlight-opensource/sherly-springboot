@@ -16,7 +16,7 @@ public class RoleUpdateReqDTO {
     /** 角色编号 */
     @Schema(description = "角色编号")
     @NotNull
-    private Long roleId;
+    private String roleId;
 
     /** 角色名称 */
     @Schema(description = "角色名称")
@@ -29,6 +29,6 @@ public class RoleUpdateReqDTO {
 
     /** 菜单ids */
     @Schema(description = "菜单ids")
-    private List<Long> menuIds;
+    private List<String> menuIds;
 
 }

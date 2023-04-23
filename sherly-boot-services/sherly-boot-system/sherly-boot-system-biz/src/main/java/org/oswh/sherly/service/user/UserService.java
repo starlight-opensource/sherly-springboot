@@ -90,7 +90,7 @@ public class UserService {
     public void listExport(HttpServletResponse response) {
         List<UserDO> userDOList = userMapper.selectList();
         List<DepartmentDO> departmentDOList = departmentMapper.selectList();
-        Map<Long, String> departmentIdMapName = departmentDOList.stream().collect(Collectors.toMap(DepartmentDO::getDepartmentId, DepartmentDO::getDepartmentName));
+        Map<String, String> departmentIdMapName = departmentDOList.stream().collect(Collectors.toMap(DepartmentDO::getDepartmentId, DepartmentDO::getDepartmentName));
 
         List<UserEO> result = userDOList.stream().map(e -> {
             UserEO userEO = new UserEO();
@@ -117,13 +117,13 @@ public class UserService {
      * @param userId
      * @return
      */
-    public UserRespDTO getOne(Long userId) {
+    public UserRespDTO getOne(String userId) {
 
         UserDO userDO = userMapper.selectById(userId);
 
         // 查询角色
         List<UserRoleDO> userRoleDOs = userRoleMapper.listByUserId(userId);
-        List<Long> roleIds = userRoleDOs.stream().map(UserRoleDO::getRoleId).collect(Collectors.toList());
+        List<String> roleIds = userRoleDOs.stream().map(UserRoleDO::getRoleId).collect(Collectors.toList());
 
         // 组装vo
         UserRespDTO vo = new UserRespDTO();
@@ -225,8 +225,8 @@ public class UserService {
      * 用户禁用/启用
      * @param userId
      */
-    public void usable(Long userId, UsableEnum usable) {
-        if (Objects.equals(userId, 1L)) {
+    public void usable(String userId, UsableEnum usable) {
+        if (Objects.equals(userId, "1")) {
             throw new BizException(BAN_USER_ERROR);
         }
         userMapper.usable(userId, usable);
@@ -240,7 +240,7 @@ public class UserService {
     public List<UserSelectRespDTO> listAll(UserSelectReqDTO dto) {
 
         List<UserRoleDO> userRoleDOs = userRoleMapper.listByRoleIds(dto.getRoleIds());
-        List<Long> userIds = userRoleDOs.stream().map(UserRoleDO::getUserId).collect(Collectors.toList());
+        List<String> userIds = userRoleDOs.stream().map(UserRoleDO::getUserId).collect(Collectors.toList());
         dto.setUserIds(userIds);
 
         return userMapper.listAll(dto);

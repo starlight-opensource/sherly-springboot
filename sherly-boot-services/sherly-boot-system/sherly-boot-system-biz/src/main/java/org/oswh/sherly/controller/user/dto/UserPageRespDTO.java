@@ -15,7 +15,7 @@ import java.util.Date;
 public class UserPageRespDTO {
     /** 用户编号 */
     @Schema(description = "用户编号")
-    private Long userId;
+    private String userId;
 
     /** 昵称 */
     @Schema(description = "昵称")
@@ -43,7 +43,7 @@ public class UserPageRespDTO {
 
     /** 部门编号 */
     @Schema(description = "部门编号")
-    private Long departmentId;
+    private String departmentId;
 
     /** 可用性 */
     @Schema(description = "可用性")

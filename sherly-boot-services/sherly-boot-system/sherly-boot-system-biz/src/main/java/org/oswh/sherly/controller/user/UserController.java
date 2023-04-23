@@ -47,14 +47,14 @@ public class UserController {
     @GetMapping("/get_one")
     @PreAuthorize("hasAnyAuthority('user:get_one')")
     @Operation(summary = "用户详情")
-    public Result<UserRespDTO> getOne(@RequestParam Long userId) {
+    public Result<UserRespDTO> getOne(@RequestParam String userId) {
         return Result.success(userService.getOne(userId));
     }
 
     @PutMapping("/usable")
     @PreAuthorize("hasAnyAuthority('user:usable')")
     @Operation(summary = "用户禁用/启用")
-    public Result<?> usable(@RequestParam Long userId, @RequestParam UsableEnum usable) {
+    public Result<?> usable(@RequestParam String userId, @RequestParam UsableEnum usable) {
         userService.usable(userId, usable);
         return Result.success();
     }

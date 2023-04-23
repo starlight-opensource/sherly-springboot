@@ -17,11 +17,11 @@ import org.oswh.sherly.common.model.BaseModel;
 public class TenantPackageMenuDO extends BaseModel {
     /** 编号 */
     @TableId(type = IdType.ASSIGN_ID)
-    private Long id;
+    private String id;
 
     /** 租户套餐编号 */
-    private Long tenantPackageId;
+    private String tenantPackageId;
 
     /** 菜单编号 */
-    private Long menuId;
+    private String menuId;
 }

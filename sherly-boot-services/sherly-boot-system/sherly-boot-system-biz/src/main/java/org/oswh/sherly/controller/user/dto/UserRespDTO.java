@@ -14,7 +14,7 @@ import java.util.List;
 public class UserRespDTO {
     /** 用户编号 */
     @Schema(description = "用户编号")
-    private Long userId;
+    private String userId;
 
     /** 昵称 */
     @Schema(description = "昵称")
@@ -38,9 +38,9 @@ public class UserRespDTO {
 
     /** 部门编号 */
     @Schema(description = "部门编号")
-    private Long departmentId;
+    private String departmentId;
 
     /** 角色ids */
     @Schema(description = "角色ids")
-    private List<Long> roleIds;
+    private List<String> roleIds;
 }

@@ -32,7 +32,7 @@ public class NoticeManager {
      * @param noticeText
      * @param userIds
      */
-    public void saveList(NoticeTypeEnum noticeType, String noticeTitle, String noticeText, List<Long> userIds) {
+    public void saveList(NoticeTypeEnum noticeType, String noticeTitle, String noticeText, List<String> userIds) {
         List<NoticeDO> list = userIds.stream().map(userId -> {
             NoticeDO noticeDO = new NoticeDO();
             noticeDO.setNoticeType(noticeType);
@@ -59,7 +59,7 @@ public class NoticeManager {
      * @param dto
      */
     public void clearList(NoticeClearListReqDTO dto) {
-        List<Long> noticeIds = dto.getNoticeIds();
+        List<String> noticeIds = dto.getNoticeIds();
         noticeMapper.clearList(noticeIds);
     }
 
@@ -75,7 +75,7 @@ public class NoticeManager {
      * @param dto
      */
     public void resetList(NoticeResetListReqDTO dto) {
-        List<Long> noticeIds = dto.getNoticeIds();
+        List<String> noticeIds = dto.getNoticeIds();
         noticeMapper.resetList(noticeIds);
     }
 }

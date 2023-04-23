@@ -11,5 +11,5 @@ import lombok.Data;
 public class RoleSelectReqDTO {
     /** 角色编号 */
     @Schema(description = "角色编号")
-    private Long roleId;
+    private String roleId;
 }

@@ -25,13 +25,13 @@ public abstract class BaseModel {
 
     /** 创建人编号 */
     @TableField(fill = FieldFill.INSERT)
-    private Long createUserId;
+    private String createUserId;
 
     /** 更新人编号 */
     @TableField(fill = FieldFill.INSERT_UPDATE)
-    private Long updateUserId;
+    private String updateUserId;
 
-    /** 逻辑删除[const] */
+    /** 逻辑删除 */
     @TableField("is_deleted")
     @TableLogic
     private Integer deleted;

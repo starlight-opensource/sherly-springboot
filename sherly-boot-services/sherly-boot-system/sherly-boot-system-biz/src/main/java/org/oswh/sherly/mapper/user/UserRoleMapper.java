@@ -19,7 +19,7 @@ public interface UserRoleMapper extends SherlyMapper<UserRoleDO> {
      * @param roleId
      * @return
      */
-    default Long countByRoleId(Long roleId) {
+    default Long countByRoleId(String roleId) {
         return selectCount(UserRoleDO::getRoleId, roleId);
     }
 
@@ -27,7 +27,7 @@ public interface UserRoleMapper extends SherlyMapper<UserRoleDO> {
      * 根据用户id删除用户角色数据
      * @param roleId
      */
-    default void removeUserRoleByRoleId(Long roleId) {
+    default void removeUserRoleByRoleId(String roleId) {
         delete(UserRoleDO::getRoleId, roleId);
     }
 
@@ -36,7 +36,7 @@ public interface UserRoleMapper extends SherlyMapper<UserRoleDO> {
      * @param userId
      * @return
      */
-    default List<UserRoleDO> listByUserId(Long userId) {
+    default List<UserRoleDO> listByUserId(String userId) {
         return selectList(UserRoleDO::getUserId, userId);
     }
 
@@ -45,9 +45,9 @@ public interface UserRoleMapper extends SherlyMapper<UserRoleDO> {
      * @param userId
      * @param roleIds
      */
-    default void saveUserRole(Long userId, List<Long> roleIds) {
+    default void saveUserRole(String userId, List<String> roleIds) {
         List<UserRoleDO> list = new ArrayList<>();
-        for (Long roleId : roleIds) {
+        for (String roleId : roleIds) {
             UserRoleDO userRoleDO = new UserRoleDO();
             userRoleDO.setUserId(userId);
             userRoleDO.setRoleId(roleId);
@@ -60,7 +60,7 @@ public interface UserRoleMapper extends SherlyMapper<UserRoleDO> {
      * 根据用户id删除用户角色数据
      * @param userId
      */
-    default void removeUserRoleByUserId(Long userId) {
+    default void removeUserRoleByUserId(String userId) {
         delete(UserRoleDO::getUserId, userId);
     }
 
@@ -69,7 +69,7 @@ public interface UserRoleMapper extends SherlyMapper<UserRoleDO> {
      * @param roleIds
      * @return
      */
-    default List<UserRoleDO> listByRoleIds(List<Long> roleIds) {
+    default List<UserRoleDO> listByRoleIds(List<String> roleIds) {
         return selectList(UserRoleDO::getRoleId, roleIds);
     }
 }

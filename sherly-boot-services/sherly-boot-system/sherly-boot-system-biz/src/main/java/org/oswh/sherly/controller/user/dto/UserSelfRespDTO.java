@@ -15,7 +15,7 @@ import java.util.List;
 public class UserSelfRespDTO {
     /** 用户编号 */
     @Schema(description = "用户编号")
-    private Long userId;
+    private String userId;
 
     /** 昵称 */
     @Schema(description = "昵称")
@@ -55,7 +55,7 @@ public class UserSelfRespDTO {
 
     /** 角色ids */
     @Schema(description = "角色ids")
-    private List<Long> roleIds;
+    private List<String> roleIds;
 
     /** 角色名称列表 */
     @Schema(description = "角色名称列表")

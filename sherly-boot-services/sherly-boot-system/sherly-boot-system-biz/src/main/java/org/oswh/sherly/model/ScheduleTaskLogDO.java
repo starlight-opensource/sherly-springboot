@@ -17,10 +17,10 @@ import java.util.Date;
 public class ScheduleTaskLogDO {
     /** 定时任务日志编号 */
     @TableId(type = IdType.ASSIGN_ID)
-    private Long scheduleTaskLogId;
+    private String scheduleTaskLogId;
 
     /** 定时任务编号 */
-    private Long scheduleTaskId;
+    private String scheduleTaskId;
 
     /** 定时任务名称 */
     private String scheduleTaskName;

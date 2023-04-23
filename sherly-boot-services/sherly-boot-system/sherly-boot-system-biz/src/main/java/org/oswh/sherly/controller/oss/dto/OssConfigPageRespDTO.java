@@ -13,7 +13,7 @@ import java.util.Date;
 public class OssConfigPageRespDTO {
     /** 配置编号 */
     @Schema(description = "配置编号")
-    private Long configId;
+    private String configId;
 
     /** 配置名称 */
     @Schema(description = "配置名称")

@@ -13,5 +13,5 @@ import java.util.List;
 public class NoticeResetListReqDTO {
     /** 消息编号列表 */
     @Schema(description = "消息编号列表")
-    private List<Long> noticeIds;
+    private List<String> noticeIds;
 }

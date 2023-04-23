@@ -14,7 +14,7 @@ import java.util.List;
 public class UserSelectReqDTO {
     /** 用户ids */
     @Schema(description = "用户ids")
-    private List<Long> userIds;
+    private List<String> userIds;
 
     /** 昵称 */
     @Schema(description = "昵称")
@@ -34,11 +34,11 @@ public class UserSelectReqDTO {
 
     /** 部门ids */
     @Schema(description = "部门ids")
-    private List<Long> departmentIds;
+    private List<String> departmentIds;
 
     /** 角色ids */
     @Schema(description = "角色ids")
-    private List<Long> roleIds;
+    private List<String> roleIds;
 
     /** 可用性 */
     @Schema(description = "可用性")

@@ -20,7 +20,7 @@ public class TenantDO extends BaseModel {
 
     /** 租户编号 */
     @TableId(type = IdType.ASSIGN_ID)
-    private Long tenantId;
+    private String tenantId;
 
     /** 租户代码 */
     private String tenantCode;

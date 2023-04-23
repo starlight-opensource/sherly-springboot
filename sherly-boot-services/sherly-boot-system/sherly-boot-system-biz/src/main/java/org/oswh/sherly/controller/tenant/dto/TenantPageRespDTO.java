@@ -13,7 +13,7 @@ import java.util.Date;
 public class TenantPageRespDTO {
     /** 租户编号 */
     @Schema(description = "租户编号")
-    private Long tenantId;
+    private String tenantId;
 
     /** 租户代码 */
     @Schema(description = "租户代码")

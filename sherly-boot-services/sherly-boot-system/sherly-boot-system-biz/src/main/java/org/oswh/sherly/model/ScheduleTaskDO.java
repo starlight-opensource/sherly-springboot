@@ -19,7 +19,7 @@ public class ScheduleTaskDO extends BaseModel {
 
     /** 定时任务编号 */
     @TableId(type = IdType.ASSIGN_ID)
-    private Long scheduleTaskId;
+    private String scheduleTaskId;
 
     /** 定时任务名称 */
     private String scheduleTaskName;

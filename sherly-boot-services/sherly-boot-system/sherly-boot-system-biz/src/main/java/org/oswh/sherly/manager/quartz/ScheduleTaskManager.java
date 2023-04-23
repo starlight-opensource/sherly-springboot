@@ -73,7 +73,7 @@ public class ScheduleTaskManager {
      * @param scheduleTaskId
      */
     @SneakyThrows
-    public void runOnce(Long scheduleTaskId) {
+    public void runOnce(String scheduleTaskId) {
         scheduler.triggerJob(getJobKey(scheduleTaskId));
     }
 
@@ -82,7 +82,7 @@ public class ScheduleTaskManager {
      * @param scheduleTaskId
      */
     @SneakyThrows
-    public void removeOne(Long scheduleTaskId) {
+    public void removeOne(String scheduleTaskId) {
         scheduleTaskMapper.deleteById(scheduleTaskId);
         scheduler.deleteJob(getJobKey(scheduleTaskId));
     }
@@ -106,7 +106,7 @@ public class ScheduleTaskManager {
      * @param usable
      */
     @SneakyThrows
-    public void enableOne(Long scheduleTaskId, UsableEnum usable) {
+    public void enableOne(String scheduleTaskId, UsableEnum usable) {
         scheduleTaskMapper.enableOne(scheduleTaskId, usable);
         if (usable == ENABLE) {
             scheduler.resumeJob(getJobKey(scheduleTaskId));

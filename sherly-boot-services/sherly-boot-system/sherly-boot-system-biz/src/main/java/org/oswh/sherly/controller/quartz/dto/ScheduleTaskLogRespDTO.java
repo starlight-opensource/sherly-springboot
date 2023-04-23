@@ -14,7 +14,7 @@ import java.util.Date;
 public class ScheduleTaskLogRespDTO {
     /** 定时任务日志编号 */
     @Schema(description = "定时任务日志编号")
-    private Long scheduleTaskLogId;
+    private String scheduleTaskLogId;
 
     /** 定时任务编号 */
     @Schema(description = "定时任务编号")

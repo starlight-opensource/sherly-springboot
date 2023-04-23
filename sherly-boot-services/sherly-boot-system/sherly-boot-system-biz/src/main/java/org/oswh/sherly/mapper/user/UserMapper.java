@@ -9,7 +9,6 @@ import org.oswh.sherly.controller.user.dto.UserPageReqDTO;
 import org.oswh.sherly.controller.user.dto.UserSelectReqDTO;
 import org.oswh.sherly.controller.user.dto.UserSelectRespDTO;
 import org.oswh.sherly.model.UserDO;
-import org.oswh.sherly.model.UserRoleDO;
 import org.springframework.stereotype.Repository;
 
 import java.util.Date;
@@ -46,7 +45,7 @@ public interface UserMapper extends SherlyMapper<UserDO> {
      * @param userId
      * @param usable
      */
-    default void usable(Long userId, UsableEnum usable) {
+    default void usable(String userId, UsableEnum usable) {
         update(new LambdaUpdateWrapper<UserDO>()
                 .set(UserDO::getUsable, usable)
                 .eq(UserDO::getUserId, userId));
@@ -86,12 +85,10 @@ public interface UserMapper extends SherlyMapper<UserDO> {
                 .orderByDesc(UserDO::getUserId));
     }
 
-    default void updateLoginMsg(Long userId, String ip) {
+    default void updateLoginMsg(String userId, String ip) {
         update(new LambdaUpdateWrapper<UserDO>()
                 .set(UserDO::getLastLoginIp, ip)
                 .set(UserDO::getLastLoginTime, new Date())
                 .eq(UserDO::getUserId, userId));
     }
-
-    List<UserRoleDO> listByRoleIds(List<Long> roleIds);
 }

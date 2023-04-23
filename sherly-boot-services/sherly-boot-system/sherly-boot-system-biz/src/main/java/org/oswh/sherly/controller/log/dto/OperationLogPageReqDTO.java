@@ -24,7 +24,7 @@ public class OperationLogPageReqDTO extends PageQuery {
 
     /** 用户ids */
     @Schema(description = "用户ids")
-    private List<Long> userIds;
+    private List<String> userIds;
 
     /** 姓名 */
     @Schema(description = "姓名")

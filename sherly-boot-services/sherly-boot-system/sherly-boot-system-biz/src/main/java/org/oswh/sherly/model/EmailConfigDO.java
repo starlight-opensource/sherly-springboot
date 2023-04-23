@@ -18,7 +18,7 @@ import org.oswh.sherly.common.model.BaseModel;
 public class EmailConfigDO extends BaseModel {
     /** 编号 */
     @TableId(type = IdType.ASSIGN_ID)
-    private Long id;
+    private String id;
 
     /** 邮件服务器SMTP地址 */
     private String host;

@@ -14,7 +14,7 @@ import java.util.Date;
 public class EmailConfigRespDTO {
     /** 编号 */
     @Schema(description = "编号")
-    private Long id;
+    private String id;
 
     /** 邮件服务器SMTP地址 */
     @Schema(description = "邮件服务器SMTP地址")

@@ -17,7 +17,7 @@ import org.oswh.sherly.common.model.BaseModel;
 public class DepartmentDO extends BaseModel {
     /** 部门编号 */
     @TableId(type = IdType.ASSIGN_ID)
-    private Long departmentId;
+    private String departmentId;
 
     /** 部门名称 */
     private String departmentName;
@@ -26,7 +26,7 @@ public class DepartmentDO extends BaseModel {
     private String description;
 
     /** 父部门编号 */
-    private Long parentId;
+    private String parentId;
 
     /** 排序 */
     private Integer sort;

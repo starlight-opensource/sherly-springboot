@@ -63,7 +63,7 @@ public class TenantPackageService {
      * @param tenantPackageId
      */
     @Transactional(rollbackFor = Exception.class)
-    public void removeOne(Long tenantPackageId) {
+    public void removeOne(String tenantPackageId) {
         tenantPackageMenuMapper.removeMenuById(tenantPackageId);
         tenantPackageMapper.deleteById(tenantPackageId);
     }
@@ -120,7 +120,7 @@ public class TenantPackageService {
         TenantPackageRespDTO tenantPackageRespDTO = new TenantPackageRespDTO();
         BeanUtils.copyProperties(tenantPackageDO, tenantPackageRespDTO);
         List<TenantPackageMenuDO> tenantPackageMenuDOs = tenantPackageMenuMapper.listByTenantPackageId(tenantPackageId);
-        List<Long> menuIds = tenantPackageMenuDOs.stream().map(TenantPackageMenuDO::getMenuId).collect(Collectors.toList());
+        List<String> menuIds = tenantPackageMenuDOs.stream().map(TenantPackageMenuDO::getMenuId).collect(Collectors.toList());
         tenantPackageRespDTO.setMenuIds(menuIds);
         return tenantPackageRespDTO;
     }

@@ -17,7 +17,7 @@ import org.oswh.sherly.common.model.BaseModel;
 public class OssFileDO extends BaseModel {
     /** 文件编号 */
     @TableId(type = IdType.ASSIGN_ID)
-    private Long fileId;
+    private String fileId;
 
     /** 文件名称 */
     private String fileName;

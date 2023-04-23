@@ -61,7 +61,7 @@ public class GenericService {
      * @return
      */
     public BasicInfoRespDTO getBasicData() {
-        Long userId = SecurityUtil.getUserId();
+        String userId = SecurityUtil.getUserId();
         TenantDO tenantDO = tenantMapper.getByTenantCode(SecurityUtil.getTenantCode());
 
         // 用户信息收集
@@ -74,7 +74,7 @@ public class GenericService {
 
         // 角色信息收集
         List<UserRoleDO> userRoleDOs = UserRoleMapper.listByUserId(userId);
-        List<Long> roleIds = userRoleDOs.stream().map(UserRoleDO::getRoleId).collect(Collectors.toList());
+        List<String> roleIds = userRoleDOs.stream().map(UserRoleDO::getRoleId).collect(Collectors.toList());
         List<RoleDO> roleDOs = roleMapper.selectBatchIds(roleIds);
         List<BasicRoleInfoRespDTO> roleRespDTOList = roleDOs.stream().map(e -> {
             BasicRoleInfoRespDTO basicRoleInfoRespDTO = new BasicRoleInfoRespDTO();
@@ -84,7 +84,7 @@ public class GenericService {
 
         // 菜单信息收集
         List<RoleMenuDO> roleMenuDOs = roleMenuMapper.listByRoleIds(roleIds);
-        List<Long> menuIds = roleMenuDOs.stream().map(RoleMenuDO::getMenuId).collect(Collectors.toList());
+        List<String> menuIds = roleMenuDOs.stream().map(RoleMenuDO::getMenuId).collect(Collectors.toList());
         if (CollectionUtils.isEmpty(menuIds)) {
             // 组装结果
             BasicInfoRespDTO basicInfoRespDTO = new BasicInfoRespDTO();

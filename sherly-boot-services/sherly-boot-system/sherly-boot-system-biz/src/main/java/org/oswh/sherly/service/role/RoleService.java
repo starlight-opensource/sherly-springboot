@@ -49,12 +49,12 @@ public class RoleService {
      * @param roleId
      * @return
      */
-    public RoleRespDTO getOne(Long roleId) {
+    public RoleRespDTO getOne(String roleId) {
         RoleDO roleDO = roleMapper.selectById(roleId);
 
         // 查询菜单
         List<RoleMenuDO> roleMenuDOs = roleMenuMapper.listByRoleId(roleId);
-        List<Long> menuIds = roleMenuDOs.stream().map(RoleMenuDO::getMenuId).collect(Collectors.toList());
+        List<String> menuIds = roleMenuDOs.stream().map(RoleMenuDO::getMenuId).collect(Collectors.toList());
 
         // 组装vo
         RoleRespDTO vo = new RoleRespDTO();
@@ -111,7 +111,7 @@ public class RoleService {
      * @param roleId
      */
     @Transactional(rollbackFor = Exception.class)
-    public void removeOne(Long roleId) {
+    public void removeOne(String roleId) {
         if (Objects.equals(roleId, 1L)) {
             throw new BizException(DELETE_ROLE_ERROR);
         }

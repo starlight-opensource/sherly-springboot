@@ -20,7 +20,7 @@ import org.oswh.sherly.common.model.BaseModel;
 public class OssConfigDO extends BaseModel {
     /** 配置编号 */
     @TableId(type = IdType.ASSIGN_ID)
-    private Long configId;
+    private String configId;
 
     /** 配置名称 */
     private String configName;

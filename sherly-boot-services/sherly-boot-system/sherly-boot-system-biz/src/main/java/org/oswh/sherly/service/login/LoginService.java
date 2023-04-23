@@ -303,9 +303,9 @@ public class LoginService {
         }
 
         List<UserRoleDO> userRoleDOs = userRoleMapper.listByUserId(userDO.getUserId());
-        List<Long> roleIds = userRoleDOs.stream().map(UserRoleDO::getRoleId).collect(Collectors.toList());
+        List<String> roleIds = userRoleDOs.stream().map(UserRoleDO::getRoleId).collect(Collectors.toList());
         List<RoleMenuDO> roleMenuDOs = roleMenuMapper.listByRoleIds(roleIds);
-        List<Long> menuIds = roleMenuDOs.stream().map(RoleMenuDO::getMenuId).distinct().collect(Collectors.toList());
+        List<String> menuIds = roleMenuDOs.stream().map(RoleMenuDO::getMenuId).distinct().collect(Collectors.toList());
 
         List<String> permissions = Collections.emptyList();
         if (!CollectionUtils.isEmpty(menuIds)) {

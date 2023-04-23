@@ -15,7 +15,7 @@ public class TenantUpdateReqDTO {
     /** 租户编号 */
     @Schema(description = "租户编号")
     @NotNull
-    private Long tenantId;
+    private String tenantId;
 
     /** 过期时间 */
     @Schema(description = "过期时间")

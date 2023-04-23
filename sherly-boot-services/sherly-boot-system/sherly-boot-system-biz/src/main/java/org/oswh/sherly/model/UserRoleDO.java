@@ -18,11 +18,11 @@ import org.oswh.sherly.common.model.BaseModel;
 public class UserRoleDO extends BaseModel {
     /** 编号 */
     @TableId(type = IdType.ASSIGN_ID)
-    private Long id;
+    private String id;
 
     /** 用户编号 */
-    private Long userId;
+    private String userId;
 
     /** 角色编号 */
-    private Long roleId;
+    private String roleId;
 }

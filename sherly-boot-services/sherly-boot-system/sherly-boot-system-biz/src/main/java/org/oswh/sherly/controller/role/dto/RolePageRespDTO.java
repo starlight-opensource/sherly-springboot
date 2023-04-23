@@ -13,7 +13,7 @@ import java.util.Date;
 public class RolePageRespDTO {
     /** 角色编号 */
     @Schema(description = "角色编号")
-    private Long roleId;
+    private String roleId;
 
     /** 角色名称 */
     @Schema(description = "角色名称")
