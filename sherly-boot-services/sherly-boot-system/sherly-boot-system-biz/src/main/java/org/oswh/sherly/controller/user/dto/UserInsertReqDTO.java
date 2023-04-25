@@ -32,7 +32,7 @@ public class UserInsertReqDTO {
 
     /** 部门编号 */
     @Schema(description = "部门编号")
-    private Long departmentId;
+    private String departmentId;
 
     /** 角色ids */
     @Schema(description = "角色ids")
