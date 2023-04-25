@@ -1,4 +1,4 @@
-package org.oswh.sherly.common.util;
+package org.oswh.sherly.util;
 
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -70,7 +70,7 @@ public class SqlGenerator {
                     sb.append("BIGINT UNSIGNED NOT NULL");
                     break;
                 case "java.lang.String":
-                    sb.append("VARCHAR(255) NOT NULL");
+                    sb.append("VARCHAR(255) NOT NULL DEFAULT \'\'");
                     break;
                 case "java.util.Date":
                     sb.append("DATETIME NOT NULL");
@@ -96,7 +96,7 @@ public class SqlGenerator {
 
 
     public static void main(String[] args) {
-        TableInfo tableInfo = getTableInfo("org.oswh.sherly.admin.menu.model.MenuDO");
+        TableInfo tableInfo = getTableInfo("org.oswh.sherly.model.MenuDO");
         String sql = generateCreateTableSql(tableInfo);
         System.out.println(sql);
     }
