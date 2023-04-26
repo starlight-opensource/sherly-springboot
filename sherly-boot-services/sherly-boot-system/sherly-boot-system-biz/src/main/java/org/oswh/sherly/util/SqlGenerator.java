@@ -1,7 +1,9 @@
 package org.oswh.sherly.util;
 
 import cn.hutool.core.util.StrUtil;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -17,7 +19,8 @@ import java.util.List;
 class Property {
     private String name;
     private String type;
-    private boolean isId;
+    private boolean isPK;
+    private boolean isLogic;
 }
 
 @NoArgsConstructor
@@ -42,20 +45,31 @@ public class SqlGenerator {
         return null;
     }
 
+    private static String getFieldName(Field field) {
+        TableField annotation = field.getAnnotation(TableField.class);
+        String name = field.getName();
+        if (annotation !=null && StrUtil.isNotBlank(annotation.value())) {
+            name = annotation.value();
+        }
+        return name;
+    }
+
     private static List<Property> getPropertyList(Class<?> clazz) {
         List<Property> propertyList = new ArrayList<>();
         while (clazz != null) {
             Field[] fields = clazz.getDeclaredFields();
             for (Field field : fields) {
-                boolean isId = field.isAnnotationPresent(TableId.class);
-                propertyList.add(new Property(field.getName(), field.getType().getName(), isId));
+                boolean isPK = field.isAnnotationPresent(TableId.class);
+                boolean isLogic= field.isAnnotationPresent(TableLogic.class);
+                String name = getFieldName(field);
+                propertyList.add(new Property(name, field.getType().getName(), isPK, isLogic));
             }
             clazz = clazz.getSuperclass(); // 获取父类
         }
         return propertyList;
     }
 
-     public static String generateCreateTableSql(TableInfo tableInfo) {
+    public static String generateCreateTableSql(TableInfo tableInfo) {
         StringBuilder sb = new StringBuilder();
         sb.append("CREATE TABLE IF NOT EXISTS ").append(tableInfo.getTableName()).append(" (").append(System.lineSeparator());
         List<Property> propertyList = tableInfo.getPropertyList();
@@ -64,7 +78,11 @@ public class SqlGenerator {
             sb.append("\t").append(StrUtil.toUnderlineCase(property.getName())).append(" ");
             switch (property.getType()) {
                 case "java.lang.Integer":
-                    sb.append("INT UNSIGNED NOT NULL");
+                    if (property.isLogic()) {
+                        sb.append("TINYINT(1) NOT NULL DEFAULT 0");
+                    } else {
+                        sb.append("INT UNSIGNED NOT NULL");
+                    }
                     break;
                 case "java.lang.Long":
                     sb.append("BIGINT UNSIGNED NOT NULL");
@@ -83,7 +101,7 @@ public class SqlGenerator {
                     }
                     break;
             }
-            if (property.isId()) {
+            if (property.isPK()) {
                 sb.append(" PRIMARY KEY");
             }
             if (i != propertyList.size() - 1) {
