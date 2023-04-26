@@ -6,10 +6,10 @@ import com.alibaba.excel.write.style.column.LongestMatchColumnWidthStyleStrategy
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import lombok.SneakyThrows;
 import org.oswh.sherly.common.enums.UsableEnum;
-import org.oswh.sherly.common.exception.BizException;
 import org.oswh.sherly.common.model.PageResult;
-import org.oswh.sherly.common.security.util.SecurityUtil;
-import org.oswh.sherly.common.util.GlobalPropertiesUtil;
+import org.oswh.sherly.common.modules.exception.BizException;
+import org.oswh.sherly.common.modules.projectconfig.util.GlobalPropertiesUtil;
+import org.oswh.sherly.common.modules.security.util.SecurityUtil;
 import org.oswh.sherly.controller.user.dto.*;
 import org.oswh.sherly.controller.user.eo.UserEO;
 import org.oswh.sherly.mapper.department.DepartmentMapper;
@@ -33,7 +33,7 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 import static org.oswh.sherly.common.enums.UsableEnum.ENABLE;
-import static org.oswh.sherly.common.exception.enums.AdminErrorEnum.*;
+import static org.oswh.sherly.common.modules.exception.enums.AdminErrorEnum.*;
 import static org.oswh.sherly.controller.user.enums.GenderEnum.MALE;
 
 /**

@@ -7,11 +7,11 @@ import com.alibaba.excel.write.style.column.LongestMatchColumnWidthStyleStrategy
 import lombok.SneakyThrows;
 import org.oswh.sherly.common.constants.SqlParam;
 import org.oswh.sherly.common.constants.SqlStatement;
-import org.oswh.sherly.common.exception.BizException;
 import org.oswh.sherly.common.model.PageResult;
-import org.oswh.sherly.common.security.util.SecurityUtil;
-import org.oswh.sherly.common.util.ExecSqlUtil;
-import org.oswh.sherly.common.util.GlobalPropertiesUtil;
+import org.oswh.sherly.common.modules.exception.BizException;
+import org.oswh.sherly.common.modules.projectconfig.util.GlobalPropertiesUtil;
+import org.oswh.sherly.common.modules.security.util.SecurityUtil;
+import org.oswh.sherly.common.modules.sqlexecutor.util.ExecSqlUtil;
 import org.oswh.sherly.controller.tenant.dto.*;
 import org.oswh.sherly.controller.tenant.eo.TenantEO;
 import org.oswh.sherly.mapper.department.DepartmentMapper;
@@ -34,10 +34,10 @@ import java.net.URLEncoder;
 import java.util.*;
 import java.util.stream.Collectors;
 
-import static org.oswh.sherly.common.contants.CommonConstants.ROOT_PARENT_ID;
+import static org.oswh.sherly.common.constants.CommonConstants.ROOT_PARENT_ID;
 import static org.oswh.sherly.common.enums.UsableEnum.ENABLE;
-import static org.oswh.sherly.common.exception.enums.AdminErrorEnum.DELETE_TENANT_ERROR;
-import static org.oswh.sherly.common.exception.enums.AdminErrorEnum.TENANT_REPEAT;
+import static org.oswh.sherly.common.modules.exception.enums.AdminErrorEnum.DELETE_TENANT_ERROR;
+import static org.oswh.sherly.common.modules.exception.enums.AdminErrorEnum.TENANT_REPEAT;
 import static org.oswh.sherly.controller.user.enums.GenderEnum.MALE;
 
 

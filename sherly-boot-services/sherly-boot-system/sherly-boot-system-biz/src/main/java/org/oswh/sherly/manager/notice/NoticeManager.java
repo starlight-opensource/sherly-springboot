@@ -1,7 +1,7 @@
 package org.oswh.sherly.manager.notice;
 
 import org.oswh.sherly.common.model.PageResult;
-import org.oswh.sherly.common.security.util.SecurityUtil;
+import org.oswh.sherly.common.modules.security.util.SecurityUtil;
 import org.oswh.sherly.controller.notice.dto.NoticeClearListReqDTO;
 import org.oswh.sherly.controller.notice.dto.NoticePageReqDTO;
 import org.oswh.sherly.controller.notice.dto.NoticePageRespDTO;

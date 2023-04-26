@@ -4,24 +4,24 @@ import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.StrUtil;
 import lombok.SneakyThrows;
-import org.oswh.sherly.common.exception.BizException;
 import org.oswh.sherly.common.model.PageResult;
-import org.oswh.sherly.common.security.util.SecurityUtil;
-import org.oswh.sherly.common.util.GlobalPropertiesUtil;
+import org.oswh.sherly.common.modules.exception.BizException;
+import org.oswh.sherly.common.modules.oss.client.OssClient;
+import org.oswh.sherly.common.modules.oss.client.OssClientFactory;
+import org.oswh.sherly.common.modules.projectconfig.util.GlobalPropertiesUtil;
+import org.oswh.sherly.common.modules.security.util.SecurityUtil;
 import org.oswh.sherly.controller.oss.dto.OssFilePageReqDTO;
 import org.oswh.sherly.controller.oss.dto.OssFilePageRespDTO;
 import org.oswh.sherly.mapper.oss.OssConfigMapper;
 import org.oswh.sherly.mapper.oss.OssFileMapper;
 import org.oswh.sherly.model.OssConfigDO;
 import org.oswh.sherly.model.OssFileDO;
-import org.oswh.sherly.other.oss.client.OssClient;
-import org.oswh.sherly.other.oss.client.OssClientFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
 
-import static org.oswh.sherly.common.exception.enums.AdminErrorEnum.NO_OSS_CONFIG;
+import static org.oswh.sherly.common.modules.exception.enums.AdminErrorEnum.NO_OSS_CONFIG;
 
 /**
  * @author 谷子毅

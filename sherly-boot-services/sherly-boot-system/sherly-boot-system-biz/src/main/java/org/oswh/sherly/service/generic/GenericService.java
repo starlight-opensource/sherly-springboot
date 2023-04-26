@@ -1,6 +1,6 @@
 package org.oswh.sherly.service.generic;
 
-import org.oswh.sherly.common.security.util.SecurityUtil;
+import org.oswh.sherly.common.modules.security.util.SecurityUtil;
 import org.oswh.sherly.controller.generic.dto.BasicInfoRespDTO;
 import org.oswh.sherly.controller.generic.dto.BasicMenuInfoRespDTO;
 import org.oswh.sherly.controller.generic.dto.BasicRoleInfoRespDTO;
@@ -24,7 +24,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-import static org.oswh.sherly.common.contants.CommonConstants.ROOT_PARENT_ID;
+import static org.oswh.sherly.common.constants.CommonConstants.ROOT_PARENT_ID;
 import static org.oswh.sherly.controller.menu.enums.MenuTypeEnum.BUTTON;
 import static org.oswh.sherly.controller.menu.enums.MenuTypeEnum.DIR;
 

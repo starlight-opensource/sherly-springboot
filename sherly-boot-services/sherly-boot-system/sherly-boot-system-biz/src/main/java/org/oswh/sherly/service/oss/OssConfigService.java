@@ -2,12 +2,12 @@ package org.oswh.sherly.service.oss;
 
 import cn.hutool.json.JSONUtil;
 import org.oswh.sherly.common.model.PageResult;
-import org.oswh.sherly.common.security.util.SecurityUtil;
+import org.oswh.sherly.common.modules.oss.client.OssClientConfig;
+import org.oswh.sherly.common.modules.oss.client.OssClientFactory;
+import org.oswh.sherly.common.modules.security.util.SecurityUtil;
 import org.oswh.sherly.controller.oss.dto.*;
 import org.oswh.sherly.mapper.oss.OssConfigMapper;
-import org.oswh.sherly.model.OssClientConfig;
 import org.oswh.sherly.model.OssConfigDO;
-import org.oswh.sherly.other.oss.client.OssClientFactory;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 

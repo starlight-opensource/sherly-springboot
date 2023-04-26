@@ -1,8 +1,8 @@
 package org.oswh.sherly.mapper.role;
 
 import org.oswh.sherly.common.model.PageResult;
-import org.oswh.sherly.common.mybatisplus.mapper.SherlyMapper;
-import org.oswh.sherly.common.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
+import org.oswh.sherly.common.modules.mybatisplus.mapper.SherlyMapper;
+import org.oswh.sherly.common.modules.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
 import org.oswh.sherly.controller.role.dto.RolePageReqDTO;
 import org.oswh.sherly.controller.role.dto.RolePageRespDTO;
 import org.oswh.sherly.controller.role.dto.RoleSelectReqDTO;

@@ -2,9 +2,9 @@ package org.oswh.sherly.service.user;
 
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import org.oswh.sherly.common.exception.BizException;
 import org.oswh.sherly.common.model.PageResult;
-import org.oswh.sherly.common.security.util.SecurityUtil;
+import org.oswh.sherly.common.modules.exception.BizException;
+import org.oswh.sherly.common.modules.security.util.SecurityUtil;
 import org.oswh.sherly.controller.log.dto.OperationLogPageReqDTO;
 import org.oswh.sherly.controller.log.dto.OperationLogPageRespDTO;
 import org.oswh.sherly.controller.log.dto.OperationLogSelfPageReqDTO;
@@ -30,8 +30,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-import static org.oswh.sherly.common.exception.enums.AdminErrorEnum.USER_PASSWORD_ERROR;
-import static org.oswh.sherly.common.exception.enums.AdminErrorEnum.USER_PASSWORD_REPEAT;
+import static org.oswh.sherly.common.modules.exception.enums.AdminErrorEnum.USER_PASSWORD_ERROR;
+import static org.oswh.sherly.common.modules.exception.enums.AdminErrorEnum.USER_PASSWORD_REPEAT;
 import static org.oswh.sherly.controller.user.enums.GenderEnum.MALE;
 
 /**

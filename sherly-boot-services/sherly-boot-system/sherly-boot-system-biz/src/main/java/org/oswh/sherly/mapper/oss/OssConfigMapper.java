@@ -1,7 +1,7 @@
 package org.oswh.sherly.mapper.oss;
 
 import org.oswh.sherly.common.model.PageResult;
-import org.oswh.sherly.common.mybatisplus.mapper.SherlyMapper;
+import org.oswh.sherly.common.modules.mybatisplus.mapper.SherlyMapper;
 import org.oswh.sherly.controller.oss.dto.OssConfigPageReqDTO;
 import org.oswh.sherly.controller.oss.dto.OssConfigPageRespDTO;
 import org.oswh.sherly.model.OssConfigDO;

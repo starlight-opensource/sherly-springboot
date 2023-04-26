@@ -11,7 +11,7 @@ import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Pointcut;
 import org.aspectj.lang.reflect.MethodSignature;
 import org.oswh.sherly.common.enums.LogTypeEnum;
-import org.oswh.sherly.common.security.util.SecurityUtil;
+import org.oswh.sherly.common.modules.security.util.SecurityUtil;
 import org.oswh.sherly.common.util.IpUtil;
 import org.oswh.sherly.model.OperationLogDO;
 import org.oswh.sherly.other.log.annotation.SherlyLog;

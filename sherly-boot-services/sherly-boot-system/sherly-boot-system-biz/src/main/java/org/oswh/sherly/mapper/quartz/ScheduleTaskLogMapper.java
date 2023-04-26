@@ -1,8 +1,8 @@
 package org.oswh.sherly.mapper.quartz;
 
 import org.oswh.sherly.common.model.PageResult;
-import org.oswh.sherly.common.mybatisplus.mapper.SherlyMapper;
-import org.oswh.sherly.common.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
+import org.oswh.sherly.common.modules.mybatisplus.mapper.SherlyMapper;
+import org.oswh.sherly.common.modules.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
 import org.oswh.sherly.controller.quartz.dto.ScheduleTaskLogPageReqDTO;
 import org.oswh.sherly.controller.quartz.dto.ScheduleTaskLogPageRespDTO;
 import org.oswh.sherly.model.ScheduleTaskLogDO;

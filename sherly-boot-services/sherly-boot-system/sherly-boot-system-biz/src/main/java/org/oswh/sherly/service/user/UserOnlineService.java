@@ -2,7 +2,7 @@ package org.oswh.sherly.service.user;
 
 import lombok.SneakyThrows;
 import org.oswh.sherly.common.constants.RedisKey;
-import org.oswh.sherly.common.security.util.SecurityUtil;
+import org.oswh.sherly.common.modules.security.util.SecurityUtil;
 import org.oswh.sherly.controller.useronline.dto.UserOnlineSelectReqDTO;
 import org.oswh.sherly.controller.useronline.dto.UserOnlineSelectRespDTO;
 import org.oswh.sherly.model.UserOnline;

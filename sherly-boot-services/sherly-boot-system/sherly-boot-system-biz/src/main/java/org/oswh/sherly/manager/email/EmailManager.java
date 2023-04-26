@@ -2,7 +2,7 @@ package org.oswh.sherly.manager.email;
 
 import cn.hutool.extra.mail.Mail;
 import cn.hutool.extra.mail.MailAccount;
-import org.oswh.sherly.common.exception.BizException;
+import org.oswh.sherly.common.modules.exception.BizException;
 import org.oswh.sherly.controller.email.dto.EmailConfigReqDTO;
 import org.oswh.sherly.controller.email.dto.EmailConfigRespDTO;
 import org.oswh.sherly.controller.email.dto.EmailSendReqDTO;
@@ -14,7 +14,7 @@ import org.springframework.stereotype.Service;
 import javax.annotation.Resource;
 
 import static org.oswh.sherly.common.enums.UsableEnum.ENABLE;
-import static org.oswh.sherly.common.exception.enums.AdminErrorEnum.NO_EMAIL_CONFIG;
+import static org.oswh.sherly.common.modules.exception.enums.AdminErrorEnum.NO_EMAIL_CONFIG;
 
 /**
  * @author 谷子毅

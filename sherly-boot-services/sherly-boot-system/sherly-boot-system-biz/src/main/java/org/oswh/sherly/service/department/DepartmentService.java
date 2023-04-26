@@ -1,7 +1,7 @@
 package org.oswh.sherly.service.department;
 
 
-import org.oswh.sherly.common.exception.BizException;
+import org.oswh.sherly.common.modules.exception.BizException;
 import org.oswh.sherly.controller.department.dto.DepartmentInsertReqDTO;
 import org.oswh.sherly.controller.department.dto.DepartmentRespDTO;
 import org.oswh.sherly.controller.department.dto.DepartmentUpdateReqDTO;
@@ -18,8 +18,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-import static org.oswh.sherly.common.contants.CommonConstants.ROOT_PARENT_ID;
-import static org.oswh.sherly.common.exception.enums.AdminErrorEnum.*;
+import static org.oswh.sherly.common.constants.CommonConstants.ROOT_PARENT_ID;
+import static org.oswh.sherly.common.modules.exception.enums.AdminErrorEnum.*;
 
 /**
  * @author 谷子毅

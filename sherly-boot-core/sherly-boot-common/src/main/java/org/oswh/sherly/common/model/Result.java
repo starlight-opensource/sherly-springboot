@@ -1,16 +1,16 @@
 package org.oswh.sherly.common.model;
 
 import lombok.Getter;
-import org.oswh.sherly.common.exception.BizException;
-import org.oswh.sherly.common.exception.IBaseError;
-import org.oswh.sherly.common.util.GlobalPropertiesUtil;
+import org.oswh.sherly.common.modules.exception.BizException;
+import org.oswh.sherly.common.modules.exception.IBaseError;
+import org.oswh.sherly.common.modules.projectconfig.util.GlobalPropertiesUtil;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.oswh.sherly.common.contants.CommonConstants.FALSE;
-import static org.oswh.sherly.common.exception.enums.CommonErrorEnum.SUCCESS;
-import static org.oswh.sherly.common.exception.enums.CommonErrorEnum.UNKNOWN;
+import static org.oswh.sherly.common.constants.CommonConstants.FALSE;
+import static org.oswh.sherly.common.modules.exception.enums.CommonErrorEnum.SUCCESS;
+import static org.oswh.sherly.common.modules.exception.enums.CommonErrorEnum.UNKNOWN;
 
 /**
  * 通用结果返回类

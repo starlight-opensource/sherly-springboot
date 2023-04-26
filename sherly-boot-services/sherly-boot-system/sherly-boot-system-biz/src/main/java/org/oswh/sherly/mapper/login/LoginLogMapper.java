@@ -2,8 +2,8 @@ package org.oswh.sherly.mapper.login;
 
 import org.apache.ibatis.annotations.Delete;
 import org.oswh.sherly.common.model.PageResult;
-import org.oswh.sherly.common.mybatisplus.mapper.SherlyMapper;
-import org.oswh.sherly.common.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
+import org.oswh.sherly.common.modules.mybatisplus.mapper.SherlyMapper;
+import org.oswh.sherly.common.modules.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
 import org.oswh.sherly.controller.log.dto.LoginLogPageReqDTO;
 import org.oswh.sherly.controller.log.dto.LoginLogPageRespDTO;
 import org.oswh.sherly.model.LoginLogDO;

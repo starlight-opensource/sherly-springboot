@@ -2,8 +2,8 @@ package org.oswh.sherly.mapper.notice;
 
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import org.oswh.sherly.common.model.PageResult;
-import org.oswh.sherly.common.mybatisplus.mapper.SherlyMapper;
-import org.oswh.sherly.common.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
+import org.oswh.sherly.common.modules.mybatisplus.mapper.SherlyMapper;
+import org.oswh.sherly.common.modules.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
 import org.oswh.sherly.controller.notice.dto.NoticePageReqDTO;
 import org.oswh.sherly.controller.notice.dto.NoticePageRespDTO;
 import org.oswh.sherly.model.NoticeDO;

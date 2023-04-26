@@ -1,7 +1,7 @@
 package org.oswh.sherly.service.role;
 
-import org.oswh.sherly.common.exception.BizException;
 import org.oswh.sherly.common.model.PageResult;
+import org.oswh.sherly.common.modules.exception.BizException;
 import org.oswh.sherly.controller.role.dto.*;
 import org.oswh.sherly.mapper.role.RoleMapper;
 import org.oswh.sherly.mapper.role.RoleMenuMapper;
@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-import static org.oswh.sherly.common.exception.enums.AdminErrorEnum.*;
+import static org.oswh.sherly.common.modules.exception.enums.AdminErrorEnum.*;
 
 /**
  * @author 谷子毅

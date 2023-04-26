@@ -1,6 +1,6 @@
 package org.oswh.sherly.mapper.department;
 
-import org.oswh.sherly.common.mybatisplus.mapper.SherlyMapper;
+import org.oswh.sherly.common.modules.mybatisplus.mapper.SherlyMapper;
 import org.oswh.sherly.model.DepartmentDO;
 import org.springframework.stereotype.Repository;
 

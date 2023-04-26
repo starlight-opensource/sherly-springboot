@@ -1,6 +1,6 @@
 package org.oswh.sherly.mapper.user;
 
-import org.oswh.sherly.common.mybatisplus.mapper.SherlyMapper;
+import org.oswh.sherly.common.modules.mybatisplus.mapper.SherlyMapper;
 import org.oswh.sherly.model.UserRoleDO;
 import org.springframework.stereotype.Repository;
 

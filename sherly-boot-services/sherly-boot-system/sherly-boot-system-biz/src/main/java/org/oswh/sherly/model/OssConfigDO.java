@@ -9,6 +9,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.oswh.sherly.common.enums.UsableEnum;
 import org.oswh.sherly.common.model.BaseModel;
+import org.oswh.sherly.common.modules.oss.client.OssClientConfig;
 
 /**
  * @author 谷子毅
