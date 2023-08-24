@@ -21,13 +21,6 @@ import java.util.List;
  */
 public interface SherlyMapper<T> extends BaseMapper<T> {
 
-    default <R> PageResult<R> selectPage(PageQuery pageQuery, Class<R> clazz, Wrapper<T> wrapper) {
-        IPage<T> page = SherlyMybatisPlusUtils.getPage(pageQuery);
-        selectPage(page, wrapper);
-        List<R> result = BeanUtils.copyList(page.getRecords(), clazz);
-        return PageResult.build(result, page.getTotal());
-    }
-
     default Page<T> selectPage(PageQuery pageQuery, Wrapper<T> wrapper) {
         Page<T> page = SherlyMybatisPlusUtils.getPage(pageQuery);
         return selectPage(page, wrapper);

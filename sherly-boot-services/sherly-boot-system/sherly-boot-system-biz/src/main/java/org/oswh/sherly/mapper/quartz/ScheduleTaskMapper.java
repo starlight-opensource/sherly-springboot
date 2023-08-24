@@ -1,6 +1,7 @@
 package org.oswh.sherly.mapper.quartz;
 
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.oswh.sherly.common.enums.UsableEnum;
 import org.oswh.sherly.common.model.PageResult;
 import org.oswh.sherly.common.modules.mybatisplus.mapper.SherlyMapper;
@@ -15,8 +16,9 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public interface ScheduleTaskMapper extends SherlyMapper<ScheduleTaskDO> {
-    default PageResult<ScheduleTaskPageRespDTO> listPage(ScheduleTaskPageReqDTO dto) {
-        return selectPage(dto, ScheduleTaskPageRespDTO.class, null);
+
+    default Page<ScheduleTaskDO> listPage(ScheduleTaskPageReqDTO dto) {
+        return selectPage(dto, null);
     }
 
     default void enableOne(String scheduleTaskId, UsableEnum usable) {
