@@ -1,5 +1,6 @@
 package org.oswh.sherly.manager.quartz;
 
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.SneakyThrows;
 import org.oswh.sherly.common.enums.UsableEnum;
 import org.oswh.sherly.common.model.PageResult;
@@ -7,6 +8,7 @@ import org.oswh.sherly.controller.quartz.dto.ScheduleTaskInsertReqDTO;
 import org.oswh.sherly.controller.quartz.dto.ScheduleTaskPageReqDTO;
 import org.oswh.sherly.controller.quartz.dto.ScheduleTaskPageRespDTO;
 import org.oswh.sherly.controller.quartz.dto.ScheduleTaskUpdateReqDTO;
+import org.oswh.sherly.convertor.ScheduleTaskConvertor;
 import org.oswh.sherly.mapper.quartz.ScheduleTaskMapper;
 import org.oswh.sherly.model.ScheduleTaskDO;
 import org.oswh.sherly.other.quartz.util.ScheduleTaskUtil;
@@ -54,7 +56,9 @@ public class ScheduleTaskManager {
      * @return
      */
     public PageResult<ScheduleTaskPageRespDTO> listPage(ScheduleTaskPageReqDTO dto) {
-        return scheduleTaskMapper.listPage(dto);
+        Page<ScheduleTaskDO> page = scheduleTaskMapper.listPage(dto);
+        List<ScheduleTaskPageRespDTO> result = ScheduleTaskConvertor.INSTANCE.convertToPageRespDTO(page.getRecords());
+        return PageResult.build(result,page.getTotal());
     }
 
     /**
