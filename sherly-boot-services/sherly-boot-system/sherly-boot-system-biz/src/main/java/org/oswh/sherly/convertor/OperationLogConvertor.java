@@ -1,0 +1,18 @@
+package org.oswh.sherly.convertor;
+
+import org.mapstruct.Mapper;
+import org.mapstruct.factory.Mappers;
+import org.oswh.sherly.controller.log.dto.OperationLogPageRespDTO;
+import org.oswh.sherly.controller.log.dto.OperationLogRespDTO;
+import org.oswh.sherly.model.OperationLogDO;
+
+@Mapper
+public interface OperationLogConvertor {
+    OperationLogConvertor INSTANCE = Mappers.getMapper(OperationLogConvertor.class);
+
+    OperationLogPageRespDTO convertToPageRespDTO(OperationLogDO operationLog);
+
+    OperationLogRespDTO convertToRespDTO(OperationLogDO operationLog);
+
+
+}
