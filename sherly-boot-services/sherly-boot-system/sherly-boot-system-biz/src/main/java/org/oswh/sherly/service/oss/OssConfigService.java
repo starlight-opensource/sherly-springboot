@@ -6,9 +6,9 @@ import org.oswh.sherly.common.modules.oss.client.OssClientConfig;
 import org.oswh.sherly.common.modules.oss.client.OssClientFactory;
 import org.oswh.sherly.common.modules.security.util.SecurityUtil;
 import org.oswh.sherly.controller.oss.dto.*;
+import org.oswh.sherly.convertor.oss.OssConfigConvertor;
 import org.oswh.sherly.mapper.oss.OssConfigMapper;
 import org.oswh.sherly.model.OssConfigDO;
-import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -52,11 +52,8 @@ public class OssConfigService {
         OssClientConfig config = ossConfigDO.getConfig();
         String configStr = JSONUtil.toJsonStr(config);
         Map<String, Object> map = JSONUtil.toBean(configStr, Map.class);
-
-        OssConfigRespDTO vo = new OssConfigRespDTO();
-        BeanUtils.copyProperties(ossConfigDO, vo);
+        OssConfigRespDTO vo = OssConfigConvertor.INSTANCE.ossConfigDOToOssConfigRespDTO(ossConfigDO);
         vo.setConfig(map);
-
         return vo;
     }
 
@@ -65,10 +62,7 @@ public class OssConfigService {
      * @param dto
      */
     public void saveOne(OssConfigInsertReqDTO dto) {
-        OssConfigDO ossConfigDO = new OssConfigDO();
-        BeanUtils.copyProperties(dto, ossConfigDO);
-        ossConfigDO.setUsable(DISABLE);
-        ossConfigDO.setConfig(parseConfig(dto.getConfig()));
+        OssConfigDO ossConfigDO = OssConfigConvertor.INSTANCE.ossConfigInsertReqDTOToOssConfigDO(dto);
         ossConfigMapper.insert(ossConfigDO);
     }
 
@@ -77,12 +71,8 @@ public class OssConfigService {
      * @param dto
      */
     public void updateOne(OssConfigUpdateReqDTO dto) {
-        OssConfigDO ossConfigDO = new OssConfigDO();
-        BeanUtils.copyProperties(dto, ossConfigDO);
-        ossConfigDO.setConfig(parseConfig(dto.getConfig()));
+        OssConfigDO ossConfigDO = OssConfigConvertor.INSTANCE.ossConfigUpdateReqDTOToOssConfigDO(dto);
         ossConfigMapper.updateById(ossConfigDO);
-
-        // 如果是激活状态那么需要从clients容器中删除该租户的client
         if (ossConfigDO.getUsable() == ENABLE) {
             ossClientFactory.removeOssClient(SecurityUtil.getTenantCode());
         }

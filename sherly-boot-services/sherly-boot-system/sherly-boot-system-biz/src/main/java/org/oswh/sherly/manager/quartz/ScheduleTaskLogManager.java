@@ -4,9 +4,9 @@ import org.oswh.sherly.common.model.PageResult;
 import org.oswh.sherly.controller.quartz.dto.ScheduleTaskLogPageReqDTO;
 import org.oswh.sherly.controller.quartz.dto.ScheduleTaskLogPageRespDTO;
 import org.oswh.sherly.controller.quartz.dto.ScheduleTaskLogRespDTO;
+import org.oswh.sherly.convertor.quartz.ScheduleTaskLogConvertor;
 import org.oswh.sherly.mapper.quartz.ScheduleTaskLogMapper;
 import org.oswh.sherly.model.ScheduleTaskLogDO;
-import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -25,11 +25,8 @@ public class ScheduleTaskLogManager {
         return scheduleTaskLogMapper.listPage(dto);
     }
 
-
     public ScheduleTaskLogRespDTO getOne(Long scheduleTaskLogId) {
         ScheduleTaskLogDO scheduleTaskLogDO = scheduleTaskLogMapper.selectById(scheduleTaskLogId);
-        ScheduleTaskLogRespDTO vo = new ScheduleTaskLogRespDTO();
-        BeanUtils.copyProperties(scheduleTaskLogDO, vo);
-        return vo;
+        return ScheduleTaskLogConvertor.INSTANCE.convertToRespDTO(scheduleTaskLogDO);
     }
 }

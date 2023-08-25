@@ -5,7 +5,6 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import org.oswh.sherly.common.model.PageResult;
 import org.oswh.sherly.common.model.Result;
 import org.oswh.sherly.controller.role.dto.*;
-import org.oswh.sherly.service.role.RoleService;
 import org.springdoc.api.annotations.ParameterObject;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
