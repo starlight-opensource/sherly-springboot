@@ -16,6 +16,7 @@ import org.oswh.sherly.common.util.JwtUtil;
 import org.oswh.sherly.controller.login.dto.LoginReqDTO;
 import org.oswh.sherly.controller.login.dto.LoginRespDTO;
 import org.oswh.sherly.controller.login.dto.LoginTenantRespDTO;
+import org.oswh.sherly.convertor.TenantConvertor;
 import org.oswh.sherly.manager.log.LoginLogManager;
 import org.oswh.sherly.mapper.menu.MenuMapper;
 import org.oswh.sherly.mapper.role.RoleMenuMapper;
@@ -24,7 +25,6 @@ import org.oswh.sherly.mapper.user.AccountUserMapper;
 import org.oswh.sherly.mapper.user.UserMapper;
 import org.oswh.sherly.mapper.user.UserRoleMapper;
 import org.oswh.sherly.model.*;
-import org.springframework.beans.BeanUtils;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -188,11 +188,7 @@ public class LoginService {
             throw new BizException(NO_TENANT);
         }
 
-        return tenantDOs.stream().map(e -> {
-            LoginTenantRespDTO vo = new LoginTenantRespDTO();
-            BeanUtils.copyProperties(e, vo);
-            return vo;
-        }).collect(Collectors.toList());
+        return tenantDOs.stream().map(TenantConvertor.INSTANCE::tenantToLoginTenantRespDTO).collect(Collectors.toList());
 
     }
 
@@ -262,11 +258,7 @@ public class LoginService {
             throw new BizException(NO_TENANT);
         }
 
-        return tenantDOs.stream().map(e -> {
-            LoginTenantRespDTO vo = new LoginTenantRespDTO();
-            BeanUtils.copyProperties(e, vo);
-            return vo;
-        }).collect(Collectors.toList());
+        return tenantDOs.stream().map(TenantConvertor.INSTANCE::tenantToLoginTenantRespDTO).collect(Collectors.toList());
     }
 
     public SecurityModel authenticate(String phone, String password) {
