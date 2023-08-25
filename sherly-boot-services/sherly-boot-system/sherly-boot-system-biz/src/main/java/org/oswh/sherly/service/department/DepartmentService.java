@@ -5,15 +5,14 @@ import org.oswh.sherly.common.modules.exception.BizException;
 import org.oswh.sherly.controller.department.dto.DepartmentInsertReqDTO;
 import org.oswh.sherly.controller.department.dto.DepartmentRespDTO;
 import org.oswh.sherly.controller.department.dto.DepartmentUpdateReqDTO;
+import org.oswh.sherly.convertor.DepartmentConvertor;
 import org.oswh.sherly.mapper.department.DepartmentMapper;
 import org.oswh.sherly.mapper.user.UserMapper;
 import org.oswh.sherly.model.DepartmentDO;
-import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -42,13 +41,7 @@ public class DepartmentService {
         List<DepartmentDO> list = departmentMapper.selectList();
 
         // 对象转换成vo类型
-        List<DepartmentRespDTO> all = list.stream()
-                .sorted(Comparator.comparing(DepartmentDO::getSort))
-                .map(e -> {
-                    DepartmentRespDTO vo = new DepartmentRespDTO();
-                    BeanUtils.copyProperties(e, vo);
-                    return vo;
-                }).collect(Collectors.toList());
+        List<DepartmentRespDTO> all = DepartmentConvertor.INSTANCE.convertToRespDTO(list);
 
         // 拼装子结点并返回
         return all.stream()
@@ -81,8 +74,7 @@ public class DepartmentService {
             throw new BizException(DEPARTMENT_REPEAT);
         }
 
-        DepartmentDO departmentDO = new DepartmentDO();
-        BeanUtils.copyProperties(dto, departmentDO);
+        DepartmentDO departmentDO = DepartmentConvertor.INSTANCE.convertToDO(dto);
         departmentMapper.insert(departmentDO);
 
     }
@@ -103,8 +95,7 @@ public class DepartmentService {
             throw new BizException(DEPARTMENT_REPEAT);
         }
 
-        DepartmentDO departmentDO = new DepartmentDO();
-        BeanUtils.copyProperties(dto, departmentDO);
+        DepartmentDO departmentDO = DepartmentConvertor.INSTANCE.convertToDO(dto);
         departmentMapper.updateById(departmentDO);
     }
 
