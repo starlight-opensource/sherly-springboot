@@ -8,6 +8,7 @@ import org.oswh.sherly.controller.notice.dto.NoticeClearListReqDTO;
 import org.oswh.sherly.controller.notice.dto.NoticePageReqDTO;
 import org.oswh.sherly.controller.notice.dto.NoticePageRespDTO;
 import org.oswh.sherly.controller.notice.dto.NoticeResetListReqDTO;
+import org.oswh.sherly.manager.notice.NoticeManager;
 import org.springdoc.api.annotations.ParameterObject;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;

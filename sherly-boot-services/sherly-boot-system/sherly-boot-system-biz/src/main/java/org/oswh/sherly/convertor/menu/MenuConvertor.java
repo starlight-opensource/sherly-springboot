@@ -15,9 +15,10 @@ public interface MenuConvertor {
     MenuConvertor INSTANCE = Mappers.getMapper(MenuConvertor.class);
 
     MenuRespDTO menuDOToMenuRespDTO(MenuDO menuDO);
-    MenuDO menuInsertReqDTOToMenuDO(MenuInsertReqDTO dto);
 
-    void updateMenuDOFromMenuUpdateReqDTO(MenuUpdateReqDTO dto, @MappingTarget MenuDO menuDO);
+    MenuDO menuInsertReqDTOToMenuDO(MenuInsertReqDTO reqDTO);
+
+    MenuDO convertToDO (MenuUpdateReqDTO reqDTO);
 
     BasicMenuInfoRespDTO convertToInfoRespDTO(MenuDO menuDO);
 }

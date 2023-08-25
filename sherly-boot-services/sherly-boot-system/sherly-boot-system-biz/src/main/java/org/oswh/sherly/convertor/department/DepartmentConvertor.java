@@ -9,9 +9,10 @@ import org.oswh.sherly.model.DepartmentDO;
 
 @Mapper
 public interface DepartmentConvertor {
+
     DepartmentConvertor INSTANCE = Mappers.getMapper(DepartmentConvertor.class);
 
-    DepartmentRespDTO convertToRespDTO(DepartmentDO department);
+    DepartmentRespDTO convertToRespDTO(DepartmentDO departmentDO);
 
     DepartmentDO convertToDO(DepartmentInsertReqDTO reqDTO);
 

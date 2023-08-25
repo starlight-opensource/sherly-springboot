@@ -52,8 +52,10 @@ public class OssConfigService {
         OssClientConfig config = ossConfigDO.getConfig();
         String configStr = JSONUtil.toJsonStr(config);
         Map<String, Object> map = JSONUtil.toBean(configStr, Map.class);
-        OssConfigRespDTO vo = OssConfigConvertor.INSTANCE.ossConfigDOToOssConfigRespDTO(ossConfigDO);
+
+        OssConfigRespDTO vo = OssConfigConvertor.INSTANCE.convertToRespDTO(ossConfigDO);
         vo.setConfig(map);
+
         return vo;
     }
 
@@ -62,7 +64,7 @@ public class OssConfigService {
      * @param dto
      */
     public void saveOne(OssConfigInsertReqDTO dto) {
-        OssConfigDO ossConfigDO = OssConfigConvertor.INSTANCE.ossConfigInsertReqDTOToOssConfigDO(dto);
+        OssConfigDO ossConfigDO = OssConfigConvertor.INSTANCE.convertToDO(dto);
         ossConfigMapper.insert(ossConfigDO);
     }
 
@@ -71,7 +73,7 @@ public class OssConfigService {
      * @param dto
      */
     public void updateOne(OssConfigUpdateReqDTO dto) {
-        OssConfigDO ossConfigDO = OssConfigConvertor.INSTANCE.ossConfigUpdateReqDTOToOssConfigDO(dto);
+        OssConfigDO ossConfigDO = OssConfigConvertor.INSTANCE.convertToDO(dto);
         ossConfigMapper.updateById(ossConfigDO);
         if (ossConfigDO.getUsable() == ENABLE) {
             ossClientFactory.removeOssClient(SecurityUtil.getTenantCode());

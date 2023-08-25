@@ -10,16 +10,13 @@ import org.oswh.sherly.model.OssConfigDO;
 
 @Mapper
 public interface OssConfigConvertor {
+
     OssConfigConvertor INSTANCE = Mappers.getMapper(OssConfigConvertor.class);
 
-    @Mapping(target = "config", ignore = true)
-    OssConfigRespDTO ossConfigDOToOssConfigRespDTO(OssConfigDO ossConfigDO);
+    OssConfigRespDTO convertToRespDTO(OssConfigDO ossConfigDO);
 
-    @Mapping(target = "usable", constant = "0")
-    @Mapping(target = "config", expression = "java(parseConfig(dto.getConfig()))")
-    OssConfigDO ossConfigInsertReqDTOToOssConfigDO(OssConfigInsertReqDTO dto);
+    OssConfigDO convertToDO(OssConfigInsertReqDTO reqDTO);
 
-    @Mapping(target = "config", expression = "java(parseConfig(dto.getConfig()))")
-    OssConfigDO ossConfigUpdateReqDTOToOssConfigDO(OssConfigUpdateReqDTO dto);
+    OssConfigDO convertToDO(OssConfigUpdateReqDTO reqDTO);
 
 }

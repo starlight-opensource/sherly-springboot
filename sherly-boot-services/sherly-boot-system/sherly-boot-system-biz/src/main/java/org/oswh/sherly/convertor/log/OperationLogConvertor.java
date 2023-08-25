@@ -8,11 +8,11 @@ import org.oswh.sherly.model.OperationLogDO;
 
 @Mapper
 public interface OperationLogConvertor {
+
     OperationLogConvertor INSTANCE = Mappers.getMapper(OperationLogConvertor.class);
 
-    OperationLogPageRespDTO convertToPageRespDTO(OperationLogDO operationLog);
+    OperationLogPageRespDTO convertToPageRespDTO(OperationLogDO operationLogDO);
 
-    OperationLogRespDTO convertToRespDTO(OperationLogDO operationLog);
-
+    OperationLogRespDTO convertToRespDTO(OperationLogDO operationLogDO);
 
 }

@@ -10,7 +10,7 @@ import org.oswh.sherly.model.EmailConfigDO;
 public interface EmailConfigConvertor {
     EmailConfigConvertor INSTANCE = Mappers.getMapper(EmailConfigConvertor.class);
 
-    EmailConfigRespDTO convertToRespDTO(EmailConfigDO emailConfig);
+    EmailConfigRespDTO convertToRespDTO(EmailConfigDO emailConfigDO);
 
     EmailConfigDO convertToDO(EmailConfigReqDTO reqDTO);
 }

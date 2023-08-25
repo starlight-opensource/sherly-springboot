@@ -93,8 +93,7 @@ public class MenuService {
         if (Objects.equals(dto.getParentId(), dto.getMenuId())) {
             throw new BizException(MENU_PARENT_SELF);
         }
-        MenuDO menuDO = new MenuDO();
-        MenuConvertor.INSTANCE.updateMenuDOFromMenuUpdateReqDTO(dto, menuDO);
+        MenuDO menuDO = MenuConvertor.INSTANCE.convertToDO(dto);
         menuMapper.updateById(menuDO);
     }
 
