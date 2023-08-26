@@ -7,11 +7,11 @@ import org.oswh.sherly.controller.quartz.dto.ScheduleTaskInsertReqDTO;
 import org.oswh.sherly.controller.quartz.dto.ScheduleTaskPageReqDTO;
 import org.oswh.sherly.controller.quartz.dto.ScheduleTaskPageRespDTO;
 import org.oswh.sherly.controller.quartz.dto.ScheduleTaskUpdateReqDTO;
+import org.oswh.sherly.convertor.quartz.ScheduleTaskConvertor;
 import org.oswh.sherly.mapper.quartz.ScheduleTaskMapper;
 import org.oswh.sherly.model.ScheduleTaskDO;
 import org.oswh.sherly.other.quartz.util.ScheduleTaskUtil;
 import org.quartz.Scheduler;
-import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.PostConstruct;
@@ -47,7 +47,6 @@ public class ScheduleTaskManager {
         }
     }
 
-
     /**
      * 定时任务分页
      * @param dto
@@ -62,8 +61,7 @@ public class ScheduleTaskManager {
      * @param dto
      */
     public void saveOne(ScheduleTaskInsertReqDTO dto) {
-        ScheduleTaskDO scheduleTaskDO = new ScheduleTaskDO();
-        BeanUtils.copyProperties(dto, scheduleTaskDO);
+        ScheduleTaskDO scheduleTaskDO = ScheduleTaskConvertor.INSTANCE.convertToDO(dto);
         scheduleTaskMapper.insert(scheduleTaskDO);
         ScheduleTaskUtil.createScheduleTaskJob(scheduler, scheduleTaskDO);
     }
@@ -93,8 +91,7 @@ public class ScheduleTaskManager {
      */
     @SneakyThrows
     public void updateOne(ScheduleTaskUpdateReqDTO dto) {
-        ScheduleTaskDO scheduleTaskDO = new ScheduleTaskDO();
-        BeanUtils.copyProperties(dto, scheduleTaskDO);
+        ScheduleTaskDO scheduleTaskDO = ScheduleTaskConvertor.INSTANCE.convertToDO(dto);
         scheduleTaskMapper.updateById(scheduleTaskDO);
         scheduler.deleteJob(getJobKey(dto.getScheduleTaskId()));
         ScheduleTaskUtil.createScheduleTaskJob(scheduler, scheduleTaskDO);

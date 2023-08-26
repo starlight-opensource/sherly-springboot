@@ -14,6 +14,7 @@ import org.oswh.sherly.common.modules.security.util.SecurityUtil;
 import org.oswh.sherly.common.modules.sqlexecutor.util.ExecSqlUtil;
 import org.oswh.sherly.controller.tenant.dto.*;
 import org.oswh.sherly.controller.tenant.eo.TenantEO;
+import org.oswh.sherly.convertor.tenant.TenantConvertor;
 import org.oswh.sherly.mapper.department.DepartmentMapper;
 import org.oswh.sherly.mapper.menu.MenuMapper;
 import org.oswh.sherly.mapper.role.RoleMapper;
@@ -23,7 +24,6 @@ import org.oswh.sherly.mapper.user.AccountUserMapper;
 import org.oswh.sherly.mapper.user.UserMapper;
 import org.oswh.sherly.mapper.user.UserRoleMapper;
 import org.oswh.sherly.model.*;
-import org.springframework.beans.BeanUtils;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -96,8 +96,7 @@ public class TenantService {
             throw new BizException(TENANT_REPEAT);
         }
 
-        TenantDO tenantDO = new TenantDO();
-        BeanUtils.copyProperties(dto, tenantDO);
+        TenantDO tenantDO = TenantConvertor.INSTANCE.convertToDO(dto);
         tenantMapper.insert(tenantDO);
 
         // 执行sql语句创建新租户的数据库表
@@ -162,8 +161,7 @@ public class TenantService {
      * @param dto
      */
     public void updateOne(TenantUpdateReqDTO dto) {
-        TenantDO tenantDO = new TenantDO();
-        BeanUtils.copyProperties(dto, tenantDO);
+        TenantDO tenantDO =TenantConvertor.INSTANCE.convertToDO(dto);
         tenantMapper.updateById(tenantDO);
     }
 
@@ -241,11 +239,7 @@ public class TenantService {
     public void listExport(HttpServletResponse response) {
         List<TenantDO> list = tenantMapper.selectList();
 
-        List<TenantEO> result = list.stream().map(e -> {
-            TenantEO tenantEO = new TenantEO();
-            BeanUtils.copyProperties(e, tenantEO);
-            return tenantEO;
-        }).collect(Collectors.toList());
+        List<TenantEO> result = list.stream().map(TenantConvertor.INSTANCE::convertToEO).collect(Collectors.toList());
 
         response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
         response.setCharacterEncoding("utf-8");
