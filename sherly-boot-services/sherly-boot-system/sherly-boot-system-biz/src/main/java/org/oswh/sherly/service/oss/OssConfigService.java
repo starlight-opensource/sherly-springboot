@@ -1,14 +1,15 @@
 package org.oswh.sherly.service.oss;
 
+import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.json.JSONUtil;
 import org.oswh.sherly.common.model.PageResult;
 import org.oswh.sherly.common.modules.oss.client.OssClientConfig;
 import org.oswh.sherly.common.modules.oss.client.OssClientFactory;
 import org.oswh.sherly.common.modules.security.util.SecurityUtil;
 import org.oswh.sherly.controller.oss.dto.*;
+import org.oswh.sherly.convertor.oss.OssConfigConvertor;
 import org.oswh.sherly.mapper.oss.OssConfigMapper;
 import org.oswh.sherly.model.OssConfigDO;
-import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -35,6 +36,7 @@ public class OssConfigService {
 
     /**
      * 对象存储配置分页
+     *
      * @param dto
      * @return
      */
@@ -44,6 +46,7 @@ public class OssConfigService {
 
     /**
      * 对象存储配置详情
+     *
      * @param configId
      * @return
      */
@@ -52,37 +55,35 @@ public class OssConfigService {
         OssClientConfig config = ossConfigDO.getConfig();
         String configStr = JSONUtil.toJsonStr(config);
         Map<String, Object> map = JSONUtil.toBean(configStr, Map.class);
-
-        OssConfigRespDTO vo = new OssConfigRespDTO();
-        BeanUtils.copyProperties(ossConfigDO, vo);
+        OssConfigRespDTO vo = OssConfigConvertor.INSTANCE.convertToRespDTO(ossConfigDO);
         vo.setConfig(map);
-
         return vo;
     }
 
     /**
      * 对象存储配置新增
+     *
      * @param dto
      */
     public void saveOne(OssConfigInsertReqDTO dto) {
-        OssConfigDO ossConfigDO = new OssConfigDO();
-        BeanUtils.copyProperties(dto, ossConfigDO);
-        ossConfigDO.setUsable(DISABLE);
-        ossConfigDO.setConfig(parseConfig(dto.getConfig()));
+        OssConfigDO ossConfigDO = OssConfigConvertor.INSTANCE.convertToDO(dto);
+        Map<String, Object> map = dto.getConfig();
+        OssClientConfig ossClientConfig = BeanUtil.fillBeanWithMap(map, new OssClientConfig(), false);
+        ossConfigDO.setConfig(ossClientConfig);
         ossConfigMapper.insert(ossConfigDO);
     }
 
     /**
      * 对象存储配置更新
+     *
      * @param dto
      */
     public void updateOne(OssConfigUpdateReqDTO dto) {
-        OssConfigDO ossConfigDO = new OssConfigDO();
-        BeanUtils.copyProperties(dto, ossConfigDO);
-        ossConfigDO.setConfig(parseConfig(dto.getConfig()));
+        OssConfigDO ossConfigDO = OssConfigConvertor.INSTANCE.convertToDO(dto);
+        Map<String, Object> map = dto.getConfig();
+        OssClientConfig ossClientConfig = BeanUtil.fillBeanWithMap(map, new OssClientConfig(), false);
+        ossConfigDO.setConfig(ossClientConfig);
         ossConfigMapper.updateById(ossConfigDO);
-
-        // 如果是激活状态那么需要从clients容器中删除该租户的client
         if (ossConfigDO.getUsable() == ENABLE) {
             ossClientFactory.removeOssClient(SecurityUtil.getTenantCode());
         }
@@ -90,6 +91,7 @@ public class OssConfigService {
 
     /**
      * 解析map转换成object
+     *
      * @param config
      * @return
      */
@@ -100,6 +102,7 @@ public class OssConfigService {
 
     /**
      * 对象存储配置删除
+     *
      * @param configId
      */
     public void removeOne(Long configId) {
@@ -113,6 +116,7 @@ public class OssConfigService {
 
     /**
      * 对象存储配置激活
+     *
      * @param configId
      */
     public void enableOne(Long configId) {

@@ -11,6 +11,7 @@ import org.oswh.sherly.controller.log.dto.OperationLogSelfPageReqDTO;
 import org.oswh.sherly.controller.user.dto.UserSelfRespDTO;
 import org.oswh.sherly.controller.user.dto.UserSelfUpdateReqDTO;
 import org.oswh.sherly.controller.user.dto.UserUpdatePasswordReqDTO;
+import org.oswh.sherly.convertor.user.UserSelfConvertor;
 import org.oswh.sherly.manager.oss.OssManager;
 import org.oswh.sherly.mapper.department.DepartmentMapper;
 import org.oswh.sherly.mapper.log.OperationLogMapper;
@@ -84,8 +85,7 @@ public class UserSelfService {
         Map<String, String> departmentIdMapName = departmentDOList.stream().collect(Collectors.toMap(DepartmentDO::getDepartmentId, DepartmentDO::getDepartmentName));
 
         // 组装vo
-        UserSelfRespDTO vo = new UserSelfRespDTO();
-        BeanUtils.copyProperties(userDO, vo);
+        UserSelfRespDTO vo = UserSelfConvertor.INSTANCE.convertToRespDTO(userDO);
         vo.setAvatar(ossManager.accessUrl(vo.getAvatar()));
         vo.setRoleIds(roleIds);
         vo.setRoleNames(roleNames);
@@ -126,9 +126,8 @@ public class UserSelfService {
      * @param dto
      */
     public void updateSelf(UserSelfUpdateReqDTO dto) {
-        UserDO userDO = new UserDO();
+        UserDO userDO = UserSelfConvertor.INSTANCE.convertToDO(dto);
         userDO.setUserId(SecurityUtil.getUserId());
-        BeanUtils.copyProperties(dto, userDO);
         userMapper.updateById(userDO);
     }
 

@@ -3,12 +3,12 @@ package org.oswh.sherly.service.role;
 import org.oswh.sherly.common.model.PageResult;
 import org.oswh.sherly.common.modules.exception.BizException;
 import org.oswh.sherly.controller.role.dto.*;
+import org.oswh.sherly.convertor.role.RoleConvertor;
 import org.oswh.sherly.mapper.role.RoleMapper;
 import org.oswh.sherly.mapper.role.RoleMenuMapper;
 import org.oswh.sherly.mapper.user.UserRoleMapper;
 import org.oswh.sherly.model.RoleDO;
 import org.oswh.sherly.model.RoleMenuDO;
-import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
@@ -57,8 +57,7 @@ public class RoleService {
         List<String> menuIds = roleMenuDOs.stream().map(RoleMenuDO::getMenuId).collect(Collectors.toList());
 
         // 组装vo
-        RoleRespDTO vo = new RoleRespDTO();
-        BeanUtils.copyProperties(roleDO, vo);
+        RoleRespDTO vo = RoleConvertor.INSTANCE.convertToRespDTO(roleDO);
         vo.setMenuIds(menuIds);
 
         return vo;
@@ -75,8 +74,7 @@ public class RoleService {
             throw new BizException(ROLE_REPEAT);
         }
 
-        RoleDO roleDO = new RoleDO();
-        BeanUtils.copyProperties(dto, roleDO);
+        RoleDO roleDO = RoleConvertor.INSTANCE.convertToDO(dto);
         roleMapper.insert(roleDO);
     }
 
@@ -93,8 +91,7 @@ public class RoleService {
             throw new BizException(ROLE_REPEAT);
         }
 
-        RoleDO roleDO = new RoleDO();
-        BeanUtils.copyProperties(dto, roleDO);
+        RoleDO roleDO = RoleConvertor.INSTANCE.convertToDO(dto);
         roleMapper.updateById(roleDO);
 
         // 先全部删除角色菜单数据
