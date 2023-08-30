@@ -41,7 +41,7 @@ spring:
 
 logging:
   file:
-    name: .sherly-log/sherly.log
+    name: logs/${spring.application.name}.log
   level:
     # mysql日志
     -org.oswh.sherly.mapper: debug

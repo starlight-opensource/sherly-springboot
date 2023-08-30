@@ -28,6 +28,12 @@
         </rollingPolicy>
     </appender>
 
+    <appender name="ASYNC" class="ch.qos.logback.classic.AsyncAppender">
+        <queueSize>256</queueSize>
+        <discardingThreshold>0</discardingThreshold>
+        <appender-ref ref="FILE"/>
+    </appender>
+
     <springProfile name="default,develop">
         <root level="INFO">
             <appender-ref ref="CONSOLE"/>
@@ -37,7 +43,7 @@
     <springProfile name="test,demo">
         <root level="INFO">
             <appender-ref ref="CONSOLE"/>
-            <appender-ref ref="FILE"/>
+            <appender-ref ref="ASYNC"/>
         </root>
     </springProfile>
 

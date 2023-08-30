@@ -20,5 +20,5 @@ bin-release/
 
 # Diy
 .idea/
-.sherly-log/
+logs/
 **/target/
