@@ -16,7 +16,6 @@ public interface OssConfigConvertor {
     @Mapping(target = "config", ignore = true)
     OssConfigRespDTO convertToRespDTO(OssConfigDO ossConfigDO);
 
-
     @Mapping(target = "config", ignore = true)
     OssConfigDO convertToDO(OssConfigInsertReqDTO reqDTO);
 

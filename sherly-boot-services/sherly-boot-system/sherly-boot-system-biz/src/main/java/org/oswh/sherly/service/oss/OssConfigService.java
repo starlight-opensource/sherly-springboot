@@ -55,10 +55,8 @@ public class OssConfigService {
         OssClientConfig config = ossConfigDO.getConfig();
         String configStr = JSONUtil.toJsonStr(config);
         Map<String, Object> map = JSONUtil.toBean(configStr, Map.class);
-
         OssConfigRespDTO vo = OssConfigConvertor.INSTANCE.convertToRespDTO(ossConfigDO);
         vo.setConfig(map);
-
         return vo;
     }
 
