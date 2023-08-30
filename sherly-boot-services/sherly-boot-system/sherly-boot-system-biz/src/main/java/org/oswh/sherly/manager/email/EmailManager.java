@@ -6,9 +6,9 @@ import org.oswh.sherly.common.modules.exception.BizException;
 import org.oswh.sherly.controller.email.dto.EmailConfigReqDTO;
 import org.oswh.sherly.controller.email.dto.EmailConfigRespDTO;
 import org.oswh.sherly.controller.email.dto.EmailSendReqDTO;
+import org.oswh.sherly.convertor.emailConfig.EmailConfigConvertor;
 import org.oswh.sherly.mapper.email.EmailConfigMapper;
 import org.oswh.sherly.model.EmailConfigDO;
-import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -36,8 +36,7 @@ public class EmailManager {
         if (emailConfigDO == null) {
             return emailConfigRespDTO;
         }
-        BeanUtils.copyProperties(emailConfigDO, emailConfigRespDTO);
-        return emailConfigRespDTO;
+        return EmailConfigConvertor.INSTANCE.convertToRespDTO(emailConfigDO);
     }
 
     /**
@@ -45,8 +44,7 @@ public class EmailManager {
      * @param dto
      */
     public void saveOrUpdate(EmailConfigReqDTO dto) {
-        EmailConfigDO emailConfigDO = new EmailConfigDO();
-        BeanUtils.copyProperties(dto, emailConfigDO);
+        EmailConfigDO emailConfigDO = EmailConfigConvertor.INSTANCE.convertToDO(dto);
         if (emailConfigDO.getId() == null) {
             emailConfigMapper.insert(emailConfigDO);
         } else {

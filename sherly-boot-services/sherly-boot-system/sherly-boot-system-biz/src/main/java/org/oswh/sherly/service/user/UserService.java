@@ -12,6 +12,7 @@ import org.oswh.sherly.common.modules.projectconfig.util.GlobalPropertiesUtil;
 import org.oswh.sherly.common.modules.security.util.SecurityUtil;
 import org.oswh.sherly.controller.user.dto.*;
 import org.oswh.sherly.controller.user.eo.UserEO;
+import org.oswh.sherly.convertor.user.UserConvertor;
 import org.oswh.sherly.mapper.department.DepartmentMapper;
 import org.oswh.sherly.mapper.tenant.TenantMapper;
 import org.oswh.sherly.mapper.user.AccountUserMapper;
@@ -93,8 +94,7 @@ public class UserService {
         Map<String, String> departmentIdMapName = departmentDOList.stream().collect(Collectors.toMap(DepartmentDO::getDepartmentId, DepartmentDO::getDepartmentName));
 
         List<UserEO> result = userDOList.stream().map(e -> {
-            UserEO userEO = new UserEO();
-            BeanUtils.copyProperties(e, userEO);
+            UserEO userEO = UserConvertor.INSTANCE.convertToEO(e);
             userEO.setUsable(e.getUsable() == ENABLE ? "启用" : "禁用");
             userEO.setDepartmentName(departmentIdMapName.get(e.getDepartmentId()));
             userEO.setGender(e.getGender() == MALE ? "男" : "女");
@@ -126,8 +126,7 @@ public class UserService {
         List<String> roleIds = userRoleDOs.stream().map(UserRoleDO::getRoleId).collect(Collectors.toList());
 
         // 组装vo
-        UserRespDTO vo = new UserRespDTO();
-        BeanUtils.copyProperties(userDO, vo);
+        UserRespDTO vo = UserConvertor.INSTANCE.convertToRespDTO(userDO);
         vo.setRoleIds(roleIds);
 
         return vo;
@@ -172,8 +171,7 @@ public class UserService {
             accountUserMapper.updateById(accountUserDO);
         }
 
-        UserDO userDO = new UserDO();
-        BeanUtils.copyProperties(dto, userDO);
+        UserDO userDO = UserConvertor.INSTANCE.convertToDO(dto);
         userDO.setUsable(ENABLE);
         userDO.setAccountUserId(accountUserDO.getAccountUserId());
         userDO.setLastLoginTime(new Date());
@@ -192,8 +190,7 @@ public class UserService {
         if (Objects.equals(dto.getUserId(), 1L)) {
             throw new BizException(UPDATE_USER_ERROR);
         }
-        UserDO userDO = new UserDO();
-        BeanUtils.copyProperties(dto, userDO);
+        UserDO userDO = UserConvertor.INSTANCE.convertToDO(dto);
         userMapper.updateById(userDO);
 
         userRoleMapper.removeUserRoleByUserId(dto.getUserId());
