@@ -7,7 +7,6 @@ import org.oswh.sherly.common.modules.oss.client.OssClientConfig;
 import org.oswh.sherly.common.modules.oss.client.OssClientFactory;
 import org.oswh.sherly.common.modules.security.util.SecurityUtil;
 import org.oswh.sherly.controller.oss.dto.*;
-import org.oswh.sherly.convertor.oss.OssConfigConvertor;
 import org.oswh.sherly.mapper.oss.OssConfigMapper;
 import org.oswh.sherly.model.OssConfigDO;
 import org.springframework.stereotype.Service;
@@ -20,6 +19,7 @@ import java.util.stream.Collectors;
 
 import static org.oswh.sherly.common.enums.UsableEnum.DISABLE;
 import static org.oswh.sherly.common.enums.UsableEnum.ENABLE;
+import static org.oswh.sherly.convertor.oss.OssConfigConvertor.OssConfigConvertor;
 
 /**
  * @author 谷子毅
@@ -55,7 +55,7 @@ public class OssConfigService {
         OssClientConfig config = ossConfigDO.getConfig();
         String configStr = JSONUtil.toJsonStr(config);
         Map<String, Object> map = JSONUtil.toBean(configStr, Map.class);
-        OssConfigRespDTO vo = OssConfigConvertor.INSTANCE.convertToRespDTO(ossConfigDO);
+        OssConfigRespDTO vo = OssConfigConvertor.convertToRespDTO(ossConfigDO);
         vo.setConfig(map);
         return vo;
     }
@@ -66,7 +66,7 @@ public class OssConfigService {
      * @param dto
      */
     public void saveOne(OssConfigInsertReqDTO dto) {
-        OssConfigDO ossConfigDO = OssConfigConvertor.INSTANCE.convertToDO(dto);
+        OssConfigDO ossConfigDO = OssConfigConvertor.convertToDO(dto);
         Map<String, Object> map = dto.getConfig();
         OssClientConfig ossClientConfig = BeanUtil.fillBeanWithMap(map, new OssClientConfig(), false);
         ossConfigDO.setConfig(ossClientConfig);
@@ -79,7 +79,7 @@ public class OssConfigService {
      * @param dto
      */
     public void updateOne(OssConfigUpdateReqDTO dto) {
-        OssConfigDO ossConfigDO = OssConfigConvertor.INSTANCE.convertToDO(dto);
+        OssConfigDO ossConfigDO = OssConfigConvertor.convertToDO(dto);
         Map<String, Object> map = dto.getConfig();
         OssClientConfig ossClientConfig = BeanUtil.fillBeanWithMap(map, new OssClientConfig(), false);
         ossConfigDO.setConfig(ossClientConfig);

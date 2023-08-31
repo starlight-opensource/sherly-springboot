@@ -16,7 +16,6 @@ import org.oswh.sherly.common.util.JwtUtil;
 import org.oswh.sherly.controller.login.dto.LoginReqDTO;
 import org.oswh.sherly.controller.login.dto.LoginRespDTO;
 import org.oswh.sherly.controller.login.dto.LoginTenantRespDTO;
-import org.oswh.sherly.convertor.tenant.TenantConvertor;
 import org.oswh.sherly.manager.log.LoginLogManager;
 import org.oswh.sherly.mapper.menu.MenuMapper;
 import org.oswh.sherly.mapper.role.RoleMenuMapper;
@@ -47,6 +46,7 @@ import static org.oswh.sherly.common.modules.exception.enums.AdminErrorEnum.*;
 import static org.oswh.sherly.controller.log.enums.LoginResultEnum.*;
 import static org.oswh.sherly.controller.log.enums.LoginTypeEnum.PASSWORD;
 import static org.oswh.sherly.controller.menu.enums.MenuTypeEnum.DIR;
+import static org.oswh.sherly.convertor.tenant.TenantConvertor.TenantConvertor;
 
 /**
  * @author 谷子毅
@@ -188,7 +188,7 @@ public class LoginService {
             throw new BizException(NO_TENANT);
         }
 
-        return tenantDOs.stream().map(TenantConvertor.INSTANCE::tenantToLoginTenantRespDTO).collect(Collectors.toList());
+        return tenantDOs.stream().map(TenantConvertor::tenantToLoginTenantRespDTO).collect(Collectors.toList());
 
     }
 
@@ -258,7 +258,7 @@ public class LoginService {
             throw new BizException(NO_TENANT);
         }
 
-        return tenantDOs.stream().map(TenantConvertor.INSTANCE::tenantToLoginTenantRespDTO).collect(Collectors.toList());
+        return tenantDOs.stream().map(TenantConvertor::tenantToLoginTenantRespDTO).collect(Collectors.toList());
     }
 
     public SecurityModel authenticate(String phone, String password) {

@@ -15,7 +15,7 @@ import org.oswh.sherly.model.RoleDO;
 @Mapper
 public interface RoleConvertor {
 
-    RoleConvertor INSTANCE = Mappers.getMapper(RoleConvertor.class);
+    RoleConvertor RoleConvertor = Mappers.getMapper(RoleConvertor.class);
 
     RoleRespDTO convertToRespDTO (RoleDO roleDO);
 
