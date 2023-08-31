@@ -30,5 +30,6 @@ public class AppRun {
                 "System:\t http://127.0.0.1:" + port + "\n\t" +
                 "knife4j: http://127.0.0.1" + ":" + port + "/doc.html\n" +
                 "----------------------------------------------------------");
+        log.info(environment.getProperty("logging.logback.rollingpolicy.max-history"));
     }
 }

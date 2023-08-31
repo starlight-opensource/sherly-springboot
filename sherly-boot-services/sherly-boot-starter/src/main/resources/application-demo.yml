@@ -42,9 +42,6 @@ spring:
 logging:
   file:
     path: logs
-  logback:
-    rollingpolicy:
-      max-history: 30
   level:
     # mysql日志
     -org.oswh.sherly.mapper: debug
