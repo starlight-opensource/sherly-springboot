@@ -8,6 +8,8 @@ import org.oswh.sherly.controller.tenant.dto.TenantUpdateReqDTO;
 import org.oswh.sherly.controller.tenant.eo.TenantEO;
 import org.oswh.sherly.model.TenantDO;
 
+import java.util.List;
+
 /**
  * @author 孙泽文
  * @date 2023/8/25
@@ -21,8 +23,7 @@ public interface TenantConvertor {
 
     TenantDO convertToDO (TenantUpdateReqDTO reqDTO);
 
-    TenantEO convertToEO (TenantDO tenantDO);
-
     LoginTenantRespDTO tenantToLoginTenantRespDTO(TenantDO tenantDO);
 
+    List<TenantEO> convertToListEO(List<TenantDO> list);
 }

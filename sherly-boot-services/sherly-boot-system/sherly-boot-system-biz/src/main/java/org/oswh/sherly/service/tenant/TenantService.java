@@ -239,7 +239,7 @@ public class TenantService {
     public void listExport(HttpServletResponse response) {
         List<TenantDO> list = tenantMapper.selectList();
 
-        List<TenantEO> result = list.stream().map(TenantConvertor.INSTANCE::convertToEO).collect(Collectors.toList());
+        List<TenantEO> result = TenantConvertor.INSTANCE.convertToListEO(list);
 
         response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
         response.setCharacterEncoding("utf-8");

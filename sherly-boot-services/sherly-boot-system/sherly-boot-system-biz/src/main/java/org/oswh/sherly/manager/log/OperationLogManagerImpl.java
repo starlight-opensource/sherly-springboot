@@ -65,7 +65,7 @@ public class OperationLogManagerImpl implements OperationLogManager {
     @Override
     public OperationLogRespDTO getOne(Long logId) {
         OperationLogDO log = operationLogMapper.selectById(logId);
-        return OperationLogConvertor.INSTANCE.convertToRespDTO(log);
+        return OperationLogConvertor.INSTANCE.convertToLogRespDTO(log);
     }
 
     @Override
