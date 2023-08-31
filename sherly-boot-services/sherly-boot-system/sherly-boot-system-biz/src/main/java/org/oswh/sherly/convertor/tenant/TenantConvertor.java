@@ -8,6 +8,8 @@ import org.oswh.sherly.controller.tenant.dto.TenantUpdateReqDTO;
 import org.oswh.sherly.controller.tenant.eo.TenantEO;
 import org.oswh.sherly.model.TenantDO;
 
+import java.util.List;
+
 /**
  * @author 孙泽文
  * @date 2023/8/25
@@ -15,14 +17,13 @@ import org.oswh.sherly.model.TenantDO;
 @Mapper
 public interface TenantConvertor {
 
-    TenantConvertor INSTANCE = Mappers.getMapper(TenantConvertor.class);
+    TenantConvertor TenantConvertor = Mappers.getMapper(TenantConvertor.class);
 
     TenantDO convertToDO (TenantInsertReqDTO reqDTO);
 
     TenantDO convertToDO (TenantUpdateReqDTO reqDTO);
 
-    TenantEO convertToEO (TenantDO tenantDO);
-
     LoginTenantRespDTO tenantToLoginTenantRespDTO(TenantDO tenantDO);
 
+    List<TenantEO> convertToListEO(List<TenantDO> list);
 }

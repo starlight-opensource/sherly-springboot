@@ -11,7 +11,7 @@ import org.oswh.sherly.model.OssConfigDO;
 @Mapper
 public interface OssConfigConvertor {
 
-    OssConfigConvertor INSTANCE = Mappers.getMapper(OssConfigConvertor.class);
+    OssConfigConvertor OssConfigConvertor = Mappers.getMapper(OssConfigConvertor.class);
 
     @Mapping(target = "config", ignore = true)
     OssConfigRespDTO convertToRespDTO(OssConfigDO ossConfigDO);

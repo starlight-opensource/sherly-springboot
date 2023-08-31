@@ -4,7 +4,6 @@ import org.oswh.sherly.common.modules.exception.BizException;
 import org.oswh.sherly.controller.menu.dto.MenuInsertReqDTO;
 import org.oswh.sherly.controller.menu.dto.MenuRespDTO;
 import org.oswh.sherly.controller.menu.dto.MenuUpdateReqDTO;
-import org.oswh.sherly.convertor.menu.MenuConvertor;
 import org.oswh.sherly.mapper.menu.MenuMapper;
 import org.oswh.sherly.mapper.role.RoleMenuMapper;
 import org.oswh.sherly.model.MenuDO;
@@ -18,6 +17,7 @@ import java.util.stream.Collectors;
 
 import static org.oswh.sherly.common.constants.CommonConstants.ROOT_PARENT_ID;
 import static org.oswh.sherly.common.modules.exception.enums.AdminErrorEnum.*;
+import static org.oswh.sherly.convertor.menu.MenuConvertor.MenuConvertor;
 
 /**
  * @author 谷子毅
@@ -40,7 +40,7 @@ public class MenuService {
         List<MenuDO> list = menuMapper.selectList();
 
         // 对象转换成vo类型
-        List<MenuRespDTO> all = list.stream().map(MenuConvertor.INSTANCE::convertToRespDTO)
+        List<MenuRespDTO> all = list.stream().map(MenuConvertor::convertToRespDTO)
                 .sorted(Comparator.comparing(MenuRespDTO::getSort)).collect(Collectors.toList());
 
         return all.stream().filter(e -> Objects.equals(e.getParentId(), ROOT_PARENT_ID))
@@ -67,7 +67,7 @@ public class MenuService {
      * @param dto
      */
     public void saveOne(MenuInsertReqDTO dto) {
-        MenuDO menuDO = MenuConvertor.INSTANCE.convertToDO(dto);
+        MenuDO menuDO = MenuConvertor.convertToDO(dto);
         menuMapper.insert(menuDO);
     }
 
@@ -93,7 +93,7 @@ public class MenuService {
         if (Objects.equals(dto.getParentId(), dto.getMenuId())) {
             throw new BizException(MENU_PARENT_SELF);
         }
-        MenuDO menuDO = MenuConvertor.INSTANCE.convertToDO(dto);
+        MenuDO menuDO = MenuConvertor.convertToDO(dto);
         menuMapper.updateById(menuDO);
     }
 

@@ -3,7 +3,6 @@ package org.oswh.sherly.service.tenant;
 import org.oswh.sherly.common.enums.UsableEnum;
 import org.oswh.sherly.common.model.PageResult;
 import org.oswh.sherly.controller.tenant.dto.*;
-import org.oswh.sherly.convertor.tenant.TenantPackageConvertor;
 import org.oswh.sherly.mapper.tenant.TenantPackageMapper;
 import org.oswh.sherly.mapper.tenant.TenantPackageMenuMapper;
 import org.oswh.sherly.model.TenantPackageDO;
@@ -16,6 +15,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import static org.oswh.sherly.common.enums.UsableEnum.ENABLE;
+import static org.oswh.sherly.convertor.tenant.TenantPackageConvertor.TenantPackageConvertor;
 
 
 /**
@@ -45,7 +45,7 @@ public class TenantPackageService {
      * @param dto
      */
     public void saveOne(TenantPackageInsertReqDTO dto) {
-        TenantPackageDO tenantPackageDO = TenantPackageConvertor.INSTANCE.convertToDO(dto);
+        TenantPackageDO tenantPackageDO = TenantPackageConvertor.convertToDO(dto);
         tenantPackageDO.setUsable(ENABLE);
         tenantPackageMapper.insert(tenantPackageDO);
         List<TenantPackageMenuDO> tenantPackageMenuDOs = dto.getMenuIds().stream().map(e -> {
@@ -72,7 +72,7 @@ public class TenantPackageService {
      * @param dto
      */
     public void updateOne(TenantPackageUpdateReqDTO dto) {
-        TenantPackageDO tenantPackageDO = TenantPackageConvertor.INSTANCE.convertToDO(dto);
+        TenantPackageDO tenantPackageDO = TenantPackageConvertor.convertToDO(dto);
         tenantPackageMapper.updateById(tenantPackageDO);
         tenantPackageMenuMapper.removeMenuById(dto.getTenantPackageId());
         List<TenantPackageMenuDO> tenantPackageMenuDOs = dto.getMenuIds().stream().map(e -> {
@@ -91,7 +91,7 @@ public class TenantPackageService {
      */
     public List<TenantPackageSelectRespDTO> listAll(TenantPackageSelectReqDTO dto) {
         List<TenantPackageDO> tenantPackageDOs = tenantPackageMapper.listAll(dto);
-        return TenantPackageConvertor.INSTANCE.convertToSelectRespDTO(tenantPackageDOs);
+        return TenantPackageConvertor.convertToSelectRespDTO(tenantPackageDOs);
     }
 
     /**
@@ -110,7 +110,7 @@ public class TenantPackageService {
      */
     public TenantPackageRespDTO getOne(Long tenantPackageId) {
         TenantPackageDO tenantPackageDO = tenantPackageMapper.selectById(tenantPackageId);
-        TenantPackageRespDTO tenantPackageRespDTO =TenantPackageConvertor.INSTANCE.convertToRespDTO(tenantPackageDO);
+        TenantPackageRespDTO tenantPackageRespDTO =TenantPackageConvertor.convertToRespDTO(tenantPackageDO);
         List<TenantPackageMenuDO> tenantPackageMenuDOs = tenantPackageMenuMapper.listByTenantPackageId(tenantPackageId);
         List<String> menuIds = tenantPackageMenuDOs.stream().map(TenantPackageMenuDO::getMenuId).collect(Collectors.toList());
         tenantPackageRespDTO.setMenuIds(menuIds);
