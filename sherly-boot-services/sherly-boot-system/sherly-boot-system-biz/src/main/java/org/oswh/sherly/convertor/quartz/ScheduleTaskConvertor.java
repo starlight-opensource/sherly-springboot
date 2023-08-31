@@ -13,7 +13,7 @@ import org.oswh.sherly.model.ScheduleTaskDO;
 @Mapper
 public interface ScheduleTaskConvertor {
 
-    ScheduleTaskConvertor INSTANCE = Mappers.getMapper(ScheduleTaskConvertor.class);
+    ScheduleTaskConvertor ScheduleTaskConvertor = Mappers.getMapper(ScheduleTaskConvertor.class);
 
     ScheduleTaskDO convertToDO (ScheduleTaskInsertReqDTO reqDTO);
 

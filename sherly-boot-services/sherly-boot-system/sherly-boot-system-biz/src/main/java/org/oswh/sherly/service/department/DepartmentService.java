@@ -5,7 +5,6 @@ import org.oswh.sherly.common.modules.exception.BizException;
 import org.oswh.sherly.controller.department.dto.DepartmentInsertReqDTO;
 import org.oswh.sherly.controller.department.dto.DepartmentRespDTO;
 import org.oswh.sherly.controller.department.dto.DepartmentUpdateReqDTO;
-import org.oswh.sherly.convertor.department.DepartmentConvertor;
 import org.oswh.sherly.mapper.department.DepartmentMapper;
 import org.oswh.sherly.mapper.user.UserMapper;
 import org.oswh.sherly.model.DepartmentDO;
@@ -20,6 +19,7 @@ import java.util.stream.Collectors;
 
 import static org.oswh.sherly.common.constants.CommonConstants.ROOT_PARENT_ID;
 import static org.oswh.sherly.common.modules.exception.enums.AdminErrorEnum.*;
+import static org.oswh.sherly.convertor.department.DepartmentConvertor.DepartmentConvertor;
 
 /**
  * @author 谷子毅
@@ -44,7 +44,7 @@ public class DepartmentService {
         // 对象转换成vo类型
         List<DepartmentRespDTO> all = list.stream()
                 .sorted(Comparator.comparing(DepartmentDO::getSort))
-                .map(DepartmentConvertor.INSTANCE::convertToRespDTO).collect(Collectors.toList());
+                .map(DepartmentConvertor::convertToRespDTO).collect(Collectors.toList());
 
         // 拼装子结点并返回
         return all.stream()
@@ -77,7 +77,7 @@ public class DepartmentService {
             throw new BizException(DEPARTMENT_REPEAT);
         }
 
-        DepartmentDO departmentDO = DepartmentConvertor.INSTANCE.convertToDO(dto);
+        DepartmentDO departmentDO = DepartmentConvertor.convertToDO(dto);
         departmentMapper.insert(departmentDO);
 
     }
@@ -98,7 +98,7 @@ public class DepartmentService {
             throw new BizException(DEPARTMENT_REPEAT);
         }
 
-        DepartmentDO departmentDO = DepartmentConvertor.INSTANCE.convertToDO(dto);
+        DepartmentDO departmentDO = DepartmentConvertor.convertToDO(dto);
         departmentMapper.updateById(departmentDO);
     }
 

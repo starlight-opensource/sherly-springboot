@@ -11,6 +11,8 @@ import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
 
+import static org.oswh.sherly.convertor.quartz.ScheduleTaskLogConvertor.*;
+
 /**
  * @author 谷子毅
  * @date 2022/12/5
@@ -27,6 +29,6 @@ public class ScheduleTaskLogManager {
 
     public ScheduleTaskLogRespDTO getOne(Long scheduleTaskLogId) {
         ScheduleTaskLogDO scheduleTaskLogDO = scheduleTaskLogMapper.selectById(scheduleTaskLogId);
-        return ScheduleTaskLogConvertor.INSTANCE.convertToRespDTO(scheduleTaskLogDO);
+        return ScheduleTaskLogConvertor.convertToRespDTO(scheduleTaskLogDO);
     }
 }

@@ -6,7 +6,6 @@ import org.oswh.sherly.common.modules.exception.BizException;
 import org.oswh.sherly.controller.email.dto.EmailConfigReqDTO;
 import org.oswh.sherly.controller.email.dto.EmailConfigRespDTO;
 import org.oswh.sherly.controller.email.dto.EmailSendReqDTO;
-import org.oswh.sherly.convertor.emailConfig.EmailConfigConvertor;
 import org.oswh.sherly.mapper.email.EmailConfigMapper;
 import org.oswh.sherly.model.EmailConfigDO;
 import org.springframework.stereotype.Service;
@@ -15,6 +14,7 @@ import javax.annotation.Resource;
 
 import static org.oswh.sherly.common.enums.UsableEnum.ENABLE;
 import static org.oswh.sherly.common.modules.exception.enums.AdminErrorEnum.NO_EMAIL_CONFIG;
+import static org.oswh.sherly.convertor.emailConfig.EmailConfigConvertor.EmailConfigConvertor;
 
 /**
  * @author 谷子毅
@@ -36,7 +36,7 @@ public class EmailManager {
         if (emailConfigDO == null) {
             return emailConfigRespDTO;
         }
-        return EmailConfigConvertor.INSTANCE.convertToRespDTO(emailConfigDO);
+        return EmailConfigConvertor.convertToRespDTO(emailConfigDO);
     }
 
     /**
@@ -44,7 +44,7 @@ public class EmailManager {
      * @param dto
      */
     public void saveOrUpdate(EmailConfigReqDTO dto) {
-        EmailConfigDO emailConfigDO = EmailConfigConvertor.INSTANCE.convertToDO(dto);
+        EmailConfigDO emailConfigDO = EmailConfigConvertor.convertToDO(dto);
         if (emailConfigDO.getId() == null) {
             emailConfigMapper.insert(emailConfigDO);
         } else {

@@ -7,7 +7,6 @@ import org.oswh.sherly.controller.quartz.dto.ScheduleTaskInsertReqDTO;
 import org.oswh.sherly.controller.quartz.dto.ScheduleTaskPageReqDTO;
 import org.oswh.sherly.controller.quartz.dto.ScheduleTaskPageRespDTO;
 import org.oswh.sherly.controller.quartz.dto.ScheduleTaskUpdateReqDTO;
-import org.oswh.sherly.convertor.quartz.ScheduleTaskConvertor;
 import org.oswh.sherly.mapper.quartz.ScheduleTaskMapper;
 import org.oswh.sherly.model.ScheduleTaskDO;
 import org.oswh.sherly.other.quartz.util.ScheduleTaskUtil;
@@ -20,6 +19,7 @@ import java.util.List;
 
 import static org.oswh.sherly.common.enums.UsableEnum.DISABLE;
 import static org.oswh.sherly.common.enums.UsableEnum.ENABLE;
+import static org.oswh.sherly.convertor.quartz.ScheduleTaskConvertor.ScheduleTaskConvertor;
 import static org.oswh.sherly.other.quartz.util.ScheduleTaskUtil.getJobKey;
 
 /**
@@ -61,8 +61,7 @@ public class ScheduleTaskManager {
      * @param dto
      */
     public void saveOne(ScheduleTaskInsertReqDTO dto) {
-        ScheduleTaskDO scheduleTaskDO = ScheduleTaskConvertor.INSTANCE.convertToDO(dto);
-        scheduleTaskMapper.insert(scheduleTaskDO);
+        ScheduleTaskDO scheduleTaskDO = ScheduleTaskConvertor.convertToDO(dto);
         ScheduleTaskUtil.createScheduleTaskJob(scheduler, scheduleTaskDO);
     }
 
@@ -91,7 +90,7 @@ public class ScheduleTaskManager {
      */
     @SneakyThrows
     public void updateOne(ScheduleTaskUpdateReqDTO dto) {
-        ScheduleTaskDO scheduleTaskDO = ScheduleTaskConvertor.INSTANCE.convertToDO(dto);
+        ScheduleTaskDO scheduleTaskDO = ScheduleTaskConvertor.convertToDO(dto);
         scheduleTaskMapper.updateById(scheduleTaskDO);
         scheduler.deleteJob(getJobKey(dto.getScheduleTaskId()));
         ScheduleTaskUtil.createScheduleTaskJob(scheduler, scheduleTaskDO);

@@ -2,6 +2,7 @@ package org.oswh.sherly.controller.log.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
+import org.oswh.sherly.common.enums.LogTypeEnum;
 
 /**
  * @author 谷子毅
@@ -15,7 +16,7 @@ public class OperationLogRespDTO {
 
     /** 日志类型 */
     @Schema(description = "日志类型")
-    private Integer type;
+    private LogTypeEnum type;
 
     /** 描述 */
     @Schema(description = "描述")

@@ -14,7 +14,7 @@ import org.oswh.sherly.model.UserDO;
 @Mapper
 public interface UserSelfConvertor {
 
-    UserSelfConvertor INSTANCE = Mappers.getMapper(UserSelfConvertor.class);
+    UserSelfConvertor UserSelfConvertor = Mappers.getMapper(UserSelfConvertor.class);
 
     UserSelfRespDTO convertToRespDTO (UserDO userDO);
 
