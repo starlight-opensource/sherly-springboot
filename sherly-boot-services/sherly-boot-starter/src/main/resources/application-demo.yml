@@ -41,12 +41,16 @@ spring:
 
 logging:
   file:
-    name: logs/${spring.application.name}.log
+    path: logs
+  logback:
+    rollingpolicy:
+      max-history: 30
   level:
     # mysql日志
     -org.oswh.sherly.mapper: debug
     # knife4j日志
     -springfox: warn
+
 
 knife4j:
   production: true
