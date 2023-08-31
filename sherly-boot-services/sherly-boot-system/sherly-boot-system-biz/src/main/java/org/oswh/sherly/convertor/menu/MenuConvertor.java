@@ -1,6 +1,6 @@
 package org.oswh.sherly.convertor.menu;
 
-import org.apache.ibatis.annotations.Mapper;
+import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 import org.oswh.sherly.controller.generic.dto.BasicMenuInfoRespDTO;
 import org.oswh.sherly.controller.menu.dto.MenuInsertReqDTO;
