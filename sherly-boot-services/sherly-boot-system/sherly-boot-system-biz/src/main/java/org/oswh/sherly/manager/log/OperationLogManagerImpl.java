@@ -9,7 +9,6 @@ import org.oswh.sherly.controller.log.dto.OperationLogPageRespDTO;
 import org.oswh.sherly.controller.log.dto.OperationLogRespDTO;
 import org.oswh.sherly.controller.user.dto.UserSelectReqDTO;
 import org.oswh.sherly.controller.user.dto.UserSelectRespDTO;
-import org.oswh.sherly.convertor.log.OperationLogConvertor;
 import org.oswh.sherly.mapper.log.OperationLogMapper;
 import org.oswh.sherly.mapper.user.UserMapper;
 import org.oswh.sherly.model.OperationLogDO;
@@ -21,6 +20,8 @@ import javax.annotation.Resource;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+
+import static org.oswh.sherly.convertor.log.OperationLogConvertor.OperationLogConvertor;
 
 /**
  * @author 谷子毅
@@ -54,7 +55,7 @@ public class OperationLogManagerImpl implements OperationLogManager {
         List<String> userIds = page.getRecords().stream().map(OperationLogDO::getCreateUserId).collect(Collectors.toList());
         Map<String, String> userMap = userMapper.selectBatchIds(userIds).stream().collect(Collectors.toMap(UserDO::getUserId, UserDO::getRealName));
         List<OperationLogPageRespDTO> result = page.getRecords().stream().map(e -> {
-            OperationLogPageRespDTO vo = OperationLogConvertor.INSTANCE.convertToPageRespDTO(e);
+            OperationLogPageRespDTO vo = OperationLogConvertor.convertToPageRespDTO(e);
             vo.setOperateUser(userMap.get(e.getCreateUserId()));
             return vo;
         }).collect(Collectors.toList());
@@ -65,7 +66,7 @@ public class OperationLogManagerImpl implements OperationLogManager {
     @Override
     public OperationLogRespDTO getOne(Long logId) {
         OperationLogDO log = operationLogMapper.selectById(logId);
-        return OperationLogConvertor.INSTANCE.convertToLogRespDTO(log);
+        return OperationLogConvertor.convertToLogRespDTO(log);
     }
 
     @Override
