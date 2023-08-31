@@ -11,7 +11,7 @@ import org.oswh.sherly.model.MenuDO;
 @Mapper
 public interface MenuConvertor {
 
-    MenuConvertor INSTANCE = Mappers.getMapper(MenuConvertor.class);
+    MenuConvertor MenuConvertor = Mappers.getMapper(MenuConvertor.class);
 
     MenuRespDTO convertToRespDTO(MenuDO menuDO);
 

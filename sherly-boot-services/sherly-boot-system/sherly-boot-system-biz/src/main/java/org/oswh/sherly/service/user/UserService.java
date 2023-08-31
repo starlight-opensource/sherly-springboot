@@ -12,7 +12,6 @@ import org.oswh.sherly.common.modules.projectconfig.util.GlobalPropertiesUtil;
 import org.oswh.sherly.common.modules.security.util.SecurityUtil;
 import org.oswh.sherly.controller.user.dto.*;
 import org.oswh.sherly.controller.user.eo.UserEO;
-import org.oswh.sherly.convertor.user.UserConvertor;
 import org.oswh.sherly.mapper.department.DepartmentMapper;
 import org.oswh.sherly.mapper.tenant.TenantMapper;
 import org.oswh.sherly.mapper.user.AccountUserMapper;
@@ -36,6 +35,7 @@ import java.util.stream.Collectors;
 import static org.oswh.sherly.common.enums.UsableEnum.ENABLE;
 import static org.oswh.sherly.common.modules.exception.enums.AdminErrorEnum.*;
 import static org.oswh.sherly.controller.user.enums.GenderEnum.MALE;
+import static org.oswh.sherly.convertor.user.UserConvertor.UserConvertor;
 
 /**
  * @author 谷子毅
@@ -94,7 +94,7 @@ public class UserService {
         Map<String, String> departmentIdMapName = departmentDOList.stream().collect(Collectors.toMap(DepartmentDO::getDepartmentId, DepartmentDO::getDepartmentName));
 
         List<UserEO> result = userDOList.stream().map(e -> {
-            UserEO userEO = UserConvertor.INSTANCE.convertToEO(e);
+            UserEO userEO = UserConvertor.convertToEO(e);
             userEO.setUsable(e.getUsable() == ENABLE ? "启用" : "禁用");
             userEO.setDepartmentName(departmentIdMapName.get(e.getDepartmentId()));
             userEO.setGender(e.getGender() == MALE ? "男" : "女");
@@ -126,7 +126,7 @@ public class UserService {
         List<String> roleIds = userRoleDOs.stream().map(UserRoleDO::getRoleId).collect(Collectors.toList());
 
         // 组装vo
-        UserRespDTO vo = UserConvertor.INSTANCE.convertToRespDTO(userDO);
+        UserRespDTO vo = UserConvertor.convertToRespDTO(userDO);
         vo.setRoleIds(roleIds);
 
         return vo;
@@ -171,7 +171,7 @@ public class UserService {
             accountUserMapper.updateById(accountUserDO);
         }
 
-        UserDO userDO = UserConvertor.INSTANCE.convertToDO(dto);
+        UserDO userDO = UserConvertor.convertToDO(dto);
         userDO.setUsable(ENABLE);
         userDO.setAccountUserId(accountUserDO.getAccountUserId());
         userDO.setLastLoginTime(new Date());
@@ -190,7 +190,7 @@ public class UserService {
         if (Objects.equals(dto.getUserId(), 1L)) {
             throw new BizException(UPDATE_USER_ERROR);
         }
-        UserDO userDO = UserConvertor.INSTANCE.convertToDO(dto);
+        UserDO userDO = UserConvertor.convertToDO(dto);
         userMapper.updateById(userDO);
 
         userRoleMapper.removeUserRoleByUserId(dto.getUserId());

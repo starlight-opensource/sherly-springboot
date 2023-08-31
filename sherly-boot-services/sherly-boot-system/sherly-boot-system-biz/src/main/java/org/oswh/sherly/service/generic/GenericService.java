@@ -5,9 +5,6 @@ import org.oswh.sherly.controller.generic.dto.BasicInfoRespDTO;
 import org.oswh.sherly.controller.generic.dto.BasicMenuInfoRespDTO;
 import org.oswh.sherly.controller.generic.dto.BasicRoleInfoRespDTO;
 import org.oswh.sherly.controller.generic.dto.BasicUserInfoRespDTO;
-import org.oswh.sherly.convertor.menu.MenuConvertor;
-import org.oswh.sherly.convertor.role.RoleConvertor;
-import org.oswh.sherly.convertor.user.UserConvertor;
 import org.oswh.sherly.manager.oss.OssManager;
 import org.oswh.sherly.mapper.menu.MenuMapper;
 import org.oswh.sherly.mapper.role.RoleMapper;
@@ -29,6 +26,9 @@ import java.util.stream.Collectors;
 import static org.oswh.sherly.common.constants.CommonConstants.ROOT_PARENT_ID;
 import static org.oswh.sherly.controller.menu.enums.MenuTypeEnum.BUTTON;
 import static org.oswh.sherly.controller.menu.enums.MenuTypeEnum.DIR;
+import static org.oswh.sherly.convertor.menu.MenuConvertor.MenuConvertor;
+import static org.oswh.sherly.convertor.role.RoleConvertor.RoleConvertor;
+import static org.oswh.sherly.convertor.user.UserConvertor.UserConvertor;
 
 /**
  * @author 谷子毅
@@ -68,7 +68,7 @@ public class GenericService {
 
         // 用户信息收集
         UserDO userDO = userMapper.selectById(userId);
-        BasicUserInfoRespDTO userRespDTO = UserConvertor.INSTANCE.convertToInfoRespDTO(userDO);
+        BasicUserInfoRespDTO userRespDTO = UserConvertor.convertToInfoRespDTO(userDO);
         userRespDTO.setAvatar(ossManager.accessUrl(userRespDTO.getAvatar()));
         userRespDTO.setTenantCode(tenantDO.getTenantCode());
         userRespDTO.setTenantName(tenantDO.getTenantName());
@@ -77,7 +77,7 @@ public class GenericService {
         List<UserRoleDO> userRoleDOs = UserRoleMapper.listByUserId(userId);
         List<String> roleIds = userRoleDOs.stream().map(UserRoleDO::getRoleId).collect(Collectors.toList());
         List<RoleDO> roleDOs = roleMapper.selectBatchIds(roleIds);
-        List<BasicRoleInfoRespDTO> roleRespDTOList = roleDOs.stream().map(RoleConvertor.INSTANCE::convertToInfoRespDTO).collect(Collectors.toList());
+        List<BasicRoleInfoRespDTO> roleRespDTOList = roleDOs.stream().map(RoleConvertor::convertToInfoRespDTO).collect(Collectors.toList());
 
         // 菜单信息收集
         List<RoleMenuDO> roleMenuDOs = roleMenuMapper.listByRoleIds(roleIds);
@@ -100,7 +100,7 @@ public class GenericService {
 
         // 跳转相关数据转换成树
         List<BasicMenuInfoRespDTO> menuRespDTOList = jumps.stream().filter(e -> Objects.equals(e.getParentId(), ROOT_PARENT_ID)).map(e -> {
-            BasicMenuInfoRespDTO basicMenuInfoRespDTO = MenuConvertor.INSTANCE.convertToInfoRespDTO(e);
+            BasicMenuInfoRespDTO basicMenuInfoRespDTO = MenuConvertor.convertToInfoRespDTO(e);
             basicMenuInfoRespDTO.setChildren(getChildren(e, jumps));
             return basicMenuInfoRespDTO;
         }).collect(Collectors.toList());
@@ -127,7 +127,7 @@ public class GenericService {
         return all.stream()
                 .filter(e -> Objects.equals(e.getParentId(), parent.getMenuId()))
                 .map(e -> {
-                    BasicMenuInfoRespDTO basicMenuInfoRespDTO = MenuConvertor.INSTANCE.convertToInfoRespDTO(e);
+                    BasicMenuInfoRespDTO basicMenuInfoRespDTO = MenuConvertor.convertToInfoRespDTO(e);
                     basicMenuInfoRespDTO.setChildren(getChildren(e, all));
                     return basicMenuInfoRespDTO;
                 }).collect(Collectors.toList());

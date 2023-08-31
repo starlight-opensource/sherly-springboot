@@ -12,7 +12,7 @@ import org.oswh.sherly.model.ScheduleTaskLogDO;
 @Mapper
 public interface ScheduleTaskLogConvertor {
 
-    ScheduleTaskLogConvertor INSTANCE = Mappers.getMapper(ScheduleTaskLogConvertor.class);
+    ScheduleTaskLogConvertor ScheduleTaskLogConvertor = Mappers.getMapper(ScheduleTaskLogConvertor.class);
 
     ScheduleTaskLogRespDTO convertToRespDTO (ScheduleTaskLogDO scheduleTaskLogDO);
 }

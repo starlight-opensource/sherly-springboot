@@ -17,7 +17,7 @@ import java.util.List;
 @Mapper
 public interface TenantConvertor {
 
-    TenantConvertor INSTANCE = Mappers.getMapper(TenantConvertor.class);
+    TenantConvertor TenantConvertor = Mappers.getMapper(TenantConvertor.class);
 
     TenantDO convertToDO (TenantInsertReqDTO reqDTO);
 
