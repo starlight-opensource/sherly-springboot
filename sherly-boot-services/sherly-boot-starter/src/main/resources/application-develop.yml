@@ -23,6 +23,11 @@ spring:
         max-idle: 5
         min-idle: 0
     timeout: 1800000
+  # spring cache配置
+  cache:
+    type: REDIS
+    redis:
+      time-to-live: 1h
 
   # mysql配置
   datasource:

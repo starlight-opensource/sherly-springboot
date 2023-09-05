@@ -16,7 +16,8 @@
     <packaging>pom</packaging>
 
     <properties>
-        <spring.boot.version>2.7.8</spring.boot.version>
+        <spring.boot.version>2.7.15</spring.boot.version>
+        <redisson.version>3.23.3</redisson.version>
         <mybatis.plus>3.5.3.1</mybatis.plus>
         <knife4j>4.1.0</knife4j>
         <java.jwt>3.19.0</java.jwt>
@@ -67,6 +68,13 @@
                 <version>${spring.boot.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+
+            <!-- redisson -->
+            <dependency>
+                <groupId>org.redisson</groupId>
+                <artifactId>redisson-spring-boot-starter</artifactId>
+                <version>${redisson.version}</version>
             </dependency>
 
             <!-- mybatis-plus -->

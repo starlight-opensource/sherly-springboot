@@ -1,8 +1,8 @@
 package org.oswh.sherly.common.modules.redis.config;
 
+import org.redisson.spring.data.connection.RedissonConnectionFactory;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.serializer.RedisSerializer;
 
@@ -16,7 +16,7 @@ import javax.annotation.Resource;
 public class RedisConfig {
 
     @Resource
-    private LettuceConnectionFactory factory;
+    private RedissonConnectionFactory factory;
 
     @Bean
     public RedisTemplate<String, Object> redisTemplate() {
