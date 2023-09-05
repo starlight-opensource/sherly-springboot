@@ -19,8 +19,6 @@ import org.oswh.sherly.controller.menu.enums.MenuTypeEnum;
 @EqualsAndHashCode(callSuper = true)
 public class MenuDO extends BaseModel {
 
-    public static final String ROOT_PARENT_ID = "0";
-
     /** 父菜单编号 */
     private String parentId;
 
