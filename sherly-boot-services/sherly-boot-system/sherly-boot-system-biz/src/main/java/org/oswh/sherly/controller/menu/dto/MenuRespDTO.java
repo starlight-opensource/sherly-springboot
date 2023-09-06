@@ -2,6 +2,7 @@ package org.oswh.sherly.controller.menu.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
+import org.oswh.sherly.common.enums.UsableEnum;
 import org.oswh.sherly.controller.menu.enums.MenuTypeEnum;
 
 import java.util.Date;
@@ -48,6 +49,10 @@ public class MenuRespDTO {
     /** 创建时间 */
     @Schema(description = "创建时间")
     private Date createTime;
+
+    /** 类目状态 */
+    @Schema(description = "类目状态")
+    private UsableEnum usable;
 
     private List<MenuRespDTO> children;
 }

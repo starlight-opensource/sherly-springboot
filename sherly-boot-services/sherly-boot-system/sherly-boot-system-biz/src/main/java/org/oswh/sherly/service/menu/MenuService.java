@@ -1,9 +1,7 @@
 package org.oswh.sherly.service.menu;
 
 import org.oswh.sherly.common.modules.exception.BizException;
-import org.oswh.sherly.controller.menu.dto.MenuInsertReqDTO;
-import org.oswh.sherly.controller.menu.dto.MenuRespDTO;
-import org.oswh.sherly.controller.menu.dto.MenuUpdateReqDTO;
+import org.oswh.sherly.controller.menu.dto.*;
 import org.oswh.sherly.mapper.menu.MenuMapper;
 import org.oswh.sherly.mapper.role.RoleMenuMapper;
 import org.oswh.sherly.model.MenuDO;
@@ -48,7 +46,6 @@ public class MenuService {
                 .collect(Collectors.toList());
     }
 
-
     /**
      * 递归拼装子结点
      * @param parent
@@ -62,6 +59,7 @@ public class MenuService {
                 .collect(Collectors.toList());
     }
 
+
     /**
      * 菜单新增
      * @param dto
@@ -71,11 +69,14 @@ public class MenuService {
         menuMapper.insert(menuDO);
     }
 
+
+
     /**
      * 菜单删除
-     * @param menuId
+     * @param reqDTO
      */
-    public void removeOne(Long menuId) {
+    public void removeOne(MenuDeleteReqDTO reqDTO) {
+        String menuId = reqDTO.getMenuId();
         if (roleMenuMapper.countByMenuId(menuId) > 0) {
             throw new BizException(MENU_BOUND_ROLE);
         }
@@ -87,14 +88,23 @@ public class MenuService {
 
     /**
      * 菜单更新
-     * @param dto
+     * @param reqDTO
      */
-    public void updateOne(MenuUpdateReqDTO dto) {
-        if (Objects.equals(dto.getParentId(), dto.getMenuId())) {
+    public void updateOne(MenuUpdateReqDTO reqDTO) {
+        if (Objects.equals(reqDTO.getParentId(), reqDTO.getMenuId())) {
             throw new BizException(MENU_PARENT_SELF);
         }
-        MenuDO menuDO = MenuConvertor.convertToDO(dto);
+        MenuDO menuDO = MenuConvertor.convertToDO(reqDTO);
         menuMapper.updateById(menuDO);
     }
 
+    /**
+     * 菜单详情
+     * @param reqDTO
+     */
+    public MenuDetailRespDTO detail(MenuDetailReqDTO reqDTO) {
+        MenuDO menu = menuMapper.selectById(reqDTO.getMenuId());
+
+        return MenuConvertor.convertToDetailRespDTO(menu);
+    }
 }
