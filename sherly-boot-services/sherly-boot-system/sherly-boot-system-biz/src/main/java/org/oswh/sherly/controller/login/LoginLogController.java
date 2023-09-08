@@ -21,7 +21,7 @@ import javax.annotation.Resource;
  * @date 2022/7/14
  */
 @RestController
-@RequestMapping("/api/login_log")
+@RequestMapping("/login_log")
 @Tag(name = "登陆日志相关")
 @Validated
 public class LoginLogController {

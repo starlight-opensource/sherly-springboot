@@ -21,7 +21,7 @@ import java.util.List;
  * @date 2022/3/24
  */
 @RestController
-@RequestMapping("/api/menu")
+@RequestMapping("/menu")
 @Tag(name = "菜单相关")
 @Validated
 public class MenuController {

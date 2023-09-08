@@ -21,7 +21,7 @@ import javax.annotation.Resource;
  * @date 2022/7/14
  */
 @RestController
-@RequestMapping("/api/operation_log")
+@RequestMapping("/operation_log")
 @Tag(name = "操作日志相关")
 @Validated
 public class OperationLogController {

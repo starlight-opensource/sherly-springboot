@@ -19,7 +19,7 @@ import javax.validation.Valid;
  * @date 2022/6/24
  */
 @RestController
-@RequestMapping("/api/oss_config")
+@RequestMapping("/oss_config")
 @Tag(name = "对象存储配置相关")
 @Validated
 public class OssConfigController {

@@ -21,7 +21,7 @@ import java.util.List;
  * @date 2022/3/22
  */
 @RestController
-@RequestMapping("/api/tenant")
+@RequestMapping("/tenant")
 @Tag(name = "租户相关")
 @Validated
 public class TenantController {

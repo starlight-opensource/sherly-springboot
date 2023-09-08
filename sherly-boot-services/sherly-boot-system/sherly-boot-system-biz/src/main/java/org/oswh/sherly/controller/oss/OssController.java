@@ -25,7 +25,7 @@ import java.net.URLEncoder;
  * @date 2022/6/26
  */
 @RestController
-@RequestMapping("/api/oss")
+@RequestMapping("/oss")
 @Tag(name = "对象存储相关")
 @Validated
 public class OssController {

@@ -22,7 +22,7 @@ import java.util.List;
  * @date 2022/3/18
  */
 @RestController
-@RequestMapping("/api/user")
+@RequestMapping("/user")
 @Tag(name = "用户相关")
 @Validated
 public class UserController {

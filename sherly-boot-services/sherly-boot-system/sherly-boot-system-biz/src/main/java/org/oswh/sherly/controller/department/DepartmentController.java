@@ -20,7 +20,7 @@ import java.util.List;
  * @date 2022/3/30
  */
 @RestController
-@RequestMapping("/api/department")
+@RequestMapping("/department")
 @Tag(name = "部门相关")
 @Validated
 public class DepartmentController {

@@ -37,11 +37,11 @@ public class TestAop {
             return joinPoint.proceed();
         }
         List<String> enableUris = new ArrayList<>();
-        enableUris.add("/api/login");
-        enableUris.add("/api/logout");
-        enableUris.add("/api/available_list_check");
-        enableUris.add("/api/login_change");
-        enableUris.add("/api/login");
+        enableUris.add("/login");
+        enableUris.add("/logout");
+        enableUris.add("/available_list_check");
+        enableUris.add("/login_change");
+        enableUris.add("/login");
 
         HttpServletRequest request = ((ServletRequestAttributes) Objects.requireNonNull(RequestContextHolder.getRequestAttributes())).getRequest();
         String requestURI = request.getRequestURI();

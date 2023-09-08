@@ -21,7 +21,7 @@ import javax.annotation.Resource;
  */
 @RestController
 @Tag(name = "消息相关")
-@RequestMapping("/api/module")
+@RequestMapping("/module")
 @Validated
 public class NoticeController {
 

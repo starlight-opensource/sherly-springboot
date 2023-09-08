@@ -22,7 +22,7 @@ import javax.annotation.Resource;
  * @date 2022/12/5
  */
 @RestController
-@RequestMapping("/api/schedule_task_log")
+@RequestMapping("/schedule_task_log")
 @Tag(name = "定时任务日志相关")
 @Validated
 public class ScheduleTaskLogController {

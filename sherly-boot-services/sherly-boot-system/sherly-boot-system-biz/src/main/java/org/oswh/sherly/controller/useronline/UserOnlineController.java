@@ -19,7 +19,7 @@ import java.util.List;
  * @date 2022/5/18
  */
 @RestController
-@RequestMapping("/api/user_online")
+@RequestMapping("/user_online")
 @Tag(name = "在线用户相关")
 @Validated
 public class UserOnlineController {

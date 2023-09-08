@@ -20,7 +20,7 @@ import java.util.List;
  * @date 2022/11/15
  */
 @RestController
-@RequestMapping("/api/tenant_package")
+@RequestMapping("/tenant_package")
 @Tag(name = "租户套餐相关")
 @Validated
 public class TenantPackageController {
