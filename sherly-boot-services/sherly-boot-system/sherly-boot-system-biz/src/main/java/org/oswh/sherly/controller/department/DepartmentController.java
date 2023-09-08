@@ -53,7 +53,7 @@ public class DepartmentController {
     @DeleteMapping("/remove_one")
     @PreAuthorize("hasAnyAuthority('department:remove_one')")
     @Operation(summary = "部门删除")
-    public Result<?> removeOne(@RequestParam Long departmentId) {
+    public Result<?> removeOne(@RequestParam String departmentId) {
         departmentService.removeOne(departmentId);
         return Result.success();
     }

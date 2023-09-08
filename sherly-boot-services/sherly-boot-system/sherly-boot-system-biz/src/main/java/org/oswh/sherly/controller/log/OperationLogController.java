@@ -41,7 +41,7 @@ public class OperationLogController {
     @PreAuthorize("hasAnyAuthority('operation_log:get_one')")
     @Operation(summary = "操作日志详情")
     @SherlyLog(noRecord = true)
-    public Result<OperationLogRespDTO> getOne(@RequestParam Long logId) {
+    public Result<OperationLogRespDTO> getOne(@RequestParam String logId) {
         return Result.success(operationLogManager.getOne(logId));
     }
 

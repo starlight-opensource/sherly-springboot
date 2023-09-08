@@ -24,7 +24,7 @@ public interface TenantPackageMapper extends SherlyMapper<TenantPackageDO> {
                 .eqIfExist(TenantPackageDO::getUsable, dto.getUsable()));
     }
 
-    default void usable(Long tenantPackageId, UsableEnum usable) {
+    default void usable(String tenantPackageId, UsableEnum usable) {
         update(new LambdaUpdateWrapper<TenantPackageDO>()
                 .set(TenantPackageDO::getUsable, usable)
                 .eq(TenantPackageDO::getTenantPackageId, tenantPackageId));

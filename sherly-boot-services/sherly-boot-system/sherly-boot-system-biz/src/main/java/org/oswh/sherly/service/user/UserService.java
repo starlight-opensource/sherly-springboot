@@ -202,8 +202,8 @@ public class UserService {
      * @param userId
      */
     @Transactional(rollbackFor = Exception.class)
-    public void removeOne(Long userId) {
-        if (Objects.equals(userId, 1L)) {
+    public void removeOne(String userId) {
+        if (Objects.equals(userId, "1")) {
             throw new BizException(DELETE_USER_ERROR);
         }
 

@@ -64,7 +64,7 @@ public interface RoleMenuMapper extends SherlyMapper<RoleMenuDO> {
      * @param menuId
      * @return
      */
-    default Long countByMenuId(Long menuId) {
+    default Long countByMenuId(String menuId) {
         return selectCount(RoleMenuDO::getMenuId, menuId);
     }
 }

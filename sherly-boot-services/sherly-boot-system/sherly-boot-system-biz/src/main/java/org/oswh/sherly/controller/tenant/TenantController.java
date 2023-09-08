@@ -56,7 +56,7 @@ public class TenantController {
     @DeleteMapping("/remove_one")
     @PreAuthorize("hasAnyAuthority('tenant:remove_one')")
     @Operation(summary = "租户删除")
-    public Result<?> removeOne(@RequestParam Long tenantId) {
+    public Result<?> removeOne(@RequestParam String tenantId) {
         tenantService.removeOne(tenantId);
         return Result.success();
     }
@@ -72,7 +72,7 @@ public class TenantController {
     @GetMapping("/list_menu")
     @PreAuthorize("hasAnyAuthority('tenant:list_menu')")
     @Operation(summary = "租户菜单列表")
-    public Result<List<String>> listMenu(@RequestParam Long tenantId) {
+    public Result<List<String>> listMenu(@RequestParam String tenantId) {
         return Result.success(tenantService.listMenu(tenantId));
     }
 

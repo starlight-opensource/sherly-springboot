@@ -3,6 +3,7 @@ package org.oswh.sherly.controller.menu;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.oswh.sherly.common.model.Result;
+import org.oswh.sherly.controller.menu.dto.MenuDeleteReqDTO;
 import org.oswh.sherly.controller.menu.dto.MenuInsertReqDTO;
 import org.oswh.sherly.controller.menu.dto.MenuRespDTO;
 import org.oswh.sherly.controller.menu.dto.MenuUpdateReqDTO;
@@ -45,8 +46,8 @@ public class MenuController {
     @DeleteMapping("/remove_one")
     @PreAuthorize("hasAnyAuthority('menu:remove_one')")
     @Operation(summary = "菜单删除")
-    public Result<?> removeOne(@RequestParam Long menuId) {
-        menuService.removeOne(menuId);
+    public Result<?> removeOne(@RequestBody @Valid MenuDeleteReqDTO dto) {
+        menuService.removeOne(dto);
         return Result.success();
     }
 

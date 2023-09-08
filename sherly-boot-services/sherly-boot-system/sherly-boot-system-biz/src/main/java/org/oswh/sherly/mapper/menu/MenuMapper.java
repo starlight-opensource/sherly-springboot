@@ -17,7 +17,7 @@ public interface MenuMapper extends SherlyMapper<MenuDO> {
      * @param menuId
      * @return
      */
-    default Long countChildrenByMenuId(Long menuId) {
+    default Long countChildrenByMenuId(String menuId) {
         return selectCount(new SherlyLambdaQueryWrapper<MenuDO>()
                 .eqIfExist(MenuDO::getParentId, menuId));
     }

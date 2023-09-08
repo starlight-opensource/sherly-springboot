@@ -14,7 +14,7 @@ public class UserEO {
 
     /** 用户编号 */
     @ExcelProperty("用户编号")
-    private Long userId;
+    private String userId;
 
     /** 昵称 */
     @ExcelProperty("昵称")

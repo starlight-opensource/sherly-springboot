@@ -37,6 +37,6 @@ public class SecurityModel {
     /** 会话编号 */
     private String sessionId;
 
-    /** 权限 */
+    /** 权限标识 */
     private List<String> permissions;
 }

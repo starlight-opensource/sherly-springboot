@@ -96,7 +96,7 @@ public class OssManager {
      * @param fileId
      */
     @SneakyThrows
-    public void removeOne(Long fileId) {
+    public void removeOne(String fileId) {
         ossFileMapper.deleteById(fileId);
     }
 

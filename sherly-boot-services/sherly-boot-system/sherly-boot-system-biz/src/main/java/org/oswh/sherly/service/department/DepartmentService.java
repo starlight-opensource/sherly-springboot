@@ -107,7 +107,7 @@ public class DepartmentService {
      * @param departmentId
      */
     @Transactional(rollbackFor = Exception.class)
-    public void removeOne(Long departmentId) {
+    public void removeOne(String departmentId) {
         if (Objects.equals(departmentId, 1L)) {
             throw new BizException(DELETE_DEPT_ERROR);
         }

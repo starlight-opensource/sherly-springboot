@@ -25,7 +25,7 @@ public interface UserMapper extends SherlyMapper<UserDO> {
      * 用户部门更新
      * @param departmentId
      */
-    default void updateDepartmentId(Long departmentId) {
+    default void updateDepartmentId(String departmentId) {
         update(new LambdaUpdateWrapper<UserDO>()
                 .set(UserDO::getDepartmentId, 1L)
                 .eq(UserDO::getDepartmentId, departmentId));

@@ -19,8 +19,8 @@ public class BasicMenuInfoRespDTO {
     @Schema(description = "菜单名称")
     private String menuName;
 
-    /** 菜单路径 */
-    @Schema(description = "菜单路径")
+    /** 路由地址 */
+    @Schema(description = "路由地址")
     private String path;
 
     /** 菜单图标 */

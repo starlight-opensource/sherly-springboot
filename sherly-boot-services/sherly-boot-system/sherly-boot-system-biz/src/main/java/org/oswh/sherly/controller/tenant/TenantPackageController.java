@@ -63,13 +63,13 @@ public class TenantPackageController {
 
     @GetMapping("/get_one")
     @Operation(summary = "租户套餐菜单详情")
-    public Result<TenantPackageRespDTO> getOne(@RequestParam Long tenantPackageId) {
+    public Result<TenantPackageRespDTO> getOne(@RequestParam String tenantPackageId) {
         return Result.success(tenantPackageService.getOne(tenantPackageId));
     }
 
     @PutMapping("/usable")
     @Operation(summary = "租户套餐可用性")
-    public Result<?> usable(@RequestParam Long tenantPackageId, @RequestParam UsableEnum usable) {
+    public Result<?> usable(@RequestParam String tenantPackageId, @RequestParam UsableEnum usable) {
         tenantPackageService.usable(tenantPackageId, usable);
         return Result.success();
     }

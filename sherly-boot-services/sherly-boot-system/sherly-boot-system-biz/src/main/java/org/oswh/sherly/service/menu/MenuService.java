@@ -1,6 +1,7 @@
 package org.oswh.sherly.service.menu;
 
 import org.oswh.sherly.common.modules.exception.BizException;
+import org.oswh.sherly.controller.menu.dto.MenuDeleteReqDTO;
 import org.oswh.sherly.controller.menu.dto.MenuInsertReqDTO;
 import org.oswh.sherly.controller.menu.dto.MenuRespDTO;
 import org.oswh.sherly.controller.menu.dto.MenuUpdateReqDTO;
@@ -73,9 +74,10 @@ public class MenuService {
 
     /**
      * 菜单删除
-     * @param menuId
+     * @param dto
      */
-    public void removeOne(Long menuId) {
+    public void removeOne(MenuDeleteReqDTO dto) {
+        String menuId = dto.getMenuId();
         if (roleMenuMapper.countByMenuId(menuId) > 0) {
             throw new BizException(MENU_BOUND_ROLE);
         }

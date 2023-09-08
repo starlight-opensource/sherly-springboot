@@ -38,7 +38,7 @@ public class ScheduleTaskLogController {
 
     @GetMapping("/get_one")
     @Operation(summary = "定时任务日志详情")
-    public Result<ScheduleTaskLogRespDTO> getOne(@RequestParam Long scheduleTaskLogId) {
+    public Result<ScheduleTaskLogRespDTO> getOne(@RequestParam String scheduleTaskLogId) {
         return Result.success(scheduleTaskLogManager.getOne(scheduleTaskLogId));
     }
 }
