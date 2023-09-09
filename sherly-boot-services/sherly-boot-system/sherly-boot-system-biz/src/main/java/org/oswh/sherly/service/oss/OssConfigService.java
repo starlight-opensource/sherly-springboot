@@ -47,10 +47,11 @@ public class OssConfigService {
     /**
      * 对象存储配置详情
      *
-     * @param configId
+     * @param dto
      * @return
      */
-    public OssConfigRespDTO getOne(String configId) {
+    public OssConfigRespDTO getOne(OssConfigDetailReqDTO dto) {
+        String configId = dto.getConfigId();
         OssConfigDO ossConfigDO = ossConfigMapper.selectById(configId);
         OssClientConfig config = ossConfigDO.getConfig();
         String configStr = JSONUtil.toJsonStr(config);
@@ -105,7 +106,8 @@ public class OssConfigService {
      *
      * @param configId
      */
-    public void removeOne(String configId) {
+    public void removeOne(OssConfigDeleteReqDTO dto) {
+        String configId = dto.getConfigId();
         OssConfigDO config = ossConfigMapper.selectById(configId);
         ossConfigMapper.deleteById(configId);
         if (Objects.equals(config.getUsable(), ENABLE)) {
@@ -117,9 +119,10 @@ public class OssConfigService {
     /**
      * 对象存储配置激活
      *
-     * @param configId
+     * @param dto
      */
-    public void enableOne(String configId) {
+    public void enableOne(OssConfigEnableReqDTO dto) {
+        String configId = dto.getConfigId();
         List<OssConfigDO> list = ossConfigMapper.selectList();
         list = list.stream().peek(e -> {
             e.setUsable(DISABLE);

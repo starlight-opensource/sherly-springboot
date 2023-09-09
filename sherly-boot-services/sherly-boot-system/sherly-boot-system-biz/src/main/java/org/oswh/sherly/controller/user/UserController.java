@@ -47,11 +47,11 @@ public class UserController {
     @GetMapping("/get_one")
     @PreAuthorize("hasAnyAuthority('user:get_one')")
     @Operation(summary = "用户详情")
-    public Result<UserRespDTO> getOne(@RequestParam String userId) {
-        return Result.success(userService.getOne(userId));
+    public Result<UserRespDTO> getOne(@ParameterObject UserDetailReqDTO dto) {
+        return Result.success(userService.getOne(dto));
     }
 
-    @PutMapping("/usable")
+    @PostMapping("/usable")
     @PreAuthorize("hasAnyAuthority('user:usable')")
     @Operation(summary = "用户禁用/启用")
     public Result<?> usable(@RequestParam String userId, @RequestParam UsableEnum usable) {
@@ -67,7 +67,7 @@ public class UserController {
         return Result.success();
     }
 
-    @PutMapping("/update_one")
+    @PostMapping("/update_one")
     @PreAuthorize("hasAnyAuthority('user:update_one')")
     @Operation(summary = "用户更新")
     public Result<?> updateOne(@RequestBody @Valid UserUpdateReqDTO dto) {
@@ -75,11 +75,11 @@ public class UserController {
         return Result.success();
     }
 
-    @DeleteMapping("/remove_one")
+    @PostMapping("/remove_one")
     @PreAuthorize("hasAnyAuthority('user:remove_one')")
     @Operation(summary = "用户删除")
-    public Result<?> removeOne(@RequestParam String userId) {
-        userService.removeOne(userId);
+    public Result<?> removeOne(@RequestBody UserDeleteReqDTO dto) {
+        userService.removeOne(dto);
         return Result.success();
     }
 

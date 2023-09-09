@@ -46,10 +46,11 @@ public class RoleService {
 
     /**
      * 角色详情
-     * @param roleId
+     * @param dto
      * @return
      */
-    public RoleRespDTO getOne(String roleId) {
+    public RoleRespDTO getOne(RoleDetailReqDTO dto) {
+        String roleId = dto.getRoleId();
         RoleDO roleDO = roleMapper.selectById(roleId);
 
         // 查询菜单
@@ -105,10 +106,11 @@ public class RoleService {
 
     /**
      * 角色删除
-     * @param roleId
+     * @param dto
      */
     @Transactional(rollbackFor = Exception.class)
-    public void removeOne(String roleId) {
+    public void removeOne(RoleDeleteReqDTO dto) {
+        String roleId = dto.getRoleId();
         if (Objects.equals(roleId, 1L)) {
             throw new BizException(DELETE_ROLE_ERROR);
         }

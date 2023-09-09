@@ -167,9 +167,10 @@ public class TenantService {
 
     /**
      * 租户删除
-     * @param tenantId
+     * @param dto
      */
-    public void removeOne(String tenantId) {
+    public void removeOne(TenantDeleteReqDTO dto) {
+        String tenantId = dto.getTenantId();
         if (Objects.equals(tenantId, 1L)) {
             throw new BizException(DELETE_TENANT_ERROR);
         }
@@ -218,10 +219,11 @@ public class TenantService {
 
     /**
      * 租户菜单列表
-     * @param tenantId
+     * @param dto
      * @return
      */
-    public List<String> listMenu(String tenantId) {
+    public List<String> listMenu(TenantListReqDTO dto) {
+        String tenantId = dto.getTenantId();
         TenantDO tenantDO = tenantMapper.selectById(tenantId);
 
         SecurityUtil.setOperateTenantCode(tenantDO.getTenantCode());

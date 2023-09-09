@@ -38,15 +38,15 @@ public class OssConfigController {
     @GetMapping("/get_one")
     @PreAuthorize("hasAnyAuthority('oss_config:get_one')")
     @Operation(summary = "对象存储配置详情")
-    public Result<OssConfigRespDTO> getOne(@RequestParam String configId) {
-        return Result.success(ossConfigService.getOne(configId));
+    public Result<OssConfigRespDTO> getOne(@ParameterObject OssConfigDetailReqDTO dto) {
+        return Result.success(ossConfigService.getOne(dto));
     }
 
-    @PutMapping("/enable_one")
+    @PostMapping("/enable_one")
     @PreAuthorize("hasAnyAuthority('oss_config:enable_one')")
     @Operation(summary = "对象存储配置激活")
-    public Result<?> enableOne(@RequestParam String configId) {
-        ossConfigService.enableOne(configId);
+    public Result<?> enableOne(@RequestBody OssConfigEnableReqDTO dto) {
+        ossConfigService.enableOne(dto);
         return Result.success();
     }
 
@@ -58,7 +58,7 @@ public class OssConfigController {
         return Result.success();
     }
 
-    @PutMapping("/update_one")
+    @PostMapping("/update_one")
     @PreAuthorize("hasAnyAuthority('oss_config:update_one')")
     @Operation(summary = "对象存储配置更新")
     public Result updateOne(@RequestBody @Valid OssConfigUpdateReqDTO dto) {
@@ -66,11 +66,11 @@ public class OssConfigController {
         return Result.success();
     }
 
-    @DeleteMapping("/remove_one")
+    @PostMapping("/remove_one")
     @PreAuthorize("hasAnyAuthority('oss_config:remove_one')")
     @Operation(summary = "对象存储配置删除")
-    public Result removeOne(@RequestParam String configId) {
-        ossConfigService.removeOne(configId);
+    public Result removeOne(@RequestParam OssConfigDeleteReqDTO dto) {
+        ossConfigService.removeOne(dto);
         return Result.success();
     }
 }

@@ -50,21 +50,21 @@ public class ScheduleTaskController {
         return Result.success();
     }
 
-    @DeleteMapping("/remove_one")
+    @PostMapping("/remove_one")
     @Operation(summary = "定时任务删除")
     public Result<?> removeOne(@RequestParam String scheduleTaskId) {
         scheduleTaskManager.removeOne(scheduleTaskId);
         return Result.success();
     }
 
-    @PutMapping("/update_one")
+    @PostMapping("/update_one")
     @Operation(summary = "定时任务更新")
     public Result<?> updateOne(@RequestBody ScheduleTaskUpdateReqDTO dto) {
         scheduleTaskManager.updateOne(dto);
         return Result.success();
     }
 
-    @PutMapping("/enable_one")
+    @PostMapping("/enable_one")
     @Operation(summary = "定时任务禁用/启用")
     public Result<?> enableOne(@RequestParam String scheduleTaskId, @RequestParam UsableEnum enable) {
         scheduleTaskManager.enableOne(scheduleTaskId, enable);

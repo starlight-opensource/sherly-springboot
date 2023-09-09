@@ -114,10 +114,11 @@ public class UserService {
 
     /**
      * 用户详情
-     * @param userId
+     * @param dto
      * @return
      */
-    public UserRespDTO getOne(String userId) {
+    public UserRespDTO getOne(UserDetailReqDTO dto) {
+        String userId = dto.getUserId();
 
         UserDO userDO = userMapper.selectById(userId);
 
@@ -199,10 +200,11 @@ public class UserService {
 
     /**
      * 用户删除
-     * @param userId
+     * @param dto
      */
     @Transactional(rollbackFor = Exception.class)
-    public void removeOne(String userId) {
+    public void removeOne(UserDeleteReqDTO dto) {
+        String userId = dto.getUserId();
         if (Objects.equals(userId, "1")) {
             throw new BizException(DELETE_USER_ERROR);
         }

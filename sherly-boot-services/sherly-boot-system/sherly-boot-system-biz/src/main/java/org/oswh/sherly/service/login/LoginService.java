@@ -13,6 +13,7 @@ import org.oswh.sherly.common.modules.security.model.SecurityModel;
 import org.oswh.sherly.common.modules.security.util.SecurityUtil;
 import org.oswh.sherly.common.util.IpUtil;
 import org.oswh.sherly.common.util.JwtUtil;
+import org.oswh.sherly.controller.login.dto.AccountUserListReqDTO;
 import org.oswh.sherly.controller.login.dto.LoginReqDTO;
 import org.oswh.sherly.controller.login.dto.LoginRespDTO;
 import org.oswh.sherly.controller.login.dto.LoginTenantRespDTO;
@@ -84,6 +85,7 @@ public class LoginService {
 
     /**
      * 登录
+     *
      * @param dto
      * @param request
      * @return
@@ -129,6 +131,7 @@ public class LoginService {
 
     /**
      * 处理登录时携带租户code情况
+     *
      * @param dto
      */
     private void dealWithTenantCode(LoginReqDTO dto) {
@@ -158,6 +161,7 @@ public class LoginService {
 
     /**
      * 更新用户登录信息
+     *
      * @param securityModel
      * @param request
      */
@@ -176,11 +180,12 @@ public class LoginService {
 
     /**
      * 可用租户列表
-     * @param phone
+     *
+     * @param dto
      * @return
      */
-    public List<LoginTenantRespDTO> availableList(String phone) {
-
+    public List<LoginTenantRespDTO> availableList(AccountUserListReqDTO dto) {
+        String phone = dto.getPhone();
         AccountUserDO accountUserDO = accountUserMapper.getByPhone(phone);
         List<String> tenantCodes = StrUtil.split(accountUserDO.getTenantData(), ",");
         List<TenantDO> tenantDOs = tenantMapper.listAvailableByTenantCodes(tenantCodes);
@@ -240,6 +245,7 @@ public class LoginService {
 
     /**
      * 可用租户列表
+     *
      * @param dto
      * @return
      */
