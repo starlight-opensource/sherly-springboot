@@ -22,7 +22,7 @@ import javax.annotation.Resource;
  * @date 2022/12/5
  */
 @RestController
-@RequestMapping("/api/schedule_task_log")
+@RequestMapping("/schedule_task_log")
 @Tag(name = "定时任务日志相关")
 @Validated
 public class ScheduleTaskLogController {
@@ -38,7 +38,7 @@ public class ScheduleTaskLogController {
 
     @GetMapping("/get_one")
     @Operation(summary = "定时任务日志详情")
-    public Result<ScheduleTaskLogRespDTO> getOne(@RequestParam Long scheduleTaskLogId) {
+    public Result<ScheduleTaskLogRespDTO> getOne(@RequestParam String scheduleTaskLogId) {
         return Result.success(scheduleTaskLogManager.getOne(scheduleTaskLogId));
     }
 }

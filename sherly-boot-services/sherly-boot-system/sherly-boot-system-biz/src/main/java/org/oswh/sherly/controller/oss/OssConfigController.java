@@ -19,7 +19,7 @@ import javax.validation.Valid;
  * @date 2022/6/24
  */
 @RestController
-@RequestMapping("/api/oss_config")
+@RequestMapping("/oss_config")
 @Tag(name = "对象存储配置相关")
 @Validated
 public class OssConfigController {
@@ -38,14 +38,14 @@ public class OssConfigController {
     @GetMapping("/get_one")
     @PreAuthorize("hasAnyAuthority('oss_config:get_one')")
     @Operation(summary = "对象存储配置详情")
-    public Result<OssConfigRespDTO> getOne(@RequestParam Long configId) {
+    public Result<OssConfigRespDTO> getOne(@RequestParam String configId) {
         return Result.success(ossConfigService.getOne(configId));
     }
 
     @PutMapping("/enable_one")
     @PreAuthorize("hasAnyAuthority('oss_config:enable_one')")
     @Operation(summary = "对象存储配置激活")
-    public Result<?> enableOne(@RequestParam Long configId) {
+    public Result<?> enableOne(@RequestParam String configId) {
         ossConfigService.enableOne(configId);
         return Result.success();
     }
@@ -69,7 +69,7 @@ public class OssConfigController {
     @DeleteMapping("/remove_one")
     @PreAuthorize("hasAnyAuthority('oss_config:remove_one')")
     @Operation(summary = "对象存储配置删除")
-    public Result removeOne(@RequestParam Long configId) {
+    public Result removeOne(@RequestParam String configId) {
         ossConfigService.removeOne(configId);
         return Result.success();
     }

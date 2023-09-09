@@ -21,7 +21,7 @@ import javax.annotation.Resource;
  * @date 2022/12/5
  */
 @RestController
-@RequestMapping("/api/schedule_task")
+@RequestMapping("/schedule_task")
 @Tag(name = "定时任务相关")
 @Validated
 public class ScheduleTaskController {

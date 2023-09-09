@@ -47,7 +47,7 @@ public class UserSelfRespDTO {
 
     /** 部门编号 */
     @Schema(description = "部门编号")
-    private Long departmentId;
+    private String departmentId;
 
     /** 部门名称 */
     @Schema(description = "部门名称")

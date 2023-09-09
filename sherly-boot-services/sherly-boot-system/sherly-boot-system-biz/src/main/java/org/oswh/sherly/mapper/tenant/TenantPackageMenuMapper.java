@@ -27,7 +27,7 @@ public interface TenantPackageMenuMapper extends SherlyMapper<TenantPackageMenuD
      * @param tenantPackageId
      * @return
      */
-    default List<TenantPackageMenuDO> listByTenantPackageId(Long tenantPackageId) {
+    default List<TenantPackageMenuDO> listByTenantPackageId(String tenantPackageId) {
         return selectList(TenantPackageMenuDO::getTenantPackageId, tenantPackageId);
     }
 }

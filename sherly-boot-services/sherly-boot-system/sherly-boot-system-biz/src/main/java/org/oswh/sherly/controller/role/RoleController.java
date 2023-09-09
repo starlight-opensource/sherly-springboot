@@ -20,7 +20,7 @@ import java.util.List;
  * @date 2022/3/24
  */
 @RestController
-@RequestMapping("/api/role")
+@RequestMapping("/role")
 @Tag(name = "角色相关")
 @Validated
 public class RoleController {

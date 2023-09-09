@@ -99,7 +99,7 @@ public class TenantPackageService {
      * @param tenantPackageId
      * @param usable
      */
-    public void usable(Long tenantPackageId, UsableEnum usable) {
+    public void usable(String tenantPackageId, UsableEnum usable) {
         tenantPackageMapper.usable(tenantPackageId, usable);
     }
 
@@ -108,7 +108,7 @@ public class TenantPackageService {
      * @param tenantPackageId
      * @return
      */
-    public TenantPackageRespDTO getOne(Long tenantPackageId) {
+    public TenantPackageRespDTO getOne(String tenantPackageId) {
         TenantPackageDO tenantPackageDO = tenantPackageMapper.selectById(tenantPackageId);
         TenantPackageRespDTO tenantPackageRespDTO =TenantPackageConvertor.convertToRespDTO(tenantPackageDO);
         List<TenantPackageMenuDO> tenantPackageMenuDOs = tenantPackageMenuMapper.listByTenantPackageId(tenantPackageId);

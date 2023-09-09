@@ -169,7 +169,7 @@ public class TenantService {
      * 租户删除
      * @param tenantId
      */
-    public void removeOne(Long tenantId) {
+    public void removeOne(String tenantId) {
         if (Objects.equals(tenantId, 1L)) {
             throw new BizException(DELETE_TENANT_ERROR);
         }
@@ -221,7 +221,7 @@ public class TenantService {
      * @param tenantId
      * @return
      */
-    public List<String> listMenu(Long tenantId) {
+    public List<String> listMenu(String tenantId) {
         TenantDO tenantDO = tenantMapper.selectById(tenantId);
 
         SecurityUtil.setOperateTenantCode(tenantDO.getTenantCode());

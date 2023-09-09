@@ -50,7 +50,7 @@ public class OssConfigService {
      * @param configId
      * @return
      */
-    public OssConfigRespDTO getOne(Long configId) {
+    public OssConfigRespDTO getOne(String configId) {
         OssConfigDO ossConfigDO = ossConfigMapper.selectById(configId);
         OssClientConfig config = ossConfigDO.getConfig();
         String configStr = JSONUtil.toJsonStr(config);
@@ -105,7 +105,7 @@ public class OssConfigService {
      *
      * @param configId
      */
-    public void removeOne(Long configId) {
+    public void removeOne(String configId) {
         OssConfigDO config = ossConfigMapper.selectById(configId);
         ossConfigMapper.deleteById(configId);
         if (Objects.equals(config.getUsable(), ENABLE)) {
@@ -119,7 +119,7 @@ public class OssConfigService {
      *
      * @param configId
      */
-    public void enableOne(Long configId) {
+    public void enableOne(String configId) {
         List<OssConfigDO> list = ossConfigMapper.selectList();
         list = list.stream().peek(e -> {
             e.setUsable(DISABLE);

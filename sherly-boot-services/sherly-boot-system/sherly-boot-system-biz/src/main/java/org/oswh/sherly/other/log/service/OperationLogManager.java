@@ -32,7 +32,7 @@ public interface OperationLogManager {
      * @param logId
      * @return
      */
-    OperationLogRespDTO getOne(Long logId);
+    OperationLogRespDTO getOne(String logId);
 
     /**
      * 日志清空

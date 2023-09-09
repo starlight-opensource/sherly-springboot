@@ -19,7 +19,7 @@ import javax.validation.Valid;
  * @date 2022/6/8
  */
 @RestController
-@RequestMapping("/api/email")
+@RequestMapping("/email")
 @Tag(name = "邮件相关")
 @Validated
 public class EmailController {

@@ -21,7 +21,7 @@ import javax.annotation.Resource;
  * @date 2022/7/14
  */
 @RestController
-@RequestMapping("/api/operation_log")
+@RequestMapping("/operation_log")
 @Tag(name = "操作日志相关")
 @Validated
 public class OperationLogController {
@@ -41,7 +41,7 @@ public class OperationLogController {
     @PreAuthorize("hasAnyAuthority('operation_log:get_one')")
     @Operation(summary = "操作日志详情")
     @SherlyLog(noRecord = true)
-    public Result<OperationLogRespDTO> getOne(@RequestParam Long logId) {
+    public Result<OperationLogRespDTO> getOne(@RequestParam String logId) {
         return Result.success(operationLogManager.getOne(logId));
     }
 

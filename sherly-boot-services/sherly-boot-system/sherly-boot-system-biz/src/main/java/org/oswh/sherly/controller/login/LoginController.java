@@ -23,7 +23,6 @@ import java.util.List;
  */
 @RestController
 @Tag(name = "登录相关")
-@RequestMapping("/api")
 @Validated
 public class LoginController {
 

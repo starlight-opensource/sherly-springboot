@@ -22,7 +22,7 @@ import java.util.List;
  * @date 2022/3/18
  */
 @RestController
-@RequestMapping("/api/user")
+@RequestMapping("/user")
 @Tag(name = "用户相关")
 @Validated
 public class UserController {
@@ -78,7 +78,7 @@ public class UserController {
     @DeleteMapping("/remove_one")
     @PreAuthorize("hasAnyAuthority('user:remove_one')")
     @Operation(summary = "用户删除")
-    public Result<?> removeOne(@RequestParam Long userId) {
+    public Result<?> removeOne(@RequestParam String userId) {
         userService.removeOne(userId);
         return Result.success();
     }

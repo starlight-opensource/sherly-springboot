@@ -18,7 +18,7 @@ import javax.annotation.Resource;
  */
 @RestController
 @Tag(name = "通用控制器")
-@RequestMapping("/api/generic")
+@RequestMapping("/generic")
 @Validated
 public class GenericController {
 

@@ -25,7 +25,7 @@ import java.net.URLEncoder;
  * @date 2022/6/26
  */
 @RestController
-@RequestMapping("/api/oss")
+@RequestMapping("/oss")
 @Tag(name = "对象存储相关")
 @Validated
 public class OssController {
@@ -73,7 +73,7 @@ public class OssController {
     @DeleteMapping("/remove_one")
     @PreAuthorize("hasAnyAuthority('oss:remove_one')")
     @Operation(summary = "文件删除")
-    public Result removeOne(@RequestParam Long fileId) {
+    public Result removeOne(@RequestParam String fileId) {
         ossManager.removeOne(fileId);
         return Result.success();
     }

@@ -23,7 +23,7 @@ import javax.validation.Valid;
  * @date 2022/7/13
  */
 @RestController
-@RequestMapping("/api/user_self")
+@RequestMapping("/user_self")
 @Tag(name = "个人中心相关")
 @Validated
 public class UserSelfController {
