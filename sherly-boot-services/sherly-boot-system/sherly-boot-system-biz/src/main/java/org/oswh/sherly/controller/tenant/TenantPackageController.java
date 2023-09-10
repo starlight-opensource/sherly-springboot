@@ -41,14 +41,14 @@ public class TenantPackageController {
         return Result.success();
     }
 
-    @DeleteMapping("/remove_one")
+    @PostMapping("/remove_one")
     @Operation(summary = "租户套餐删除")
     public Result<?> removeOne(@RequestParam String tenantPackageId) {
         tenantPackageService.removeOne(tenantPackageId);
         return Result.success();
     }
 
-    @PutMapping("/update_one")
+    @PostMapping("/update_one")
     @Operation(summary = "租户套餐更新")
     public Result<?> updateOne(@RequestBody @Valid TenantPackageUpdateReqDTO dto) {
         tenantPackageService.updateOne(dto);
@@ -63,11 +63,11 @@ public class TenantPackageController {
 
     @GetMapping("/get_one")
     @Operation(summary = "租户套餐菜单详情")
-    public Result<TenantPackageRespDTO> getOne(@RequestParam String tenantPackageId) {
-        return Result.success(tenantPackageService.getOne(tenantPackageId));
+    public Result<TenantPackageRespDTO> getOne(@ParameterObject TenantDetailReqDTO dto) {
+        return Result.success(tenantPackageService.getOne(dto));
     }
 
-    @PutMapping("/usable")
+    @PostMapping("/usable")
     @Operation(summary = "租户套餐可用性")
     public Result<?> usable(@RequestParam String tenantPackageId, @RequestParam UsableEnum usable) {
         tenantPackageService.usable(tenantPackageId, usable);

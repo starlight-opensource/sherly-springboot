@@ -53,12 +53,7 @@ public class MenuRespDTO {
     @Schema(description = "排序")
     private Integer sort;
 
-    /**
-     * 类目状态
-     * 等价理解为可用性
-     */
-    @NotNull
-    private UsableEnum usable;
+
 
     /**
      * 显示状态

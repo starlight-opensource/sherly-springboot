@@ -58,14 +58,14 @@ public class MenuDetailRespDTO {
      * 当设置为 true，该菜单不会展示在侧边栏，但是路由还是存在。例如说，一些独立的编辑页面 /edit/1024 等等
      */
     @Schema(description = "显示状态")
-    private BooleanEnum visible;
+    private UsableEnum visible;
 
     /**
      * 总是显示
      * 如果为 false，当该菜单只有一个子菜单时，不展示自己，直接展示子菜单
      */
     @Schema(description = "总是显示")
-    private BooleanEnum alwaysShow;
+    private UsableEnum  alwaysShow;
 
     /**
      * 缓存状态
@@ -73,5 +73,5 @@ public class MenuDetailRespDTO {
      * 注意：如果开启缓存，则必须填写 componentName，否则无法缓存
      */
     @Schema(description = "缓存状态")
-    private BooleanEnum keepAlive;
+    private UsableEnum keepAlive;
 }

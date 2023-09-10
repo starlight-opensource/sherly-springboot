@@ -105,10 +105,11 @@ public class TenantPackageService {
 
     /**
      * 租户套餐详情
-     * @param tenantPackageId
+     * @param dto
      * @return
      */
-    public TenantPackageRespDTO getOne(String tenantPackageId) {
+    public TenantPackageRespDTO getOne(TenantDetailReqDTO dto) {
+        String tenantPackageId = dto.getTenantPackageId();
         TenantPackageDO tenantPackageDO = tenantPackageMapper.selectById(tenantPackageId);
         TenantPackageRespDTO tenantPackageRespDTO =TenantPackageConvertor.convertToRespDTO(tenantPackageDO);
         List<TenantPackageMenuDO> tenantPackageMenuDOs = tenantPackageMenuMapper.listByTenantPackageId(tenantPackageId);
