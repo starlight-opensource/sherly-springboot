@@ -29,4 +29,5 @@ public interface MenuMapper extends SherlyMapper<MenuDO> {
     void removeAll();
 
 
+
 }

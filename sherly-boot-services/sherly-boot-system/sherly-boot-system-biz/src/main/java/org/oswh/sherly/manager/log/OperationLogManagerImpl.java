@@ -4,6 +4,7 @@ package org.oswh.sherly.manager.log;
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.oswh.sherly.common.model.PageResult;
+import org.oswh.sherly.controller.log.dto.OperationLogDeleteReqDTO;
 import org.oswh.sherly.controller.log.dto.OperationLogPageReqDTO;
 import org.oswh.sherly.controller.log.dto.OperationLogPageRespDTO;
 import org.oswh.sherly.controller.log.dto.OperationLogRespDTO;
@@ -64,7 +65,8 @@ public class OperationLogManagerImpl implements OperationLogManager {
     }
 
     @Override
-    public OperationLogRespDTO getOne(String logId) {
+    public OperationLogRespDTO getOne(OperationLogDeleteReqDTO dto) {
+        String logId = dto.getLogId();
         OperationLogDO log = operationLogMapper.selectById(logId);
         return OperationLogConvertor.convertToLogRespDTO(log);
     }

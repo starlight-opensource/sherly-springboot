@@ -2,6 +2,7 @@ package org.oswh.sherly.service.department;
 
 
 import org.oswh.sherly.common.modules.exception.BizException;
+import org.oswh.sherly.controller.department.dto.DepartmentDeleteReqDTO;
 import org.oswh.sherly.controller.department.dto.DepartmentInsertReqDTO;
 import org.oswh.sherly.controller.department.dto.DepartmentRespDTO;
 import org.oswh.sherly.controller.department.dto.DepartmentUpdateReqDTO;
@@ -36,6 +37,7 @@ public class DepartmentService {
 
     /**
      * 查询部门树
+     *
      * @return
      */
     public List<DepartmentRespDTO> listTree() {
@@ -55,6 +57,7 @@ public class DepartmentService {
 
     /**
      * 递归拼装子结点
+     *
      * @param parent
      * @param all
      * @return
@@ -68,6 +71,7 @@ public class DepartmentService {
 
     /**
      * 部门新增
+     *
      * @param dto
      */
     public void saveOne(DepartmentInsertReqDTO dto) {
@@ -84,6 +88,7 @@ public class DepartmentService {
 
     /**
      * 部门更新
+     *
      * @param dto
      */
     public void updateOne(DepartmentUpdateReqDTO dto) {
@@ -104,10 +109,12 @@ public class DepartmentService {
 
     /**
      * 部门删除
-     * @param departmentId
+     *
+     * @param dto
      */
     @Transactional(rollbackFor = Exception.class)
-    public void removeOne(String departmentId) {
+    public void removeOne(DepartmentDeleteReqDTO dto) {
+        String departmentId = dto.getDepartmentId();
         if (Objects.equals(departmentId, 1L)) {
             throw new BizException(DELETE_DEPT_ERROR);
         }

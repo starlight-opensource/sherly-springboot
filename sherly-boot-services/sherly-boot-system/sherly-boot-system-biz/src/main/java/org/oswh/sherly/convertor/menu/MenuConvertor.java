@@ -3,6 +3,7 @@ package org.oswh.sherly.convertor.menu;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 import org.oswh.sherly.controller.generic.dto.BasicMenuInfoRespDTO;
+import org.oswh.sherly.controller.menu.dto.MenuDetailRespDTO;
 import org.oswh.sherly.controller.menu.dto.MenuInsertReqDTO;
 import org.oswh.sherly.controller.menu.dto.MenuRespDTO;
 import org.oswh.sherly.controller.menu.dto.MenuUpdateReqDTO;
@@ -20,4 +21,6 @@ public interface MenuConvertor {
     MenuDO convertToDO (MenuUpdateReqDTO reqDTO);
 
     BasicMenuInfoRespDTO convertToInfoRespDTO(MenuDO menuDO);
+
+    MenuDetailRespDTO convertToDetailRespDTO(MenuDO menuDO);
 }

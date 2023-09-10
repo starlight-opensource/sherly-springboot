@@ -34,21 +34,21 @@ public class NoticeController {
         return Result.success(noticeManager.listPage(dto));
     }
 
-    @PutMapping("/clear_list")
+    @PostMapping("/clear_list")
     @Operation(summary = "消息部分设置已读")
     public Result<?> clearList(@RequestBody NoticeClearListReqDTO dto) {
         noticeManager.clearList(dto);
         return Result.success();
     }
 
-    @PutMapping("/clear_all")
+    @PostMapping("/clear_all")
     @Operation(summary = "消息全部设置已读")
     public Result<?> clearAll() {
         noticeManager.clearAll();
         return Result.success();
     }
 
-    @PutMapping("/reset_list")
+    @PostMapping("/reset_list")
     @Operation(summary = "消息部分设置未读")
     public Result<?> resetList(@RequestBody NoticeResetListReqDTO dto) {
         noticeManager.resetList(dto);

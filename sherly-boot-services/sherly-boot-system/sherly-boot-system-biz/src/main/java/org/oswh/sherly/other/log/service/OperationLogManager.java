@@ -1,6 +1,7 @@
 package org.oswh.sherly.other.log.service;
 
 import org.oswh.sherly.common.model.PageResult;
+import org.oswh.sherly.controller.log.dto.OperationLogDeleteReqDTO;
 import org.oswh.sherly.controller.log.dto.OperationLogPageReqDTO;
 import org.oswh.sherly.controller.log.dto.OperationLogPageRespDTO;
 import org.oswh.sherly.controller.log.dto.OperationLogRespDTO;
@@ -32,7 +33,7 @@ public interface OperationLogManager {
      * @param logId
      * @return
      */
-    OperationLogRespDTO getOne(String logId);
+    OperationLogRespDTO getOne(OperationLogDeleteReqDTO dto);
 
     /**
      * 日志清空

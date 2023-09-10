@@ -43,7 +43,7 @@ public class MenuController {
         return Result.success();
     }
 
-    @DeleteMapping("/remove_one")
+    @PostMapping("/remove_one")
     @PreAuthorize("hasAnyAuthority('menu:remove_one')")
     @Operation(summary = "菜单删除")
     public Result<?> removeOne(@RequestBody @Valid MenuDeleteReqDTO dto) {
@@ -51,7 +51,7 @@ public class MenuController {
         return Result.success();
     }
 
-    @PutMapping("/update_one")
+    @PostMapping("/update_one")
     @PreAuthorize("hasAnyAuthority('menu:update_one')")
     @Operation(summary = "菜单修改")
     public Result<?> updateOne(@RequestBody @Valid MenuUpdateReqDTO dto) {

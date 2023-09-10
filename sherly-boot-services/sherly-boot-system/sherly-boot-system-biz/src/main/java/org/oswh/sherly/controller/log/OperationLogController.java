@@ -4,6 +4,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.oswh.sherly.common.model.PageResult;
 import org.oswh.sherly.common.model.Result;
+import org.oswh.sherly.controller.log.dto.OperationLogDeleteReqDTO;
 import org.oswh.sherly.controller.log.dto.OperationLogPageReqDTO;
 import org.oswh.sherly.controller.log.dto.OperationLogPageRespDTO;
 import org.oswh.sherly.controller.log.dto.OperationLogRespDTO;
@@ -41,11 +42,11 @@ public class OperationLogController {
     @PreAuthorize("hasAnyAuthority('operation_log:get_one')")
     @Operation(summary = "操作日志详情")
     @SherlyLog(noRecord = true)
-    public Result<OperationLogRespDTO> getOne(@RequestParam String logId) {
-        return Result.success(operationLogManager.getOne(logId));
+    public Result<OperationLogRespDTO> getOne(@ParameterObject OperationLogDeleteReqDTO dto) {
+        return Result.success(operationLogManager.getOne(dto));
     }
 
-    @DeleteMapping("/remove_all")
+    @PostMapping("/remove_all")
     @PreAuthorize("hasAnyAuthority('operation_log:remove_all')")
     @Operation(summary = "操作日志清空")
     public Result<?> removeAll() {
