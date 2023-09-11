@@ -37,6 +37,7 @@ public class DepartmentService {
 
     /**
      * 查询部门树
+     *
      * @return
      */
     public List<DepartmentRespDTO> listTree() {
@@ -56,6 +57,7 @@ public class DepartmentService {
 
     /**
      * 递归拼装子结点
+     *
      * @param parent
      * @param all
      * @return
@@ -69,6 +71,7 @@ public class DepartmentService {
 
     /**
      * 部门新增
+     *
      * @param dto
      */
     public void saveOne(DepartmentInsertReqDTO dto) {
@@ -85,6 +88,7 @@ public class DepartmentService {
 
     /**
      * 部门更新
+     *
      * @param dto
      */
     public void updateOne(DepartmentUpdateReqDTO dto) {
@@ -105,6 +109,7 @@ public class DepartmentService {
 
     /**
      * 部门删除
+     *
      * @param dto
      */
     @Transactional(rollbackFor = Exception.class)
