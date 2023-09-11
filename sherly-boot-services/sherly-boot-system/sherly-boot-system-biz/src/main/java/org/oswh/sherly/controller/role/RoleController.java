@@ -38,8 +38,8 @@ public class RoleController {
     @GetMapping("/get_one")
     @PreAuthorize("hasAnyAuthority('role:get_one')")
     @Operation(summary = "角色详情")
-    public Result<RoleRespDTO> getOne(@RequestParam String roleId) {
-        return Result.success(roleService.getOne(roleId));
+    public Result<RoleRespDTO> getOne(@ParameterObject RoleDetailReqDTO dto) {
+        return Result.success(roleService.getOne(dto));
     }
 
     @PostMapping("/save_one")
@@ -50,7 +50,7 @@ public class RoleController {
         return Result.success();
     }
 
-    @PutMapping("/update_one")
+    @PostMapping("/update_one")
     @PreAuthorize("hasAnyAuthority('role:update_one')")
     @Operation(summary = "角色更新")
     public Result<?> updateOne(@RequestBody @Valid RoleUpdateReqDTO dto) {
@@ -58,11 +58,11 @@ public class RoleController {
         return Result.success();
     }
 
-    @DeleteMapping("/remove_one")
+    @PostMapping("/remove_one")
     @PreAuthorize("hasAnyAuthority('role:remove_one')")
     @Operation(summary = "角色删除")
-    public Result<?> removeOne(@RequestParam String roleId) {
-        roleService.removeOne(roleId);
+    public Result<?> removeOne(@RequestBody RoleDeleteReqDTO dto) {
+        roleService.removeOne(dto);
         return Result.success();
     }
 

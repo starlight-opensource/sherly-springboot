@@ -98,6 +98,7 @@ public class UserSelfService {
 
     /**
      * 用户修改密码
+     *
      * @param dto
      */
     public void updatePassword(UserUpdatePasswordReqDTO dto) {
@@ -123,6 +124,7 @@ public class UserSelfService {
 
     /**
      * 用户个人中心更新
+     *
      * @param dto
      */
     public void updateSelf(UserSelfUpdateReqDTO dto) {
@@ -133,6 +135,7 @@ public class UserSelfService {
 
     /**
      * 用户修改头像
+     *
      * @param avatarPath
      */
     public void updateAvatar(String avatarPath) {
@@ -144,6 +147,7 @@ public class UserSelfService {
 
     /**
      * 个人中心操作日志列表
+     *
      * @param dto
      * @return
      */

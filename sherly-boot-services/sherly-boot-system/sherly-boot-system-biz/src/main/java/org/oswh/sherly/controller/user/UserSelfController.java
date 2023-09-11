@@ -40,21 +40,21 @@ public class UserSelfController {
         return Result.success(userSelfService.getSelf());
     }
 
-    @PutMapping("/update_self")
+    @PostMapping("/update_self")
     @Operation(summary = "用户个人中心更新")
     public Result<?> updateSelf(@RequestBody @Valid UserSelfUpdateReqDTO dto) {
         userSelfService.updateSelf(dto);
         return Result.success();
     }
 
-    @PutMapping("/update_password")
+    @PostMapping("/update_password")
     @Operation(summary = "用户修改密码")
     public Result<?> updatePassword(@RequestBody @Valid UserUpdatePasswordReqDTO dto) {
         userSelfService.updatePassword(dto);
         return Result.success();
     }
 
-    @PutMapping("/update_avatar")
+    @PostMapping("/update_avatar")
     @Operation(summary = "用户修改头像")
     public Result<?> updateAvatar(@RequestParam MultipartFile file) {
         String avatarPath = ossManager.uploadOne(file, "avatar/");
