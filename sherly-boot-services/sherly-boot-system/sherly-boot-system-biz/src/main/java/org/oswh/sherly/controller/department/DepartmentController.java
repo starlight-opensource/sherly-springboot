@@ -3,6 +3,7 @@ package org.oswh.sherly.controller.department;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.oswh.sherly.common.model.Result;
+import org.oswh.sherly.controller.department.dto.DepartmentDeleteReqDTO;
 import org.oswh.sherly.controller.department.dto.DepartmentInsertReqDTO;
 import org.oswh.sherly.controller.department.dto.DepartmentRespDTO;
 import org.oswh.sherly.controller.department.dto.DepartmentUpdateReqDTO;
@@ -42,7 +43,7 @@ public class DepartmentController {
         return Result.success();
     }
 
-    @PutMapping("/update_one")
+    @PostMapping("/update_one")
     @PreAuthorize("hasAnyAuthority('department:update_one')")
     @Operation(summary = "部门更新")
     public Result<?> updateOne(@RequestBody @Valid DepartmentUpdateReqDTO dto) {
@@ -50,11 +51,11 @@ public class DepartmentController {
         return Result.success();
     }
 
-    @DeleteMapping("/remove_one")
+    @PostMapping("/remove_one")
     @PreAuthorize("hasAnyAuthority('department:remove_one')")
     @Operation(summary = "部门删除")
-    public Result<?> removeOne(@RequestParam String departmentId) {
-        departmentService.removeOne(departmentId);
+    public Result<?> removeOne(@RequestBody @Valid DepartmentDeleteReqDTO dto) {
+        departmentService.removeOne(dto);
         return Result.success();
     }
 }

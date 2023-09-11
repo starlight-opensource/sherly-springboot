@@ -34,7 +34,7 @@ public class UserOnlineController {
         return Result.success(userOnlineService.listAll(dto));
     }
 
-    @DeleteMapping("/force_quit")
+    @PostMapping("/force_quit")
     @PreAuthorize("hasAnyAuthority('user_online:force_quit')")
     @Operation(summary = "强制退出")
     public Result<?> forceQuit(@RequestParam String sessionId) {

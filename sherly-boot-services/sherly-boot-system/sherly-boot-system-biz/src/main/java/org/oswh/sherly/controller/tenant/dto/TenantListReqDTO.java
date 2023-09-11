@@ -7,7 +7,7 @@ import javax.validation.constraints.NotNull;
 
 @Data
 public class TenantListReqDTO {
-
+    /** 租户id */
     @Schema(description = "租户id")
     @NotNull
     private String tenantId;

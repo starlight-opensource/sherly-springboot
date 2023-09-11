@@ -45,7 +45,7 @@ public class OperationLogController {
         return Result.success(operationLogManager.getOne(logId));
     }
 
-    @DeleteMapping("/remove_all")
+    @PostMapping("/remove_all")
     @PreAuthorize("hasAnyAuthority('operation_log:remove_all')")
     @Operation(summary = "操作日志清空")
     public Result<?> removeAll() {

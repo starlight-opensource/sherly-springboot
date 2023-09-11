@@ -70,7 +70,7 @@ public class OssController {
         return Result.success(ossManager.accessUrl(path));
     }
 
-    @DeleteMapping("/remove_one")
+    @PostMapping("/remove_one")
     @PreAuthorize("hasAnyAuthority('oss:remove_one')")
     @Operation(summary = "文件删除")
     public Result removeOne(@RequestParam String fileId) {

@@ -8,8 +8,7 @@ import javax.validation.constraints.NotNull;
 @Data
 public class TenantDeleteReqDTO {
 
-    /** 租户id */
-    @NotNull
     @Schema(description = "租户id")
+    @NotNull
     private String tenantId;
 }

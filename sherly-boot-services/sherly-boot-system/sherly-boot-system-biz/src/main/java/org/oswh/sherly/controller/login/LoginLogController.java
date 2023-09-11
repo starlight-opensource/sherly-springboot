@@ -9,10 +9,7 @@ import org.oswh.sherly.controller.log.dto.LoginLogPageRespDTO;
 import org.oswh.sherly.manager.log.LoginLogManager;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
 
@@ -36,7 +33,7 @@ public class LoginLogController {
         return Result.success(loginLogManager.listPage(dto));
     }
 
-    @DeleteMapping("/remove_all")
+    @PostMapping("/remove_all")
     @PreAuthorize("hasAnyAuthority('login_log:remove_all')")
     @Operation(summary = "登录日志清空")
     public Result<?> removeAll() {

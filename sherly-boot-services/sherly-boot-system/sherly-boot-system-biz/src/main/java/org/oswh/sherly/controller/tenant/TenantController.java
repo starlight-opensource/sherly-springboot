@@ -45,7 +45,7 @@ public class TenantController {
         return Result.success();
     }
 
-    @PutMapping("/update_one")
+    @PostMapping("/update_one")
     @PreAuthorize("hasAnyAuthority('tenant:update_one')")
     @Operation(summary = "租户更新")
     public Result<?> updateOne(@RequestBody @Valid TenantUpdateReqDTO dto) {
@@ -53,15 +53,15 @@ public class TenantController {
         return Result.success();
     }
 
-    @DeleteMapping("/remove_one")
+    @PostMapping("/remove_one")
     @PreAuthorize("hasAnyAuthority('tenant:remove_one')")
     @Operation(summary = "租户删除")
-    public Result<?> removeOne(@RequestParam String tenantId) {
-        tenantService.removeOne(tenantId);
+    public Result<?> removeOne(@RequestBody TenantDeleteReqDTO dto) {
+        tenantService.removeOne(dto);
         return Result.success();
     }
 
-    @PutMapping("/update_menu")
+    @PostMapping("/update_menu")
     @PreAuthorize("hasAnyAuthority('tenant:update_menu')")
     @Operation(summary = "租户菜单更新")
     public Result<?> updateMenu(@RequestBody @Valid TenantMenuUpdateReqDTO dto) {
@@ -72,8 +72,8 @@ public class TenantController {
     @GetMapping("/list_menu")
     @PreAuthorize("hasAnyAuthority('tenant:list_menu')")
     @Operation(summary = "租户菜单列表")
-    public Result<List<String>> listMenu(@RequestParam String tenantId) {
-        return Result.success(tenantService.listMenu(tenantId));
+    public Result<List<String>> listMenu(@ParameterObject TenantListReqDTO dto) {
+        return Result.success(tenantService.listMenu(dto));
     }
 
     @GetMapping("/list_export")

@@ -53,12 +53,7 @@ public class MenuRespDTO {
     @Schema(description = "排序")
     private Integer sort;
 
-    /**
-     * 类目状态
-     * 等价理解为可用性
-     */
-    @NotNull
-    private UsableEnum usable;
+
 
     /**
      * 显示状态
@@ -86,6 +81,10 @@ public class MenuRespDTO {
     /** 创建时间 */
     @Schema(description = "创建时间")
     private Date createTime;
+
+    /** 类目状态 */
+    @Schema(description = "类目状态")
+    private UsableEnum usable;
 
     private List<MenuRespDTO> children;
 }
