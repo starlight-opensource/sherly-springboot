@@ -10,6 +10,7 @@ import org.oswh.sherly.controller.user.dto.UserSelfUpdateReqDTO;
 import org.oswh.sherly.controller.user.dto.UserUpdatePasswordReqDTO;
 import org.oswh.sherly.core.model.PageResult;
 import org.oswh.sherly.core.modules.exception.BizException;
+import org.oswh.sherly.core.modules.log.model.OperationLogDO;
 import org.oswh.sherly.core.modules.security.util.SecurityUtil;
 import org.oswh.sherly.manager.oss.OssManager;
 import org.oswh.sherly.mapper.department.DepartmentMapper;

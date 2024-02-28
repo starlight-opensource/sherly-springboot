@@ -7,7 +7,7 @@ import org.oswh.sherly.controller.login.dto.LoginReqDTO;
 import org.oswh.sherly.controller.login.dto.LoginRespDTO;
 import org.oswh.sherly.controller.login.dto.LoginTenantRespDTO;
 import org.oswh.sherly.core.model.Result;
-import org.oswh.sherly.other.log.annotation.SherlyLog;
+import org.oswh.sherly.core.modules.log.annotation.SherlyLog;
 import org.oswh.sherly.service.login.LoginService;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;

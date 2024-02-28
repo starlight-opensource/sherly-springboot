@@ -1,4 +1,4 @@
-package org.oswh.sherly.other.log.annotation;
+package org.oswh.sherly.core.modules.log.annotation;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

@@ -5,9 +5,9 @@ package org.oswh.sherly.core.constants;
  * @author 谷子毅
  * @date 2022/4/2
  */
-public class SqlParam {
+public interface SqlParam {
 
-    public static final String DATABASE = "${database}";
+    String DATABASE = "${database}";
 
-    public static final String TABLE = "${table}";
+    String TABLE = "${table}";
 }

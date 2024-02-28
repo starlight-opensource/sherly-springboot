@@ -2,8 +2,6 @@ sherly:
   common-dbs:
     - ge_account_user
     - ge_tenant
-    - ge_schedule_task
-    - ge_schedule_task_log
 
 spring:
   profiles:
@@ -26,9 +24,6 @@ spring:
     multipart:
       max-file-size: 2MB
       max-request-size: 2MB
-
-  liquibase:
-    enabled: false
 
 # mybatis-plus配置
 mybatis-plus:

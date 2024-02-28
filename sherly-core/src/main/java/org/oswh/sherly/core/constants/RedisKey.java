@@ -5,11 +5,11 @@ package org.oswh.sherly.core.constants;
  * @author 谷子毅
  * @date 2022/4/28
  */
-public class RedisKey {
+public interface RedisKey {
 
     /** 账户用户信息 【session:UUID】 */
-    public static final String SESSION_ID = "session:";
+    String SESSION_ID = "session:";
 
     /** 账户用户信息 【userOnline:UUID】 */
-    public static final String USER_ONLINE = "userOnline:";
+    String USER_ONLINE = "userOnline:";
 }

@@ -1,4 +1,4 @@
-package org.oswh.sherly.model;
+package org.oswh.sherly.core.modules.log.model;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;

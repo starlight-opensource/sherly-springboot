@@ -1,24 +1,16 @@
-package org.oswh.sherly.other.log.service;
+package org.oswh.sherly.manager.log;
 
 import org.oswh.sherly.controller.log.dto.OperationLogPageReqDTO;
 import org.oswh.sherly.controller.log.dto.OperationLogPageRespDTO;
 import org.oswh.sherly.controller.log.dto.OperationLogRespDTO;
 import org.oswh.sherly.core.model.PageResult;
-import org.oswh.sherly.model.OperationLogDO;
-import org.springframework.scheduling.annotation.Async;
+import org.oswh.sherly.core.modules.log.service.OperationLogCoreManager;
 
 /**
  * @author 谷子毅
- * @date 2022/7/14
+ * @date 2024/2/28
  */
-public interface OperationLogManager {
-
-    /**
-     * 日志记录
-     * @param operationLogDO
-     */
-    @Async
-    void saveOne(OperationLogDO operationLogDO);
+public interface OperationLogManager extends OperationLogCoreManager {
 
     /**
      * 日志分页

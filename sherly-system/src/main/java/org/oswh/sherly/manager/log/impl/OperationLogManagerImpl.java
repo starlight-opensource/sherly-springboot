@@ -1,4 +1,4 @@
-package org.oswh.sherly.manager.log;
+package org.oswh.sherly.manager.log.impl;
 
 
 import cn.hutool.core.util.StrUtil;
@@ -9,11 +9,11 @@ import org.oswh.sherly.controller.log.dto.OperationLogRespDTO;
 import org.oswh.sherly.controller.user.dto.UserSelectReqDTO;
 import org.oswh.sherly.controller.user.dto.UserSelectRespDTO;
 import org.oswh.sherly.core.model.PageResult;
+import org.oswh.sherly.core.modules.log.model.OperationLogDO;
+import org.oswh.sherly.manager.log.OperationLogManager;
 import org.oswh.sherly.mapper.log.OperationLogMapper;
 import org.oswh.sherly.mapper.user.UserMapper;
-import org.oswh.sherly.model.OperationLogDO;
 import org.oswh.sherly.model.UserDO;
-import org.oswh.sherly.other.log.service.OperationLogManager;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;

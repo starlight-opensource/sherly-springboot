@@ -4,7 +4,7 @@ import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 import org.oswh.sherly.controller.log.dto.OperationLogPageRespDTO;
 import org.oswh.sherly.controller.log.dto.OperationLogRespDTO;
-import org.oswh.sherly.model.OperationLogDO;
+import org.oswh.sherly.core.modules.log.model.OperationLogDO;
 
 @Mapper
 public interface OperationLogConvertor {

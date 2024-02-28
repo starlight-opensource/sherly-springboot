@@ -8,14 +8,6 @@ package org.oswh.sherly.core.constants;
  */
 public interface CommonConstants {
 
-    /*=============================布尔真假========================*/
-
-    /** 真 */
-    String TRUE = "true";
-
-    /** 假 */
-    String FALSE = "false";
-
     /*=============================树形结构========================*/
 
     /** 顶级节点的父编号 */

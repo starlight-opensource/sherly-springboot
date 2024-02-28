@@ -15,7 +15,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-import static org.oswh.sherly.core.constants.CommonConstants.FALSE;
 import static org.oswh.sherly.core.modules.exception.enums.CommonErrorEnum.DEMO_ENV;
 
 /**
@@ -33,7 +32,7 @@ public class TestAop {
 
     @Around("pointCut()")
     public Object around(ProceedingJoinPoint joinPoint) throws Throwable {
-        if (Objects.equals(FALSE, GlobalPropertiesUtil.SHERLY_PROPERTIES.getDemoEnv())) {
+        if (Objects.equals("false", GlobalPropertiesUtil.SHERLY_PROPERTIES.getDemoEnv())) {
             return joinPoint.proceed();
         }
         List<String> enableUris = new ArrayList<>();

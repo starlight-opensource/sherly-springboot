@@ -8,7 +8,6 @@ import org.oswh.sherly.core.modules.projectconfig.util.GlobalPropertiesUtil;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.oswh.sherly.core.constants.CommonConstants.FALSE;
 import static org.oswh.sherly.core.modules.exception.enums.CommonErrorEnum.SUCCESS;
 import static org.oswh.sherly.core.modules.exception.enums.CommonErrorEnum.UNKNOWN;
 
@@ -98,7 +97,7 @@ public class Result<T> {
 
     private static List<String> parseException(Exception e) {
         // 如果是生产环境，则不解析异常栈
-        if (FALSE.equals(GlobalPropertiesUtil.SHERLY_PROPERTIES.getDevFlag())) {
+        if ("false".equals(GlobalPropertiesUtil.SHERLY_PROPERTIES.getDevFlag())) {
 
             return null;
         }

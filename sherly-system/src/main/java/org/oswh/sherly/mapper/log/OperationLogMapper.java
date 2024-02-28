@@ -3,9 +3,9 @@ package org.oswh.sherly.mapper.log;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.apache.ibatis.annotations.Delete;
 import org.oswh.sherly.controller.log.dto.OperationLogPageReqDTO;
+import org.oswh.sherly.core.modules.log.model.OperationLogDO;
 import org.oswh.sherly.core.modules.mybatisplus.mapper.SherlyMapper;
 import org.oswh.sherly.core.modules.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
-import org.oswh.sherly.model.OperationLogDO;
 import org.springframework.stereotype.Repository;
 
 /**

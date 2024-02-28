@@ -5,8 +5,8 @@ package org.oswh.sherly.core.constants;
  * @author 谷子毅
  * @date 2022/4/2
  */
-public class SqlStatement {
+public interface SqlStatement {
     /** 创建租户 */
-    public static final String CREATE_TENANT = "create-tenant";
+    String CREATE_TENANT = "create-tenant";
 
 }

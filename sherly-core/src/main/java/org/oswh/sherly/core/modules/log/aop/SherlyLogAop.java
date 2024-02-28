@@ -1,4 +1,4 @@
-package org.oswh.sherly.other.log.aop;
+package org.oswh.sherly.core.modules.log.aop;
 
 import cn.hutool.http.useragent.UserAgent;
 import cn.hutool.http.useragent.UserAgentUtil;
@@ -11,16 +11,17 @@ import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Pointcut;
 import org.aspectj.lang.reflect.MethodSignature;
 import org.oswh.sherly.core.enums.LogTypeEnum;
+import org.oswh.sherly.core.modules.log.annotation.SherlyLog;
+import org.oswh.sherly.core.modules.log.model.OperationLogDO;
+import org.oswh.sherly.core.modules.log.service.OperationLogCoreManager;
 import org.oswh.sherly.core.modules.security.util.SecurityUtil;
 import org.oswh.sherly.core.util.IpUtil;
-import org.oswh.sherly.model.OperationLogDO;
-import org.oswh.sherly.other.log.annotation.SherlyLog;
-import org.oswh.sherly.other.log.service.OperationLogManager;
 import org.springframework.stereotype.Component;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 import org.springframework.web.multipart.MultipartFile;
 
+import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.lang.reflect.Method;
@@ -39,13 +40,10 @@ import static org.oswh.sherly.core.enums.LogTypeEnum.NORMAL;
 @Component
 public class SherlyLogAop {
 
-    private final OperationLogManager operationLogManager;
+    @Resource
+    OperationLogCoreManager operationLogCoreManager;
 
     ThreadLocal<Long> recordTime = new ThreadLocal<>();
-
-    public SherlyLogAop(OperationLogManager operationLogManager) {
-        this.operationLogManager = operationLogManager;
-    }
 
     @Pointcut("execution(* org.oswh.sherly..*Controller.*(..))")
     public void pointCut() {}
@@ -123,7 +121,7 @@ public class SherlyLogAop {
         operationLogDO.setCreateTime(new Date(createTimeMills));
         operationLogDO.setCreateUserId(SecurityUtil.getUserId());
 
-        operationLogManager.saveOne(operationLogDO);
+        operationLogCoreManager.saveOne(operationLogDO);
     }
 
     /**
