@@ -1,0 +1,15 @@
+package org.oswh.sherly.core.constants;
+
+/**
+ * redis key 常量
+ * @author 谷子毅
+ * @date 2022/4/28
+ */
+public class RedisKey {
+
+    /** 账户用户信息 【session:UUID】 */
+    public static final String SESSION_ID = "session:";
+
+    /** 账户用户信息 【userOnline:UUID】 */
+    public static final String USER_ONLINE = "userOnline:";
+}

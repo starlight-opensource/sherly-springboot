@@ -10,8 +10,8 @@
     <version>1.2</version>
 
     <modules>
-        <module>sherly-boot-core</module>
-        <module>sherly-boot-services</module>
+        <module>sherly-core</module>
+        <module>sherly-system</module>
     </modules>
     <packaging>pom</packaging>
 
@@ -32,34 +32,21 @@
 
     <dependencyManagement>
         <dependencies>
-
-            <!-- ssp-cloud-core -->
+            <!-- sherly-core -->
             <dependency>
                 <groupId>org.oswh.sherly</groupId>
-                <artifactId>sherly-boot-common</artifactId>
+                <artifactId>sherly-core</artifactId>
                 <version>1.2</version>
             </dependency>
 
-            <!-- ssp-cloud-services -->
+            <!-- sherly-system -->
             <dependency>
                 <groupId>org.oswh.sherly</groupId>
-                <artifactId>sherly-boot-services</artifactId>
+                <artifactId>sherly-system</artifactId>
                 <version>1.2</version>
             </dependency>
 
-            <!-- ssp-cloud-system-api -->
-            <dependency>
-                <groupId>org.oswh.sherly</groupId>
-                <artifactId>sherly-boot-system-api</artifactId>
-                <version>1.2</version>
-            </dependency>
 
-            <!-- ssp-cloud-system-biz -->
-            <dependency>
-                <groupId>org.oswh.sherly</groupId>
-                <artifactId>sherly-boot-system-biz</artifactId>
-                <version>1.2</version>
-            </dependency>
 
             <!-- 统一依赖管理 -->
             <dependency>
