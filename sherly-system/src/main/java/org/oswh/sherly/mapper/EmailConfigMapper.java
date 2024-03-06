@@ -1,0 +1,13 @@
+package org.oswh.sherly.mapper;
+
+import org.oswh.sherly.core.modules.mybatisplus.mapper.SherlyMapper;
+import org.oswh.sherly.model.EmailConfigDO;
+import org.springframework.stereotype.Repository;
+
+/**
+ * @author 谷子毅
+ * @date 2022/6/8
+ */
+@Repository
+public interface EmailConfigMapper extends SherlyMapper<EmailConfigDO> {
+}

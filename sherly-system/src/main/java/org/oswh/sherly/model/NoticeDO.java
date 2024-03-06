@@ -5,8 +5,8 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import org.oswh.sherly.controller.notice.enums.NoticeStatusEnum;
-import org.oswh.sherly.controller.notice.enums.NoticeTypeEnum;
+import org.oswh.sherly.controller.enums.NoticeStatusEnum;
+import org.oswh.sherly.controller.enums.NoticeTypeEnum;
 import org.oswh.sherly.core.model.SimpleBaseModel;
 
 /**

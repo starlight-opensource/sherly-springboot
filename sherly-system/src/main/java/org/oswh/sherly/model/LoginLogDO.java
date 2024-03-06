@@ -4,8 +4,8 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
-import org.oswh.sherly.controller.log.enums.LoginResultEnum;
-import org.oswh.sherly.controller.log.enums.LoginTypeEnum;
+import org.oswh.sherly.controller.enums.LoginResultEnum;
+import org.oswh.sherly.controller.enums.LoginTypeEnum;
 
 import java.util.Date;
 
