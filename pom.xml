@@ -16,7 +16,7 @@
     <packaging>pom</packaging>
 
     <properties>
-        <spring.boot.version>2.7.15</spring.boot.version>
+        <spring.boot.version>2.7.18</spring.boot.version>
         <redisson.version>3.23.3</redisson.version>
         <mybatis.plus>3.5.3.1</mybatis.plus>
         <knife4j>4.1.0</knife4j>
