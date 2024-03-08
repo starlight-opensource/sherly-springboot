@@ -4,7 +4,6 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
 import org.oswh.sherly.core.model.BaseModel;
 
 /**
@@ -13,7 +12,6 @@ import org.oswh.sherly.core.model.BaseModel;
  */
 @Data
 @TableName("sys_oss_file")
-@EqualsAndHashCode(callSuper = true)
 public class OssFileDO extends BaseModel {
     /** 文件编号 */
     @TableId(type = IdType.ASSIGN_ID)

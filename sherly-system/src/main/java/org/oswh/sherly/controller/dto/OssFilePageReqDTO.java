@@ -3,7 +3,6 @@ package org.oswh.sherly.controller.dto;
 import cn.hutool.core.date.DatePattern;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
 import org.oswh.sherly.core.model.PageQuery;
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -14,7 +13,6 @@ import java.util.Date;
  * @date 2022/6/29
  */
 @Data
-@EqualsAndHashCode(callSuper = true)
 public class OssFilePageReqDTO extends PageQuery {
     /** 文件名称 */
     @Schema(description = "文件名称")

@@ -4,7 +4,6 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
 import org.oswh.sherly.core.model.BaseModel;
 
 /**
@@ -14,7 +13,6 @@ import org.oswh.sherly.core.model.BaseModel;
 
 @Data
 @TableName("sys_user_role")
-@EqualsAndHashCode(callSuper = true)
 public class UserRoleDO extends BaseModel {
     /** 编号 */
     @TableId(type = IdType.ASSIGN_ID)

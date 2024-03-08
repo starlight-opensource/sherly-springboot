@@ -4,7 +4,6 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
 import org.oswh.sherly.core.model.BaseModel;
 
 import java.util.Date;
@@ -15,7 +14,6 @@ import java.util.Date;
  */
 @Data
 @TableName("ge_tenant")
-@EqualsAndHashCode(callSuper = true)
 public class TenantDO extends BaseModel {
 
     /** 租户编号 */

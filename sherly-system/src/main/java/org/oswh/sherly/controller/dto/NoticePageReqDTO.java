@@ -1,7 +1,6 @@
 package org.oswh.sherly.controller.dto;
 
 import lombok.Data;
-import lombok.EqualsAndHashCode;
 import org.oswh.sherly.controller.enums.NoticeStatusEnum;
 import org.oswh.sherly.controller.enums.NoticeTypeEnum;
 import org.oswh.sherly.core.model.PageQuery;
@@ -11,7 +10,6 @@ import org.oswh.sherly.core.model.PageQuery;
  * @date 2022/12/29
  */
 @Data
-@EqualsAndHashCode(callSuper = true)
 public class NoticePageReqDTO extends PageQuery {
     /** 消息类型 */
     private NoticeTypeEnum noticeType;

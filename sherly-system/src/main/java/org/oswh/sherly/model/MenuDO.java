@@ -4,7 +4,6 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
 import org.oswh.sherly.controller.enums.MenuTypeEnum;
 import org.oswh.sherly.core.enums.UsableEnum;
 import org.oswh.sherly.core.model.BaseModel;
@@ -15,7 +14,6 @@ import org.oswh.sherly.core.model.BaseModel;
  */
 @Data
 @TableName("sys_menu")
-@EqualsAndHashCode(callSuper = true)
 public class MenuDO extends BaseModel {
     /** 菜单编号 */
     @TableId(type = IdType.ASSIGN_ID)

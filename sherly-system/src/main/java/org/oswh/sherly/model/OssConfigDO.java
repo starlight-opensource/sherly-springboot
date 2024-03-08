@@ -6,7 +6,6 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
 import org.oswh.sherly.core.enums.UsableEnum;
 import org.oswh.sherly.core.model.BaseModel;
 import org.oswh.sherly.core.modules.oss.client.OssClientConfig;
@@ -17,7 +16,6 @@ import org.oswh.sherly.core.modules.oss.client.OssClientConfig;
  */
 @Data
 @TableName(value = "sys_oss_config", autoResultMap = true)
-@EqualsAndHashCode(callSuper = true)
 public class OssConfigDO extends BaseModel {
     /** 配置编号 */
     @TableId(type = IdType.ASSIGN_ID)

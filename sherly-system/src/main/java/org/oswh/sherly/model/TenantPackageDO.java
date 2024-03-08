@@ -4,7 +4,6 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
 import org.oswh.sherly.core.enums.UsableEnum;
 import org.oswh.sherly.core.model.BaseModel;
 
@@ -14,7 +13,6 @@ import org.oswh.sherly.core.model.BaseModel;
  */
 @Data
 @TableName("ge_tenant_package")
-@EqualsAndHashCode(callSuper = true)
 public class TenantPackageDO extends BaseModel {
 
     /** 租户套餐编号 */

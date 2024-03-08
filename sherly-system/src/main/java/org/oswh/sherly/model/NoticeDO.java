@@ -4,7 +4,6 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
 import org.oswh.sherly.controller.enums.NoticeStatusEnum;
 import org.oswh.sherly.controller.enums.NoticeTypeEnum;
 import org.oswh.sherly.core.model.SimpleBaseModel;
@@ -14,7 +13,6 @@ import org.oswh.sherly.core.model.SimpleBaseModel;
  * @date 2022/12/29
  */
 @Data
-@EqualsAndHashCode(callSuper = true)
 @TableName("sys_notice")
 public class NoticeDO extends SimpleBaseModel {
     /** 消息编号 */

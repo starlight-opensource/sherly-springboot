@@ -3,7 +3,6 @@ package org.oswh.sherly.controller.dto;
 import cn.hutool.core.date.DatePattern;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
 import org.oswh.sherly.controller.enums.LoginResultEnum;
 import org.oswh.sherly.controller.enums.LoginTypeEnum;
 import org.oswh.sherly.core.model.PageQuery;
@@ -16,7 +15,6 @@ import java.util.Date;
  * @date 2022/7/15
  */
 @Data
-@EqualsAndHashCode(callSuper = true)
 public class LoginLogPageReqDTO extends PageQuery {
 
     /** 登录账号 */

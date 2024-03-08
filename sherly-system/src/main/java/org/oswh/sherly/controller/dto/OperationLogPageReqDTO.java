@@ -3,7 +3,6 @@ package org.oswh.sherly.controller.dto;
 import cn.hutool.core.date.DatePattern;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
 import org.oswh.sherly.core.enums.LogTypeEnum;
 import org.oswh.sherly.core.model.PageQuery;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -16,7 +15,6 @@ import java.util.List;
  * @date 2022/7/15
  */
 @Data
-@EqualsAndHashCode(callSuper = true)
 public class OperationLogPageReqDTO extends PageQuery {
     /** 日志类型 */
     @Schema(description = "日志类型")
