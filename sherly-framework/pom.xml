@@ -25,7 +25,7 @@
     </modules>
 
     <properties>
-        <revision>2.0.2</revision>
+        <revision>2.0.3</revision>
         <!-- 核心框架 -->
         <spring-boot.version>2.7.8</spring-boot.version>
         <!-- 微服务框架 -->
