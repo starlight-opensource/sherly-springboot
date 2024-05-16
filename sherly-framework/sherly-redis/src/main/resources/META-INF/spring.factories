@@ -1,0 +1,3 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  org.oswh.sherly.config.RedisConfig,\
+  org.oswh.sherly.config.RedissonConfig

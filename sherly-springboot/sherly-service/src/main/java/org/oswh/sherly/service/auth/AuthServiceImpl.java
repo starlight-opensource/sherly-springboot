@@ -1,0 +1,142 @@
+package org.oswh.sherly.service.auth;
+
+import cn.hutool.core.collection.CollectionUtil;
+import cn.hutool.core.util.IdUtil;
+import cn.hutool.core.util.ObjUtil;
+import cn.hutool.json.JSONUtil;
+import cn.hutool.jwt.JWTUtil;
+import org.oswh.sherly.controller.admin.auth.vo.LoginReqVO;
+import org.oswh.sherly.controller.admin.auth.vo.LoginRespVO;
+import org.oswh.sherly.exception.BizException;
+import org.oswh.sherly.mapper.permission.PermissionMapper;
+import org.oswh.sherly.mapper.permission.RoleMapper;
+import org.oswh.sherly.mapper.permission.RolePermissionMapper;
+import org.oswh.sherly.mapper.permission.UserRoleMapper;
+import org.oswh.sherly.mapper.user.UserMapper;
+import org.oswh.sherly.model.permission.PermissionDO;
+import org.oswh.sherly.model.permission.RoleDO;
+import org.oswh.sherly.model.permission.RolePermissionDO;
+import org.oswh.sherly.model.permission.UserRoleDO;
+import org.oswh.sherly.model.user.UserDO;
+import org.oswh.sherly.security.entity.LoginUserDetails;
+import org.oswh.sherly.utils.StreamUtil;
+import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+import javax.annotation.Resource;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+import java.util.concurrent.TimeUnit;
+
+import static org.oswh.sherly.constants.RedisKeyConstants.SESSION_ID;
+import static org.oswh.sherly.enums.UsableEnum.DISABLE;
+import static org.oswh.sherly.exception.enums.SystemErrorCodeEnum.*;
+
+/**
+ * @author 谷子毅
+ * @date 2024/5/7
+ */
+@Service
+public class AuthServiceImpl implements AuthService {
+
+    @Resource
+    private UserMapper userMapper;
+
+    @Resource
+    private RoleMapper roleMapper;
+
+    @Resource
+    private UserRoleMapper userRoleMapper;
+
+    @Resource
+    private PermissionMapper permissionMapper;
+
+    @Resource
+    private RolePermissionMapper rolePermissionMapper;
+
+    @Resource
+    private PasswordEncoder passwordEncoder;
+
+    @Resource
+    private RedisTemplate<String, Object> redisTemplate;
+
+    @Override
+    public LoginRespVO login(LoginReqVO reqVO) {
+
+        // 认证
+        UserDO user = authenticate(reqVO.getUsername(), reqVO.getPassword());
+
+        // 获取登录信息
+        LoginUserDetails loginUser = createLoginUserDetails(user);
+
+        // 缓存登录信息
+        redisTemplate.opsForValue().set(SESSION_ID + loginUser.getSessionId(), JSONUtil.toJsonStr(loginUser), 6, TimeUnit.HOURS);
+
+        // 生成token并返回
+        Map<String, Object> map = new HashMap<>();
+        map.put("sessionId", loginUser.getSessionId());
+        return new LoginRespVO().setToken(JWTUtil.createToken(map, "sherly".getBytes(StandardCharsets.UTF_8)));
+    }
+
+    private LoginUserDetails createLoginUserDetails(UserDO user) {
+        List<UserRoleDO> userRoleList = userRoleMapper.selectList(UserRoleDO::getUserId, user.getUserId());
+        Set<String> roleCodes = new HashSet<>();
+        Set<String> permissionCodes = new HashSet<>();
+
+        if (CollectionUtil.isNotEmpty(userRoleList)) {
+            Set<String> roleIds = StreamUtil.toSet(userRoleList, UserRoleDO::getRoleId);
+
+            List<RoleDO> roles = roleMapper.selectBatchIds(roleIds);
+            if (CollectionUtil.isNotEmpty(roles)) {
+                roleCodes.addAll(StreamUtil.toSet(roles, RoleDO::getRoleCode));
+
+                List<RolePermissionDO> rolePermissionList = rolePermissionMapper.selectList(RolePermissionDO::getRoleId, roleIds);
+                if (CollectionUtil.isNotEmpty(rolePermissionList)) {
+                    Set<String> permissionIds = StreamUtil.toSet(rolePermissionList, RolePermissionDO::getPermissionId);
+
+                    List<PermissionDO> permissions = permissionMapper.selectBatchIds(permissionIds);
+                    if (CollectionUtil.isNotEmpty(permissions)) {
+                        permissionCodes.addAll(StreamUtil.toSet(permissions, PermissionDO::getPermissionCode));
+                    }
+                }
+            }
+        }
+
+        Set<String> scopes = new HashSet<>();
+        roleCodes.forEach(roleCode -> scopes.add("ROLE_" + roleCode));
+        scopes.addAll(permissionCodes);
+
+        return new LoginUserDetails()
+                .setUserId(user.getUserId())
+                .setUsername(user.getUsername())
+                .setPhone(user.getPhone())
+                .setScopes(scopes)
+                .setSessionId(IdUtil.randomUUID());
+    }
+
+
+    @Override
+    public UserDO authenticate(String username, String password) {
+        UserDO user = userMapper.selectOne(UserDO::getUsername, username);
+
+        // 检查用户名是否存在
+        if (ObjUtil.isNull(user)) {
+            throw new BizException(USERNAME_NOT_FOUND);
+        }
+
+        // 判断密码是否匹配
+        if (!passwordEncoder.matches(password, user.getPassword())) {
+            throw new BizException(USERNAME_PASSWORD_NOT_MATCH);
+        }
+
+        // 判断是否被禁用
+        if (ObjUtil.equal(user.getUsable(), DISABLE)) {
+            throw new BizException(USERNAME_DISABLE);
+        }
+
+        return user;
+    }
+
+
+}

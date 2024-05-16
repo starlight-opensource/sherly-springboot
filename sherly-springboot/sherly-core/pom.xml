@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.oswh.sherly</groupId>
+        <artifactId>sherly-springboot</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>sherly-core</artifactId>
+
+    <properties>
+        <maven.compiler.source>8</maven.compiler.source>
+        <maven.compiler.target>8</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+
+        <!-- sherly-common -->
+        <dependency>
+            <groupId>org.oswh.sherly</groupId>
+            <artifactId>sherly-common</artifactId>
+        </dependency>
+
+        <!-- sherly-redis -->
+        <dependency>
+            <groupId>org.oswh.sherly</groupId>
+            <artifactId>sherly-redis</artifactId>
+        </dependency>
+
+        <!-- sherly-security -->
+        <dependency>
+            <groupId>org.oswh.sherly</groupId>
+            <artifactId>sherly-security</artifactId>
+        </dependency>
+
+        <!-- sherly-mybatis -->
+        <dependency>
+            <groupId>org.oswh.sherly</groupId>
+            <artifactId>sherly-mybatis</artifactId>
+        </dependency>
+
+        <!-- knife4j -->
+        <dependency>
+            <groupId>com.github.xiaoymin</groupId>
+            <artifactId>knife4j-openapi3-spring-boot-starter</artifactId>
+        </dependency>
+    </dependencies>
+
+</project>
