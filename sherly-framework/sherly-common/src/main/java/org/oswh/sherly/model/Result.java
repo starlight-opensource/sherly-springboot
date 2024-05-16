@@ -80,8 +80,8 @@ public class Result<T> {
      *
      * @return
      */
-    public static Result<?> error() {
-        return new Result<>(UNKNOWN.getCode(), UNKNOWN.getMessage());
+    public static Result<?> error(String message) {
+        return new Result<>(UNKNOWN.getCode(), String.format(UNKNOWN.getMessage(), message));
     }
 
     /**
@@ -101,8 +101,8 @@ public class Result<T> {
      * @param e
      * @return
      */
-    public static Result<?> error(Exception e) {
-        return new Result<>(UNKNOWN.getCode(), UNKNOWN.getMessage(), new RpcExceptionModel(e));
+    public static Result<?> error(RpcExceptionModel e) {
+        return new Result<>(UNKNOWN.getCode(), UNKNOWN.getMessage(), e);
     }
 
     /**

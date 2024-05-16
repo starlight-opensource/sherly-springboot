@@ -1,3 +1,13 @@
+sherly:
+  info:
+    base-package: org.oswh.sherly
+    version: 1.0.0
+  rpc:
+    share-token: test
+  exception:
+    message:
+      enable: true
+
 spring:
 
   # redis配置

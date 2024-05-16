@@ -1,6 +1,7 @@
 package org.oswh.sherly.exception;
 
 import lombok.extern.slf4j.Slf4j;
+import org.oswh.sherly.exception.model.RpcExceptionModel;
 import org.oswh.sherly.model.Result;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.access.AccessDeniedException;
@@ -11,6 +12,9 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import javax.validation.ConstraintViolationException;
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
 
 import static org.oswh.sherly.exception.enums.GlobalErrorCodeEnum.ACCESS_DENY;
 import static org.oswh.sherly.exception.enums.GlobalErrorCodeEnum.PARAMS_ERR;
@@ -20,11 +24,17 @@ import static org.oswh.sherly.exception.enums.GlobalErrorCodeEnum.PARAMS_ERR;
 @Slf4j
 public class GlobalExceptionHandler {
 
-    @Value("${sherly.prodFlag}")
-    private String prodFlag;
+    @Value("${sherly.exception.message.enable:true}")
+    private Boolean exceptionMessageEnable;
+
+    @Value("${sherly.info.base-package}")
+    private String basePackage;
+
+    private final String DEFAULT_ERROR_MESSAGE = "系统异常，请联系服务商！";
 
     /**
      * 参数校验异常
+     *
      * @param e
      * @return
      */
@@ -56,6 +66,7 @@ public class GlobalExceptionHandler {
 
     /**
      * 业务异常
+     *
      * @param e
      * @return
      */
@@ -67,20 +78,42 @@ public class GlobalExceptionHandler {
 
     /**
      * 空指针异常
+     *
      * @param e
      * @return
      */
     @ExceptionHandler(NullPointerException.class)
     public Result<?> nullPointExceptionHandler(NullPointerException e) {
         log.error("空指针异常", e);
-        if ("true".equals(prodFlag)) {
-            return Result.error();
+        return buildResult(e.toString(), e.getStackTrace());
+    }
+
+    /**
+     * 其他异常
+     *
+     * @param e
+     * @return
+     */
+    @ExceptionHandler(Exception.class)
+    public Result<?> exceptionHandler(Exception e) {
+        log.error("其他未知异常", e);
+        return buildResult(e.toString(), e.getStackTrace());
+    }
+
+    private Result<?> buildResult(String string, StackTraceElement[] stackTrace) {
+        if (exceptionMessageEnable) {
+            List<String> errorStack = Arrays.stream(stackTrace)
+                    .map(StackTraceElement::toString)
+                    .filter(msg -> msg.contains(basePackage))
+                    .collect(Collectors.toList());
+            return Result.error(new RpcExceptionModel(string, errorStack));
         }
-        return Result.error(e);
+        return Result.error(DEFAULT_ERROR_MESSAGE);
     }
 
     /**
      * security认证异常
+     *
      * @param e
      * @return
      */
@@ -88,19 +121,5 @@ public class GlobalExceptionHandler {
     public Result<?> accessDeniedException(Exception e) {
         log.error("security认证异常", e);
         return Result.error(ACCESS_DENY);
-    }
-
-    /**
-     * 其他异常
-     * @param e
-     * @return
-     */
-    @ExceptionHandler(Exception.class)
-    public Result<?> exceptionHandler(Exception e) {
-        log.error("其他异常", e);
-        if ("true".equals(prodFlag)) {
-            return Result.error();
-        }
-        return Result.error(e);
     }
 }

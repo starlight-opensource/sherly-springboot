@@ -16,8 +16,7 @@ public enum GlobalErrorCodeEnum implements IBaseError {
     /** 000-SUCCESS */
     SUCCESS("000", "SUCCESS"),
     /** 999-未知异常 */
-    UNKNOWN("999", "系统异常，请联系服务商！"),
-
+    UNKNOWN("999", "%s"),
     /** 400-参数异常 */
     PARAMS_ERR("400", "{%s}"),
     /** 401-登录未授权 */

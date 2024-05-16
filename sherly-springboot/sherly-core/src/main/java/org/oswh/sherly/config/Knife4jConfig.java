@@ -20,17 +20,21 @@ public class Knife4jConfig {
     @Value("${spring.application.name}")
     private String applicationName;
 
-    private static final Parameter tokenHeader;
+    @Value("${sherly.info.base-package}")
+    private String basePackage;
+
+    @Value("${sherly.info.version}")
+    private String version;
 
     @Bean
     public GroupedOpenApi userApi(){
         String[] paths = { "/**" };
-        String[] packagedToMatch = { "org.oswh.sherly.controller" };
+        String[] packagedToMatch = { basePackage + ".controller" };
         return GroupedOpenApi.builder()
                 .group("default")
                 .pathsToMatch(paths)
                 .addOperationCustomizer((operation, handlerMethod) -> operation
-                        .addParametersItem(tokenHeader))
+                        .addParametersItem(createParameter()))
                 .packagesToScan(packagedToMatch)
                         .build();
     }
@@ -40,11 +44,11 @@ public class Knife4jConfig {
         return new OpenAPI()
                 .info(new Info()
                         .title(applicationName + "-api")
-                        .version("1.0"));
+                        .version(version));
     }
 
-    static {
-        tokenHeader = new Parameter()
+    public Parameter createParameter() {
+        return new Parameter()
                 .name("token")
                 .description("token")
                 .in(String.valueOf(SecurityScheme.In.HEADER))
