@@ -22,7 +22,7 @@ import java.util.Date;
  * @date 2024/4/25
  */
 @Configuration
-@MapperScan("org.oswh.sherly.mapper")
+@MapperScan(value = "${sherly.info.base-package}" + ".mapper")
 public class MybatisConfig {
 
     @Bean
