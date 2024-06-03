@@ -23,9 +23,9 @@ public class WebConfig {
             public void configurePathMatch(PathMatchConfigurer configurer) {
                 // 所有controller.admin的url前面加个"/admin-api"
                 AntPathMatcher antPathMatcher = new AntPathMatcher(".");
-                configurer.addPathPrefix("admin-api", clazz -> (clazz.isAnnotationPresent(RestController.class) || clazz.isAnnotationPresent(Controller.class)) && antPathMatcher.match("**.controller.admin.**", clazz.getPackage().getName()));
+                configurer.addPathPrefix("admin_api", clazz -> (clazz.isAnnotationPresent(RestController.class) || clazz.isAnnotationPresent(Controller.class)) && antPathMatcher.match("**.controller.admin.**", clazz.getPackage().getName()));
                 // 所有controller.app的url前面加个"/app-api"
-                configurer.addPathPrefix("app-api", clazz -> (clazz.isAnnotationPresent(RestController.class) || clazz.isAnnotationPresent(Controller.class)) && antPathMatcher.match("**.controller.app.**", clazz.getPackage().getName()));
+                configurer.addPathPrefix("app_api", clazz -> (clazz.isAnnotationPresent(RestController.class) || clazz.isAnnotationPresent(Controller.class)) && antPathMatcher.match("**.controller.app.**", clazz.getPackage().getName()));
             }
         };
     }
