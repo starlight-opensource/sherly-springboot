@@ -9,6 +9,8 @@ import org.oswh.sherly.mapper.user.UserMapper;
 import org.oswh.sherly.model.PageResult;
 import org.oswh.sherly.model.permission.UserRoleDO;
 import org.oswh.sherly.model.user.UserDO;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -21,6 +23,12 @@ import java.util.stream.Collectors;
  */
 @Service
 public class UserServiceImpl implements UserService {
+
+    @Value("${sherly.auth.default-password}")
+    private String defaultPassword;
+
+    @Resource
+    private PasswordEncoder passwordEncoder;
 
     @Resource
     private UserMapper userMapper;
@@ -35,7 +43,9 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void save(UserSaveReqVO reqVO) {
-        userMapper.insert(BeanUtil.copyProperties(reqVO, UserDO.class));
+        UserDO user = BeanUtil.copyProperties(reqVO, UserDO.class);
+        user.setPassword(passwordEncoder.encode(defaultPassword));
+        userMapper.insert(user);
     }
 
     @Override

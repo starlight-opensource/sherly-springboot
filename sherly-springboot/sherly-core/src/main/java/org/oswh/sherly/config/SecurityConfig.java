@@ -125,15 +125,6 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 JWT jwt = JWTUtil.parseToken(token);
                 String sessionId = (String) jwt.getPayload("sessionId");
 
-                if (Objects.equals(sessionId, "SHARE_TOKEN")) {
-                    // 空threadLocalModel存入当前执行线程
-                    UsernamePasswordAuthenticationToken authentication =
-                            new UsernamePasswordAuthenticationToken(new LoginUserDetails(), null, Collections.emptyList());
-                    SecurityContextHolder.getContext().setAuthentication(authentication);
-                    filterChain.doFilter(request, response);
-                    return;
-                }
-
                 // 从redis获取loginUserDetails
                 String redisUserDetails = (String) redisTemplate.opsForValue().get(SESSION_ID + sessionId);
                 LoginUserDetails userDetails = JSONUtil.toBean(redisUserDetails, LoginUserDetails.class);
