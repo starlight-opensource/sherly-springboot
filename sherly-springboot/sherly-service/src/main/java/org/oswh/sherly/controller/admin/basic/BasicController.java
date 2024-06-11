@@ -31,7 +31,7 @@ public class BasicController {
         return Result.success(basicService.detail());
     }
 
-    @GetMapping("/heart_beat")
+    @GetMapping("/heart-beat")
     @Operation(summary = "心跳检测")
     public Result<?> heartBeat() {
         return Result.success();

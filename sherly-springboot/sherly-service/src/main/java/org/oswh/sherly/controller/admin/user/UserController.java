@@ -78,16 +78,16 @@ public class UserController {
         return success();
     }
 
-    @GetMapping("/role_list")
-    @PreAuthorize("@ss.hasAnyScopes('system:user:role_list')")
+    @GetMapping("/role-list")
+    @PreAuthorize("@ss.hasAnyScopes('system:user:role-list')")
     @Operation(summary = "用户角色详情")
     public Result<UserRoleRespDTO> roleList(@ParameterObject UserDetailReqVO reqVO) {
         List<UserRoleDO> userRoleList = userService.userRoleList(reqVO.getUserId());
         return success(UserConvertor.buildUserRoleRespVO(userRoleList));
     }
 
-    @PostMapping("/role_update")
-    @PreAuthorize("@ss.hasAnyScopes('system:user:role_update')")
+    @PostMapping("/role-update")
+    @PreAuthorize("@ss.hasAnyScopes('system:user:role-update')")
     @Operation(summary = "用户角色修改")
     public Result<?> roleUpdate(@Valid @RequestBody UserRoleUpdateReqVO reqVO) {
         userService.userRoleUpdate(reqVO);

@@ -76,7 +76,7 @@ public class PermissionController {
         return success();
     }
 
-    @GetMapping("simple_tree")
+    @GetMapping("simple-tree")
     @Operation(summary = "权限精简树", description = "用于权限选择")
     public Result<List<PermissionSimpleRespVO>> simpleTree() {
         List<PermissionDO> permissions = permissionService.list();

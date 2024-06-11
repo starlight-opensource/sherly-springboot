@@ -78,23 +78,23 @@ public class RoleController {
         return success();
     }
 
-    @GetMapping("/permission_list")
-    @PreAuthorize("@ss.hasAnyScopes('system:role:permission_list')")
+    @GetMapping("/permission-list")
+    @PreAuthorize("@ss.hasAnyScopes('system:role:permission-list')")
     @Operation(summary = "角色权限详情")
     public Result<RolePermissionRespDTO> permissionList(@ParameterObject RoleDetailReqVO reqVO) {
         List<RolePermissionDO> rolePermissionList = roleService.rolePermissionList(reqVO.getRoleId());
         return success(RoleConvertor.buildRolePermissionRespVO(rolePermissionList));
     }
 
-    @PostMapping("/permission_update")
-    @PreAuthorize("@ss.hasAnyScopes('system:role:permission_update')")
+    @PostMapping("/permission-update")
+    @PreAuthorize("@ss.hasAnyScopes('system:role:permission-update')")
     @Operation(summary = "角色权限修改")
     public Result<?> permissionUpdate(@Valid @RequestBody RolePermissionUpdateReqVO reqVO) {
         roleService.rolePermissionUpdate(reqVO);
         return success();
     }
 
-    @GetMapping("simple_list")
+    @GetMapping("simple-list")
     @Operation(summary = "角色精简列表", description = "用于角色选择")
     public Result<List<RoleSimpleRespVO>> simpleList() {
         List<RoleDO> roles = roleService.list();
