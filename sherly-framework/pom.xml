@@ -19,7 +19,6 @@
         <module>sherly-web</module>
         <module>sherly-pulsar</module>
         <module>sherly-env</module>
-        <module>sherly-tenant</module>
         <module>sherly-test</module>
         <module>sherly-ip</module>
     </modules>
@@ -124,13 +123,6 @@
             <dependency>
                 <groupId>org.oswh.sherly</groupId>
                 <artifactId>sherly-security</artifactId>
-                <version>${revision}</version>
-            </dependency>
-
-            <!-- sherly-tenant -->
-            <dependency>
-                <groupId>org.oswh.sherly</groupId>
-                <artifactId>sherly-tenant</artifactId>
                 <version>${revision}</version>
             </dependency>
 
