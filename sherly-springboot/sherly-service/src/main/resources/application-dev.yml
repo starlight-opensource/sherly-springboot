@@ -88,3 +88,10 @@ logging:
     org.oswh.sherly.*: debug
   file:
     path: ${user.home}/logs/${spring.application.name}/
+
+minio:
+    endpoint: http://sherly.oswh.org:9000
+    accessKey: admin
+    accessKeySecret: adminminio
+    bucketName: sherly-cloud
+    staticDomain: http://sherly.oswh.org:9000/

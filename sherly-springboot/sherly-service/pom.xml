@@ -18,6 +18,7 @@
     </properties>
 
     <dependencies>
+        <!-- sherly-core -->
         <dependency>
             <groupId>org.oswh.sherly</groupId>
             <artifactId>sherly-core</artifactId>
