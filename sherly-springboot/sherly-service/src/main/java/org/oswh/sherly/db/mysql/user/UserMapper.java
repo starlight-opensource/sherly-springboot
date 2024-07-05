@@ -1,9 +1,9 @@
-package org.oswh.sherly.mapper.user;
+package org.oswh.sherly.db.mysql.user;
 
 import org.oswh.sherly.controller.admin.user.vo.UserPageReqVO;
 import org.oswh.sherly.mapper.SherlyMapper;
 import org.oswh.sherly.model.PageResult;
-import org.oswh.sherly.model.user.UserDO;
+import org.oswh.sherly.db.model.user.UserDO;
 import org.oswh.sherly.wrapper.SherlyLambdaQueryWrapper;
 
 /**

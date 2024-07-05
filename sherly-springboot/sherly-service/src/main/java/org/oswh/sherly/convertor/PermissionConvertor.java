@@ -6,7 +6,7 @@ import org.mapstruct.Mapping;
 import org.mapstruct.factory.Mappers;
 import org.oswh.sherly.controller.admin.permission.vo.PermissionRespVO;
 import org.oswh.sherly.controller.admin.permission.vo.PermissionSimpleRespVO;
-import org.oswh.sherly.model.permission.PermissionDO;
+import org.oswh.sherly.db.model.permission.PermissionDO;
 
 import java.util.Comparator;
 import java.util.List;

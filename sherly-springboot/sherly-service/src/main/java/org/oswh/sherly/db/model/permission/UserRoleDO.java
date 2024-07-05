@@ -1,4 +1,4 @@
-package org.oswh.sherly.model.permission;
+package org.oswh.sherly.db.model.permission;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -11,18 +11,17 @@ import org.oswh.sherly.model.BaseModel;
  * @date 2024/4/27
  */
 @Data
-@TableName("sys_role_permission")
-public class RolePermissionDO extends BaseModel {
+@TableName("sys_user_role")
+public class UserRoleDO extends BaseModel {
 
     /** 编号 */
     @TableId(type = IdType.ASSIGN_ID)
     private String id;
 
+    /** 用户编号 */
+    private String userId;
+
     /** 角色编号 */
     private String roleId;
-
-    /** 权限编号 */
-    private String permissionId;
-
 
 }

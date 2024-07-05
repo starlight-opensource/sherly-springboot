@@ -1,8 +1,8 @@
-package org.oswh.sherly.mapper.file;
+package org.oswh.sherly.db.mysql.file;
 
 
 import org.oswh.sherly.mapper.SherlyMapper;
-import org.oswh.sherly.model.file.FileDO;
+import org.oswh.sherly.db.model.file.FileDO;
 
 /**
  * @author 谷子毅

@@ -1,7 +1,7 @@
-package org.oswh.sherly.mapper.permission;
+package org.oswh.sherly.db.mysql.permission;
 
 import org.oswh.sherly.mapper.SherlyMapper;
-import org.oswh.sherly.model.permission.RolePermissionDO;
+import org.oswh.sherly.db.model.permission.RolePermissionDO;
 
 /**
  * @author 谷子毅

@@ -11,8 +11,8 @@ import io.minio.http.Method;
 import lombok.SneakyThrows;
 import org.oswh.sherly.config.MinioConfig;
 import org.oswh.sherly.controller.admin.file.vo.*;
-import org.oswh.sherly.mapper.file.FileMapper;
-import org.oswh.sherly.model.file.FileDO;
+import org.oswh.sherly.db.mysql.file.FileMapper;
+import org.oswh.sherly.db.model.file.FileDO;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 

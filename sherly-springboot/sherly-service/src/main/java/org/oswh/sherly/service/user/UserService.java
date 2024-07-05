@@ -4,8 +4,8 @@ import org.oswh.sherly.controller.admin.user.vo.UserPageReqVO;
 import org.oswh.sherly.controller.admin.user.vo.UserRoleUpdateReqVO;
 import org.oswh.sherly.controller.admin.user.vo.UserSaveReqVO;
 import org.oswh.sherly.model.PageResult;
-import org.oswh.sherly.model.permission.UserRoleDO;
-import org.oswh.sherly.model.user.UserDO;
+import org.oswh.sherly.db.model.permission.UserRoleDO;
+import org.oswh.sherly.db.model.user.UserDO;
 
 import javax.validation.Valid;
 import java.util.List;

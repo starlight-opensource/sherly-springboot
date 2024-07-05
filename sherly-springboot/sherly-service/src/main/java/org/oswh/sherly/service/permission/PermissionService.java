@@ -1,7 +1,7 @@
 package org.oswh.sherly.service.permission;
 
 import org.oswh.sherly.controller.admin.permission.vo.PermissionSaveReqVO;
-import org.oswh.sherly.model.permission.PermissionDO;
+import org.oswh.sherly.db.model.permission.PermissionDO;
 
 import javax.validation.Valid;
 import java.util.List;

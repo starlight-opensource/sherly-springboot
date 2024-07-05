@@ -2,8 +2,8 @@ package org.oswh.sherly.service.permission;
 
 import cn.hutool.core.bean.BeanUtil;
 import org.oswh.sherly.controller.admin.permission.vo.PermissionSaveReqVO;
-import org.oswh.sherly.mapper.permission.PermissionMapper;
-import org.oswh.sherly.model.permission.PermissionDO;
+import org.oswh.sherly.db.mysql.permission.PermissionMapper;
+import org.oswh.sherly.db.model.permission.PermissionDO;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;

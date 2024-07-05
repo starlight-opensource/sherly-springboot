@@ -1,7 +1,7 @@
-package org.oswh.sherly.mapper.tenant;
+package org.oswh.sherly.db.mysql.tenant;
 
 import org.oswh.sherly.mapper.SherlyMapper;
-import org.oswh.sherly.model.tenant.TenantDO;
+import org.oswh.sherly.db.model.tenant.TenantDO;
 
 /**
  * @author 谷子毅

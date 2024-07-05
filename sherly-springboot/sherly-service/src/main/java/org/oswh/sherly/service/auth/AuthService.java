@@ -2,7 +2,7 @@ package org.oswh.sherly.service.auth;
 
 import org.oswh.sherly.controller.admin.auth.vo.LoginReqVO;
 import org.oswh.sherly.controller.admin.auth.vo.LoginRespVO;
-import org.oswh.sherly.model.user.UserDO;
+import org.oswh.sherly.db.model.user.UserDO;
 
 import javax.validation.Valid;
 

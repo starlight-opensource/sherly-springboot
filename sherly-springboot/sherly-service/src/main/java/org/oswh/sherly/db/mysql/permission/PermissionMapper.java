@@ -1,9 +1,9 @@
-package org.oswh.sherly.mapper.permission;
+package org.oswh.sherly.db.mysql.permission;
 
 import org.oswh.sherly.controller.admin.permission.vo.PermissionPageReqVO;
 import org.oswh.sherly.mapper.SherlyMapper;
 import org.oswh.sherly.model.PageResult;
-import org.oswh.sherly.model.permission.PermissionDO;
+import org.oswh.sherly.db.model.permission.PermissionDO;
 import org.oswh.sherly.wrapper.SherlyLambdaQueryWrapper;
 
 import java.util.List;

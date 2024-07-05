@@ -1,9 +1,9 @@
-package org.oswh.sherly.mapper.permission;
+package org.oswh.sherly.db.mysql.permission;
 
 import org.oswh.sherly.controller.admin.permission.vo.RolePageReqVO;
 import org.oswh.sherly.mapper.SherlyMapper;
 import org.oswh.sherly.model.PageResult;
-import org.oswh.sherly.model.permission.RoleDO;
+import org.oswh.sherly.db.model.permission.RoleDO;
 
 /**
  * @author 谷子毅

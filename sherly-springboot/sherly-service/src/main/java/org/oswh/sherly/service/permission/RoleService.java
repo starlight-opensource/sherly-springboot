@@ -4,8 +4,8 @@ import org.oswh.sherly.controller.admin.permission.vo.RolePageReqVO;
 import org.oswh.sherly.controller.admin.permission.vo.RolePermissionUpdateReqVO;
 import org.oswh.sherly.controller.admin.permission.vo.RoleSaveReqVO;
 import org.oswh.sherly.model.PageResult;
-import org.oswh.sherly.model.permission.RoleDO;
-import org.oswh.sherly.model.permission.RolePermissionDO;
+import org.oswh.sherly.db.model.permission.RoleDO;
+import org.oswh.sherly.db.model.permission.RolePermissionDO;
 
 import javax.validation.Valid;
 import java.util.List;

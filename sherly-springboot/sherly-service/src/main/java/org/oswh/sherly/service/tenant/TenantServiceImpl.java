@@ -2,8 +2,8 @@ package org.oswh.sherly.service.tenant;
 
 import cn.hutool.core.bean.BeanUtil;
 import org.oswh.sherly.controller.admin.tenant.vo.TenantSaveReqVO;
-import org.oswh.sherly.mapper.tenant.TenantMapper;
-import org.oswh.sherly.model.tenant.TenantDO;
+import org.oswh.sherly.db.mysql.tenant.TenantMapper;
+import org.oswh.sherly.db.model.tenant.TenantDO;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;

@@ -10,7 +10,7 @@ import org.oswh.sherly.controller.admin.permission.vo.PermissionSaveReqVO;
 import org.oswh.sherly.controller.admin.permission.vo.PermissionSimpleRespVO;
 import org.oswh.sherly.convertor.PermissionConvertor;
 import org.oswh.sherly.model.Result;
-import org.oswh.sherly.model.permission.PermissionDO;
+import org.oswh.sherly.db.model.permission.PermissionDO;
 import org.oswh.sherly.service.permission.PermissionService;
 import org.springdoc.api.annotations.ParameterObject;
 import org.springframework.security.access.prepost.PreAuthorize;

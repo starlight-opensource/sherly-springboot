@@ -3,7 +3,7 @@ package org.oswh.sherly.convertor;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 import org.oswh.sherly.controller.admin.permission.vo.RolePermissionRespDTO;
-import org.oswh.sherly.model.permission.RolePermissionDO;
+import org.oswh.sherly.db.model.permission.RolePermissionDO;
 import org.oswh.sherly.utils.StreamUtil;
 
 import java.util.List;

@@ -4,11 +4,11 @@ import cn.hutool.core.bean.BeanUtil;
 import org.oswh.sherly.controller.admin.permission.vo.RolePageReqVO;
 import org.oswh.sherly.controller.admin.permission.vo.RolePermissionUpdateReqVO;
 import org.oswh.sherly.controller.admin.permission.vo.RoleSaveReqVO;
-import org.oswh.sherly.mapper.permission.RoleMapper;
-import org.oswh.sherly.mapper.permission.RolePermissionMapper;
+import org.oswh.sherly.db.mysql.permission.RoleMapper;
+import org.oswh.sherly.db.mysql.permission.RolePermissionMapper;
 import org.oswh.sherly.model.PageResult;
-import org.oswh.sherly.model.permission.RoleDO;
-import org.oswh.sherly.model.permission.RolePermissionDO;
+import org.oswh.sherly.db.model.permission.RoleDO;
+import org.oswh.sherly.db.model.permission.RolePermissionDO;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;

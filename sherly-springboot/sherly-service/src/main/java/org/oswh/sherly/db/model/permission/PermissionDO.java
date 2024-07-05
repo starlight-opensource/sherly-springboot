@@ -1,4 +1,4 @@
-package org.oswh.sherly.model.permission;
+package org.oswh.sherly.db.model.permission;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
