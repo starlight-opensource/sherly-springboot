@@ -1,2 +1,3 @@
 org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
-  org.oswh.sherly.config.WebConfig
+  org.oswh.sherly.web.config.WebConfig,\
+  org.oswh.sherly.swagger.config.SwaggerConfig

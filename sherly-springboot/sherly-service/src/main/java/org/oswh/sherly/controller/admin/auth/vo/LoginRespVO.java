@@ -10,7 +10,7 @@ import lombok.Data;
 @Data
 public class LoginRespVO {
 
-    @Schema(description = "token")
+    @Schema(description = "访问令牌")
     private String token;
 
 }
