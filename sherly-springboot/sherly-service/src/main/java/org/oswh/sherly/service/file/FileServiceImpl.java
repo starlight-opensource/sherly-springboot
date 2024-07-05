@@ -3,24 +3,22 @@ package org.oswh.sherly.service.file;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.io.FileUtil;
+import cn.hutool.core.io.IoUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.StrUtil;
-import io.minio.GetPresignedObjectUrlArgs;
-import io.minio.MinioClient;
-import io.minio.PutObjectArgs;
+import io.minio.*;
 import io.minio.http.Method;
 import lombok.SneakyThrows;
 import org.oswh.sherly.config.MinioConfig;
-import org.oswh.sherly.controller.admin.file.vo.FilePreSignedReqVO;
-import org.oswh.sherly.controller.admin.file.vo.FilePreSignedRespVO;
-import org.oswh.sherly.controller.admin.file.vo.FileRecordReqVO;
-import org.oswh.sherly.controller.admin.file.vo.FileUploadRespVO;
+import org.oswh.sherly.controller.admin.file.vo.*;
 import org.oswh.sherly.mapper.file.FileMapper;
 import org.oswh.sherly.model.file.FileDO;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
+import javax.servlet.http.HttpServletResponse;
+import java.net.URLEncoder;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -65,6 +63,18 @@ public class FileServiceImpl implements FileService {
 
         return new FileUploadRespVO()
                 .setAccessUrl(minioConfig.getStaticDomain() + minioConfig.getBucketName() + finalPath);
+    }
+
+    @Override
+    @SneakyThrows
+    public void download(FileDownloadReqVO reqVO, HttpServletResponse response) {
+        FileDO fileDO = fileMapper.selectById(reqVO.getFileId());
+        GetObjectResponse fileInputStream = minioClient.getObject(GetObjectArgs.builder()
+                .bucket(minioConfig.getBucketName())
+                .object(fileDO.getPath())
+                .build());
+        response.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(fileDO.getOriginalName(), "UTF-8"));
+        IoUtil.copy(fileInputStream, response.getOutputStream());
     }
 
     @Override

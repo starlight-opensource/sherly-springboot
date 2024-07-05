@@ -10,6 +10,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import javax.servlet.http.HttpServletResponse;
 
 import static org.oswh.sherly.model.Result.success;
 
@@ -30,6 +31,12 @@ public class FileController {
     @Operation(summary = "文件上传", description = "后端中转上传")
     public Result<FileUploadRespVO> upload(FileUploadReqVO reqVO) {
         return success(fileService.upload(reqVO.getFile(), reqVO.getPath()));
+    }
+
+    @GetMapping("/download")
+    @Operation(summary = "文件下载")
+    public void download(@ParameterObject FileDownloadReqVO reqVO, HttpServletResponse response) {
+        fileService.download(reqVO, response);
     }
 
     @GetMapping("/preSigned")
