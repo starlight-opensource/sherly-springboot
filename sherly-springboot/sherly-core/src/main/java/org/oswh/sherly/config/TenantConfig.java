@@ -13,10 +13,10 @@ import java.util.Set;
  */
 @Data
 @Component
-@ConfigurationProperties(prefix = "tenant")
+@ConfigurationProperties(prefix = "sherly.tenant")
 public class TenantConfig {
 
-    private Boolean enable = true;
+    private String mainTenantCode;
 
     private Set<String> ignoreTables = CollUtil.newHashSet();
 

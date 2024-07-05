@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.core.config.GlobalConfig;
 import com.baomidou.mybatisplus.core.handlers.MetaObjectHandler;
 import com.baomidou.mybatisplus.core.handlers.MybatisEnumTypeHandler;
 import com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor;
+import com.baomidou.mybatisplus.extension.plugins.inner.DynamicTableNameInnerInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerInterceptor;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import org.apache.ibatis.reflection.MetaObject;
@@ -15,6 +16,7 @@ import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilde
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import javax.annotation.Resource;
 import java.util.Date;
 
 /**
@@ -25,12 +27,32 @@ import java.util.Date;
 @MapperScan(value = "${sherly.info.base-package}" + ".mapper")
 public class MybatisConfig {
 
+    @Resource
+    private TenantConfig tenantConfig;
+
     @Bean
     public MybatisPlusInterceptor mybatisPlusInterceptor() {
         MybatisPlusInterceptor interceptor = new MybatisPlusInterceptor();
 
         // 分页插件： 因为使用了多数据源，所以去掉了数据库类型以免出错
         interceptor.addInnerInterceptor(new PaginationInnerInterceptor());
+
+        // 动态表名插件：因为使用了多租户，所以需要动态拼接表名
+        DynamicTableNameInnerInterceptor dynamicTableNameInnerInterceptor = new DynamicTableNameInnerInterceptor();
+        dynamicTableNameInnerInterceptor.setTableNameHandler(((sql, tableName) -> {
+            // 1.如果是公用表，直接拼上默认数据库名
+            if (tenantConfig.getIgnoreTables().contains(tableName)) {
+                return tenantConfig.getMainTenantCode() + "." + tableName;
+            }
+            // 2.如果指定了操作数据库，那么拼上指定的数据库名
+            String operateTenantCode = SecurityUtil.getOperateTenantCode();
+            if (operateTenantCode != null) {
+                return operateTenantCode + "." + tableName;
+            }
+            // 3.否则拼上当前租户的数据库名
+            return SecurityUtil.getTenantCode() + "." + tableName;
+        }));
+        interceptor.addInnerInterceptor(dynamicTableNameInnerInterceptor);
 
         return interceptor;
     }

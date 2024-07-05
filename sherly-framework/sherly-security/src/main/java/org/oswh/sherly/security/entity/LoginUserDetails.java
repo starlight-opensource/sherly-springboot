@@ -17,6 +17,12 @@ public class LoginUserDetails {
     /** 用户编号 */
     private String userId;
 
+    /** 租户代码 */
+    private String tenantCode;
+
+    /** 特殊操作数据库代码 */
+    private String operateTenantCode;
+
     /** 用户账号 */
     private String username;
 

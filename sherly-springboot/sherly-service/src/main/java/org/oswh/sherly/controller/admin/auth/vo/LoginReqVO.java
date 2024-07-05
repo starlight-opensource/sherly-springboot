@@ -22,4 +22,7 @@ public class LoginReqVO {
     @NotBlank
     private String password;
 
+    @Schema(description = "租户代码，仅开启多租户功能时必传", requiredMode = REQUIRED, example = "sherly")
+    private String tenantCode;
+
 }

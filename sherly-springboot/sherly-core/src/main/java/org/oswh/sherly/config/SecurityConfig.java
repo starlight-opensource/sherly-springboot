@@ -1,5 +1,6 @@
 package org.oswh.sherly.config;
 
+import cn.hutool.core.util.StrUtil;
 import cn.hutool.json.JSONUtil;
 import cn.hutool.jwt.JWT;
 import cn.hutool.jwt.JWTUtil;
@@ -24,7 +25,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.security.web.access.AccessDeniedHandler;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-import org.springframework.util.StringUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import javax.annotation.Resource;
@@ -40,7 +40,6 @@ import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 
 import static org.oswh.sherly.constants.RedisKeyConstants.SESSION_ID;
-
 
 @Configuration
 @EnableGlobalMethodSecurity(prePostEnabled = true)
@@ -111,7 +110,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 String token = request.getHeader("token");
 
                 // 如果token不存在则放行
-                if (!StringUtils.hasText(token)) {
+                if (StrUtil.isBlank(token)) {
                     filterChain.doFilter(request, response);
                     return;
                 }
@@ -124,6 +123,15 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 }
                 JWT jwt = JWTUtil.parseToken(token);
                 String sessionId = (String) jwt.getPayload("sessionId");
+
+                if (Objects.equals(sessionId, "SHARE_TOKEN")) {
+                    // 空threadLocalModel存入当前执行线程
+                    UsernamePasswordAuthenticationToken authentication =
+                            new UsernamePasswordAuthenticationToken(new LoginUserDetails(), null, Collections.emptyList());
+                    SecurityContextHolder.getContext().setAuthentication(authentication);
+                    filterChain.doFilter(request, response);
+                    return;
+                }
 
                 // 从redis获取loginUserDetails
                 String redisUserDetails = (String) redisTemplate.opsForValue().get(SESSION_ID + sessionId);

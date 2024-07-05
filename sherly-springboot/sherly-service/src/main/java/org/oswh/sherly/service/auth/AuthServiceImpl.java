@@ -5,6 +5,7 @@ import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.ObjUtil;
 import cn.hutool.json.JSONUtil;
 import cn.hutool.jwt.JWTUtil;
+import org.oswh.sherly.config.TenantConfig;
 import org.oswh.sherly.controller.admin.auth.vo.LoginReqVO;
 import org.oswh.sherly.controller.admin.auth.vo.LoginRespVO;
 import org.oswh.sherly.exception.BizException;
@@ -19,6 +20,7 @@ import org.oswh.sherly.model.permission.RolePermissionDO;
 import org.oswh.sherly.model.permission.UserRoleDO;
 import org.oswh.sherly.model.user.UserDO;
 import org.oswh.sherly.security.entity.LoginUserDetails;
+import org.oswh.sherly.security.utils.SecurityUtil;
 import org.oswh.sherly.utils.StreamUtil;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -39,6 +41,9 @@ import static org.oswh.sherly.exception.enums.SystemErrorCodeEnum.*;
  */
 @Service
 public class AuthServiceImpl implements AuthService {
+
+    @Resource
+    private TenantConfig tenantConfig;
 
     @Resource
     private UserMapper userMapper;
@@ -63,6 +68,9 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public LoginRespVO login(LoginReqVO reqVO) {
+
+        // 还未登陆，所以需要设置当前需要操作的租户数据库
+        SecurityUtil.setOperateTenantCode(tenantConfig.getMainTenantCode());
 
         // 认证
         UserDO user = authenticate(reqVO.getUsername(), reqVO.getPassword());
@@ -109,6 +117,7 @@ public class AuthServiceImpl implements AuthService {
 
         return new LoginUserDetails()
                 .setUserId(user.getUserId())
+                .setTenantCode(SecurityUtil.getTenantCode())
                 .setUsername(user.getUsername())
                 .setPhone(user.getPhone())
                 .setScopes(scopes)
