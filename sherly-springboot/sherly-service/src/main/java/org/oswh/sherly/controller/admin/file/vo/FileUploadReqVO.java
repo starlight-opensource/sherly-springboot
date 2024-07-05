@@ -17,7 +17,7 @@ public class FileUploadReqVO {
     @NotNull
     private MultipartFile file;
 
-    @Schema(description = "路径", example = "/avatar")
+    @Schema(description = "路径", example = "/path")
     private String path;
 
 }

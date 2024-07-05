@@ -1,5 +1,6 @@
 package org.oswh.sherly.service.file;
 
+import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.util.IdUtil;
@@ -12,6 +13,7 @@ import lombok.SneakyThrows;
 import org.oswh.sherly.config.MinioConfig;
 import org.oswh.sherly.controller.admin.file.vo.FilePreSignedReqVO;
 import org.oswh.sherly.controller.admin.file.vo.FilePreSignedRespVO;
+import org.oswh.sherly.controller.admin.file.vo.FileRecordReqVO;
 import org.oswh.sherly.controller.admin.file.vo.FileUploadRespVO;
 import org.oswh.sherly.mapper.file.FileMapper;
 import org.oswh.sherly.model.file.FileDO;
@@ -78,5 +80,10 @@ public class FileServiceImpl implements FileService {
         return new FilePreSignedRespVO()
                 .setPreSignedUrl(preSignedUrl)
                 .setAccessUrl(minioConfig.getStaticDomain() + "/" + minioConfig.getBucketName() + "/" + reqVO.getPath());
+    }
+
+    @Override
+    public void record(FileRecordReqVO reqVO) {
+        fileMapper.insert(BeanUtil.copyProperties(reqVO, FileDO.class));
     }
 }

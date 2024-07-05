@@ -2,6 +2,7 @@ package org.oswh.sherly.service.file;
 
 import org.oswh.sherly.controller.admin.file.vo.FilePreSignedReqVO;
 import org.oswh.sherly.controller.admin.file.vo.FilePreSignedRespVO;
+import org.oswh.sherly.controller.admin.file.vo.FileRecordReqVO;
 import org.oswh.sherly.controller.admin.file.vo.FileUploadRespVO;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -26,4 +27,9 @@ public interface FileService {
      */
     FilePreSignedRespVO preSigned(FilePreSignedReqVO reqVO);
 
+    /**
+     * 文件上传记录
+     * @param reqVO
+     */
+    void record(FileRecordReqVO reqVO);
 }

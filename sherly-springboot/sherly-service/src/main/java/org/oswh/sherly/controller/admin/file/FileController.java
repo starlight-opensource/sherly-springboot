@@ -2,10 +2,7 @@ package org.oswh.sherly.controller.admin.file;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import org.oswh.sherly.controller.admin.file.vo.FilePreSignedReqVO;
-import org.oswh.sherly.controller.admin.file.vo.FilePreSignedRespVO;
-import org.oswh.sherly.controller.admin.file.vo.FileUploadReqVO;
-import org.oswh.sherly.controller.admin.file.vo.FileUploadRespVO;
+import org.oswh.sherly.controller.admin.file.vo.*;
 import org.oswh.sherly.model.Result;
 import org.oswh.sherly.service.file.FileService;
 import org.springdoc.api.annotations.ParameterObject;
@@ -30,15 +27,22 @@ public class FileController {
     private FileService fileService;
 
     @PostMapping("/upload")
-    @Operation(summary = "文件上传")
+    @Operation(summary = "文件上传", description = "后端中转上传")
     public Result<FileUploadRespVO> upload(FileUploadReqVO reqVO) {
         return success(fileService.upload(reqVO.getFile(), reqVO.getPath()));
     }
 
     @GetMapping("/preSigned")
-    @Operation(summary = "文件上传预签名")
+    @Operation(summary = "文件上传预签名", description = "前端直传：用于生成上传文件时需要的预签名")
     public Result<FilePreSignedRespVO> preSigned(@ParameterObject FilePreSignedReqVO reqVO) {
         return success(fileService.preSigned(reqVO));
+    }
+
+    @PostMapping("/record")
+    @Operation(summary = "文件上传记录", description = "前端直传：上传完后使用该接口记录上传的文件")
+    public Result<?> record(@RequestBody FileRecordReqVO reqVO) {
+        fileService.record(reqVO);
+        return success();
     }
 
 }
