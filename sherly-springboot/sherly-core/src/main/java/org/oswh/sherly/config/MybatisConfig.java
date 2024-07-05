@@ -24,7 +24,7 @@ import java.util.Date;
  * @date 2024/4/25
  */
 @Configuration
-@MapperScan(value = "${sherly.info.base-package}" + ".mapper")
+@MapperScan(value = "${sherly.info.base-package}" + ".db.mysql")
 public class MybatisConfig {
 
     @Resource
