@@ -3,18 +3,23 @@ package org.oswh.sherly.service.file;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.util.IdUtil;
+import cn.hutool.core.util.StrUtil;
+import io.minio.GetPresignedObjectUrlArgs;
 import io.minio.MinioClient;
 import io.minio.PutObjectArgs;
+import io.minio.http.Method;
 import lombok.SneakyThrows;
 import org.oswh.sherly.config.MinioConfig;
+import org.oswh.sherly.controller.admin.file.vo.FilePreSignedReqVO;
+import org.oswh.sherly.controller.admin.file.vo.FilePreSignedRespVO;
 import org.oswh.sherly.controller.admin.file.vo.FileUploadRespVO;
 import org.oswh.sherly.mapper.file.FileMapper;
 import org.oswh.sherly.model.file.FileDO;
-import org.oswh.sherly.service.file.FileService;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
+import java.util.concurrent.TimeUnit;
 
 /**
  * @author 谷子毅
@@ -56,6 +61,22 @@ public class FileServiceImpl implements FileService {
                 .setSize(file.getSize())
         );
 
-        return new FileUploadRespVO().setAccessUrl(minioConfig.getStaticDomain() + finalPath);
+        return new FileUploadRespVO()
+                .setAccessUrl(minioConfig.getStaticDomain() + minioConfig.getBucketName() + finalPath);
+    }
+
+    @Override
+    @SneakyThrows
+    public FilePreSignedRespVO preSigned(FilePreSignedReqVO reqVO) {
+
+        String preSignedUrl = minioClient.getPresignedObjectUrl(GetPresignedObjectUrlArgs.builder()
+                .method(Method.PUT)
+                .bucket(minioConfig.getBucketName())
+                .object(StrUtil.removePrefix(reqVO.getPath(), "/"))
+                .expiry(10, TimeUnit.MINUTES)
+                .build());
+        return new FilePreSignedRespVO()
+                .setPreSignedUrl(preSignedUrl)
+                .setAccessUrl(minioConfig.getStaticDomain() + "/" + minioConfig.getBucketName() + "/" + reqVO.getPath());
     }
 }

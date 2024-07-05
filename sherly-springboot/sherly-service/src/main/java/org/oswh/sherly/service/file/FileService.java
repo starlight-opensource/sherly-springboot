@@ -1,5 +1,7 @@
 package org.oswh.sherly.service.file;
 
+import org.oswh.sherly.controller.admin.file.vo.FilePreSignedReqVO;
+import org.oswh.sherly.controller.admin.file.vo.FilePreSignedRespVO;
 import org.oswh.sherly.controller.admin.file.vo.FileUploadRespVO;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -16,5 +18,12 @@ public interface FileService {
      * @return
      */
     FileUploadRespVO upload(MultipartFile file, String path);
+
+    /**
+     * 文件上传预签名
+     * @param reqVO
+     * @return
+     */
+    FilePreSignedRespVO preSigned(FilePreSignedReqVO reqVO);
 
 }
