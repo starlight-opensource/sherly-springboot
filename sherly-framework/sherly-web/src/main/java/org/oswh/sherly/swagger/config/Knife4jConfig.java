@@ -26,11 +26,36 @@ public class Knife4jConfig {
     private String version;
 
     @Bean
-    public GroupedOpenApi userApi() {
-        String[] paths = {"/admin-api/**", "/app-api/**"};
+    public GroupedOpenApi adminApi() {
+        String[] paths = {"/admin-api/**"};
         return GroupedOpenApi.builder()
-                .group("default")
+                .group(title + "-admin-api")
                 .pathsToMatch(paths)
+                .packagesToScan()
+                .addOperationCustomizer((operation, handlerMethod) -> operation
+                        .addParametersItem(createParameter()))
+                .build();
+    }
+
+    @Bean
+    public GroupedOpenApi appApi() {
+        String[] paths = {"/app-api/**"};
+        return GroupedOpenApi.builder()
+                .group(title + "-app-api")
+                .pathsToMatch(paths)
+                .packagesToScan()
+                .addOperationCustomizer((operation, handlerMethod) -> operation
+                        .addParametersItem(createParameter()))
+                .build();
+    }
+
+    @Bean
+    public GroupedOpenApi rpcApi() {
+        String[] paths = {"/rpc-api/**"};
+        return GroupedOpenApi.builder()
+                .group(title + "-rpc-api")
+                .pathsToMatch(paths)
+                .packagesToScan()
                 .addOperationCustomizer((operation, handlerMethod) -> operation
                         .addParametersItem(createParameter()))
                 .build();
