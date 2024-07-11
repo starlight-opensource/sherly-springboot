@@ -1,4 +1,4 @@
-package org.oswh.sherly.config.web.config;
+package org.oswh.sherly.web.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

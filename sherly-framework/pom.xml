@@ -36,7 +36,7 @@
         <!-- 以下依赖都是不在spring相关dependencies下的，所以要固定版本号，禁止随意修改 -->
         <!-- 文档框架 -->
         <swagger.version>2.2.8</swagger.version>
-        <knife4j.version>4.1.0</knife4j.version>
+        <knife4j.version>4.5.0</knife4j.version>
         <swagger.version>2.2.8</swagger.version>
         <springdoc.version>1.6.14</springdoc.version>
         <!-- ORM框架 -->

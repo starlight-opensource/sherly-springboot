@@ -1,4 +1,4 @@
-package org.oswh.sherly.config.swagger.config;
+package org.oswh.sherly.swagger.config;
 
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
@@ -19,7 +19,7 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class Knife4jConfig {
 
-    @Value("${spring.application.name}-api")
+    @Value("${spring.application.name}")
     private String title;
 
     @Value("${sherly.info.version}")
@@ -27,7 +27,7 @@ public class Knife4jConfig {
 
     @Bean
     public GroupedOpenApi userApi() {
-        String[] paths = {"/admin-api/**", "/api-api/**"};
+        String[] paths = {"/admin-api/**", "/app-api/**"};
         return GroupedOpenApi.builder()
                 .group("default")
                 .pathsToMatch(paths)
@@ -40,7 +40,7 @@ public class Knife4jConfig {
     public OpenAPI customOpenAPI() {
         return new OpenAPI()
                 .info(new Info()
-                        .title(title)
+                        .title(title + "-api")
                         .version(version)
                 );
     }

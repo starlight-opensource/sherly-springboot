@@ -1,4 +1,4 @@
-package org.oswh.sherly.config.banner;
+package org.oswh.sherly.banner.config;
 
 import cn.hutool.core.util.ObjectUtil;
 import lombok.extern.slf4j.Slf4j;
