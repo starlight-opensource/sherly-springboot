@@ -18,7 +18,6 @@ public interface UserMapper extends SherlyMapper<UserDO> {
                 .eqIfExist(UserDO::getNickname, reqVO.getNickname())
                 .eqIfExist(UserDO::getPhone, reqVO.getPhone())
                 .eqIfExist(UserDO::getEmail, reqVO.getEmail())
-                .eqIfExist(UserDO::getDepartmentId, reqVO.getDepartmentId())
                 .eqIfExist(UserDO::getUsable, reqVO.getUsable())
                 .betweenIfExist(UserDO::getCreateTime, reqVO.getCreateTime())
         );

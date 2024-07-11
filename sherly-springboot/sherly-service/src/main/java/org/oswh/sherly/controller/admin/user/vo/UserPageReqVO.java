@@ -28,9 +28,6 @@ public class UserPageReqVO extends PageQuery {
     @Schema(description = "邮箱", example = "abc@qq.com")
     private String email;
 
-    @Schema(description = "部门编号", example = "111111")
-    private String departmentId;
-
     @Schema(description = "可用性", example = "ENABLE")
     private UsableEnum usable;
 

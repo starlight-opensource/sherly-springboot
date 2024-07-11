@@ -83,15 +83,15 @@ public class MybatisConfig {
             @Override
             public void insertFill(MetaObject metaObject) {
                 this.strictInsertFill(metaObject, "createTime", Date::new, Date.class);
-                this.strictInsertFill(metaObject, "createUserId", String.class, SecurityUtil.getUserId());
+                this.strictInsertFill(metaObject, "createUserId", String.class, SecurityUtil.getLoginUserId());
                 this.strictInsertFill(metaObject, "updateTime", Date::new, Date.class);
-                this.strictInsertFill(metaObject, "updateUserId", String.class, SecurityUtil.getUserId());
+                this.strictInsertFill(metaObject, "updateUserId", String.class, SecurityUtil.getLoginUserId());
             }
 
             @Override
             public void updateFill(MetaObject metaObject) {
                 this.strictUpdateFill(metaObject, "updateTime", Date::new, Date.class);
-                this.strictUpdateFill(metaObject, "updateUserId", String.class, SecurityUtil.getUserId());
+                this.strictUpdateFill(metaObject, "updateUserId", String.class, SecurityUtil.getLoginUserId());
             }
         };
     }

@@ -34,6 +34,8 @@ import java.util.concurrent.TimeUnit;
 import static org.oswh.sherly.constants.RedisKeyConstants.SESSION_ID;
 import static org.oswh.sherly.enums.UsableEnum.DISABLE;
 import static org.oswh.sherly.exception.enums.SystemErrorCodeEnum.*;
+import static org.oswh.sherly.model.constants.SecurityConstants.INFO_PHONE;
+import static org.oswh.sherly.model.constants.SecurityConstants.INFO_USER_NAME;
 
 /**
  * @author 谷子毅
@@ -78,12 +80,14 @@ public class AuthServiceImpl implements AuthService {
         // 获取登录信息
         LoginUserDetails loginUser = createLoginUserDetails(user);
 
+        String sessionId = IdUtil.simpleUUID();
+
         // 缓存登录信息
-        redisTemplate.opsForValue().set(SESSION_ID + loginUser.getSessionId(), JSONUtil.toJsonStr(loginUser), 6, TimeUnit.HOURS);
+        redisTemplate.opsForValue().set(SESSION_ID + sessionId, JSONUtil.toJsonStr(loginUser), 6, TimeUnit.HOURS);
 
         // 生成token并返回
         Map<String, Object> map = new HashMap<>();
-        map.put("sessionId", loginUser.getSessionId());
+        map.put("sessionId", sessionId);
         return new LoginRespVO().setToken(JWTUtil.createToken(map, "sherly".getBytes(StandardCharsets.UTF_8)));
     }
 
@@ -115,13 +119,15 @@ public class AuthServiceImpl implements AuthService {
         roleCodes.forEach(roleCode -> scopes.add("ROLE_" + roleCode));
         scopes.addAll(permissionCodes);
 
+        Map<String, String> info = new HashMap<>();
+        info.put(INFO_PHONE , user.getPhone());
+        info.put(INFO_USER_NAME, user.getUsername());
+
         return new LoginUserDetails()
-                .setUserId(user.getUserId())
+                .setLoginUserId(user.getUserId())
                 .setTenantCode(SecurityUtil.getTenantCode())
-                .setUsername(user.getUsername())
-                .setPhone(user.getPhone())
                 .setScopes(scopes)
-                .setSessionId(IdUtil.randomUUID());
+                .setInfo(info);
     }
 
 

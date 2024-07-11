@@ -89,6 +89,8 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 .antMatchers("/swagger-resources/**").permitAll()
                 .antMatchers("/webjars/**").permitAll()
                 .antMatchers("/*/api-docs/**").permitAll()
+                // app相关接口
+                .antMatchers("/app-api/**").permitAll()
                 // 登录相关接口
                 .antMatchers("/admin-api/system/auth/login").anonymous()
                 // 除上面外的所有请求全部需要鉴权认证

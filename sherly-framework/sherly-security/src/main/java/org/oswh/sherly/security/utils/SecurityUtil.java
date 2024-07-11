@@ -21,28 +21,20 @@ public final class SecurityUtil {
         return new LoginUserDetails();
     }
 
-    public static String getUserId() {
-        return getThreadLocalModel().getUserId();
+    public static String getInfo(String key) {
+        return getThreadLocalModel().getInfo().getOrDefault(key, null);
     }
 
-    public static String getUsername() {
-        return getThreadLocalModel().getUsername();
+    public static String getLoginUserId() {
+        return getThreadLocalModel().getLoginUserId();
     }
 
-    public static String getPhone() {
-        return getThreadLocalModel().getPhone();
+    public static String getTenantCode() {
+        return getThreadLocalModel().getTenantCode();
     }
 
     public static Set<String> getScopes() {
         return getThreadLocalModel().getScopes();
-    }
-
-    public static String getDepartmentName() {
-        return getThreadLocalModel().getDepartmentName();
-    }
-
-    public static String getSessionId() {
-        return getThreadLocalModel().getSessionId();
     }
 
     public static void setOperateTenantCode(String tenantCode) {
@@ -59,10 +51,6 @@ public final class SecurityUtil {
         LoginUserDetails threadLocalModel = getThreadLocalModel();
         threadLocalModel.setTenantCode(null);
         SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(threadLocalModel, null));
-    }
-
-    public static String getTenantCode() {
-        return getThreadLocalModel().getTenantCode();
     }
 
     private static void setThreadLocalModel(LoginUserDetails loginUserDetails) {

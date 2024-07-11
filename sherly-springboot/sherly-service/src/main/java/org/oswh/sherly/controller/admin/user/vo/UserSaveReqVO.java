@@ -42,9 +42,6 @@ public class UserSaveReqVO {
     @Schema(description = "性别", requiredMode = REQUIRED, example = "FEMALE")
     private GenderEnum gender;
 
-    @Schema(description = "部门编号", requiredMode = REQUIRED, example = "111111")
-    private String departmentId;
-
     @Schema(description = "是否可用", example = "ENABLE")
     @NotNull
     private UsableEnum usable;

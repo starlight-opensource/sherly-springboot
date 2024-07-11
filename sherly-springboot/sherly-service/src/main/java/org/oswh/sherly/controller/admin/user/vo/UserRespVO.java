@@ -33,9 +33,6 @@ public class UserRespVO {
     @Schema(description = "性别", example = "FEMALE")
     private GenderEnum gender;
 
-    @Schema(description = "部门编号", example = "111111")
-    private String departmentId;
-
     @Schema(description = "可用性", example = "ENABLE")
     private UsableEnum usable;
 

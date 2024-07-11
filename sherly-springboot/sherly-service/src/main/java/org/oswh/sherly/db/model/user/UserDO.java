@@ -38,9 +38,6 @@ public class UserDO extends BaseModel {
     /** 性别 */
     private GenderEnum gender;
 
-    /** 部门编号 */
-    private String departmentId;
-
     /** 可用性 */
     private UsableEnum usable;
 

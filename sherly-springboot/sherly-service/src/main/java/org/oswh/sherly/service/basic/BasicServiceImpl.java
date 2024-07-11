@@ -50,7 +50,7 @@ public class BasicServiceImpl implements BasicService{
 
     @Override
     public BasicDetailRespVO detail() {
-        String userId = SecurityUtil.getUserId();
+        String userId = SecurityUtil.getLoginUserId();
 
         UserDO user = userMapper.selectById(userId);
 

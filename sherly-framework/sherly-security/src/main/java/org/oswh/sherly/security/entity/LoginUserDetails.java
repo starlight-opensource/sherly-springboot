@@ -1,5 +1,6 @@
 package org.oswh.sherly.security.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -14,8 +15,8 @@ import java.util.Set;
 @NoArgsConstructor
 public class LoginUserDetails {
 
-    /** 用户编号 */
-    private String userId;
+    /** 登录用户编号 */
+    private String loginUserId;
 
     /** 租户代码 */
     private String tenantCode;
@@ -23,22 +24,14 @@ public class LoginUserDetails {
     /** 特殊操作数据库代码 */
     private String operateTenantCode;
 
-    /** 用户账号 */
-    private String username;
-
-    /** 手机号 */
-    private String phone;
-
-    /** 部门名称 */
-    private String departmentName;
+    /** 登录用户额外信息 */
+    private Map<String, String> info;
 
     /** 权限 */
     private Set<String> scopes;
 
-    /** 会话编号 */
-    private String sessionId;
-
-    /** 其他信息 */
+    /** 上下文存储，只在一次请求中做临时缓存 */
+    @JsonIgnore
     private Map<String, Object> context;
 
 }
