@@ -44,7 +44,7 @@
         <dynamic-datasource.version>4.3.0</dynamic-datasource.version>
         <redisson.version>3.23.3</redisson.version>
         <!-- 服务框架 -->
-        <xxljob.version>2.4.0</xxljob.version>
+        <xxljob.version>2.4.1</xxljob.version>
         <flowable.version>6.8.0</flowable.version>
         <pulsar.version>2.11.0</pulsar.version>
         <minio.version>8.5.1</minio.version>
