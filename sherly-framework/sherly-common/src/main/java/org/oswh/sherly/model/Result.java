@@ -102,7 +102,7 @@ public class Result<T> {
      * @return
      */
     public static Result<?> error(RpcExceptionModel e) {
-        return new Result<>(UNKNOWN.getCode(), UNKNOWN.getMessage(), e);
+        return new Result<>(UNKNOWN.getCode(), String.format(UNKNOWN.getMessage(), e.getMessage()), e);
     }
 
     /**
