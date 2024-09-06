@@ -4,10 +4,35 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>org.oswh.sherly</groupId>
+    <groupId>cn.starlight-software</groupId>
     <artifactId>sherly-framework</artifactId>
     <version>${revision}</version>
     <packaging>pom</packaging>
+
+    <name>sherly-framework</name>
+    <description>sherly-framework-${revision}</description>
+    <url>sherly.starlight-software.cn</url>
+
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
+        </license>
+    </licenses>
+
+    <scm>
+        <connection>scm:git:git://gitee.com/starlight-opensource/sherly-springcloud.git</connection>
+        <developerConnection>scm:git:ssh://gitee.com/starlight-opensource/sherly-springcloud.git</developerConnection>
+        <url>https://gitee.com/starlight-opensource/sherly-springcloud</url>
+    </scm>
+
+    <developers>
+        <developer>
+            <name>谷子毅(Gucci)</name>
+            <email>504305797@qq.com</email>
+        </developer>
+    </developers>
+
     <modules>
         <module>sherly-common</module>
         <module>sherly-mybatis</module>
@@ -24,7 +49,8 @@
     </modules>
 
     <properties>
-        <revision>2.0.5</revision>
+        <revision>2.0.6</revision>
+        <serverId>central</serverId>
         <!-- 核心框架 -->
         <spring-boot.version>2.7.8</spring-boot.version>
         <!-- 微服务框架 -->
@@ -42,7 +68,7 @@
         <!-- ORM框架 -->
         <mybatis-plus.version>3.5.5</mybatis-plus.version>
         <dynamic-datasource.version>4.3.0</dynamic-datasource.version>
-        <redisson.version>3.23.3</redisson.version>
+        <redisson.version>3.18.0</redisson.version>
         <!-- 服务框架 -->
         <xxljob.version>2.4.1</xxljob.version>
         <flowable.version>6.8.0</flowable.version>
@@ -58,6 +84,9 @@
         <flatten-maven-plugin.version>1.5.0</flatten-maven-plugin.version>
         <maven-compiler-plugin.version>3.8.1</maven-compiler-plugin.version>
         <maven-source-plugin.version>3.2.1</maven-source-plugin.version>
+        <maven-javadoc-plugin.version>2.9.1</maven-javadoc-plugin.version>
+        <maven-gpg-plugin.version>1.6</maven-gpg-plugin.version>
+        <central-publishing-maven-plugin.version>0.4.0</central-publishing-maven-plugin.version>
         <!-- 以上依赖都是不在spring相关dependencies下的，所以要固定版本号，禁止随意修改 -->
     </properties>
 
@@ -65,84 +94,84 @@
         <dependencies>
             <!-- sherly-common -->
             <dependency>
-                <groupId>org.oswh.sherly</groupId>
+                <groupId>cn.starlight-software</groupId>
                 <artifactId>sherly-common</artifactId>
                 <version>${revision}</version>
             </dependency>
 
             <!-- sherly-env -->
             <dependency>
-                <groupId>org.oswh.sherly</groupId>
+                <groupId>cn.starlight-software</groupId>
                 <artifactId>sherly-env</artifactId>
                 <version>${revision}</version>
             </dependency>
 
             <!-- sherly-excel -->
             <dependency>
-                <groupId>org.oswh.sherly</groupId>
+                <groupId>cn.starlight-software</groupId>
                 <artifactId>sherly-excel</artifactId>
                 <version>${revision}</version>
             </dependency>
 
             <!-- sherly-ip -->
             <dependency>
-                <groupId>org.oswh.sherly</groupId>
+                <groupId>cn.starlight-software</groupId>
                 <artifactId>sherly-ip</artifactId>
                 <version>${revision}</version>
             </dependency>
 
             <!-- sherly-mybatis -->
             <dependency>
-                <groupId>org.oswh.sherly</groupId>
+                <groupId>cn.starlight-software</groupId>
                 <artifactId>sherly-mybatis</artifactId>
                 <version>${revision}</version>
             </dependency>
 
             <!-- sherly-pulsar -->
             <dependency>
-                <groupId>org.oswh.sherly</groupId>
+                <groupId>cn.starlight-software</groupId>
                 <artifactId>sherly-pulsar</artifactId>
                 <version>${revision}</version>
             </dependency>
 
             <!-- sherly-redis -->
             <dependency>
-                <groupId>org.oswh.sherly</groupId>
+                <groupId>cn.starlight-software</groupId>
                 <artifactId>sherly-redis</artifactId>
                 <version>${revision}</version>
             </dependency>
 
             <!-- sherly-rpc -->
             <dependency>
-                <groupId>org.oswh.sherly</groupId>
+                <groupId>cn.starlight-software</groupId>
                 <artifactId>sherly-rpc</artifactId>
                 <version>${revision}</version>
             </dependency>
 
             <!-- sherly-security -->
             <dependency>
-                <groupId>org.oswh.sherly</groupId>
+                <groupId>cn.starlight-software</groupId>
                 <artifactId>sherly-security</artifactId>
                 <version>${revision}</version>
             </dependency>
 
             <!-- sherly-test -->
             <dependency>
-                <groupId>org.oswh.sherly</groupId>
+                <groupId>cn.starlight-software</groupId>
                 <artifactId>sherly-test</artifactId>
                 <version>${revision}</version>
             </dependency>
 
             <!-- sherly-web -->
             <dependency>
-                <groupId>org.oswh.sherly</groupId>
+                <groupId>cn.starlight-software</groupId>
                 <artifactId>sherly-web</artifactId>
                 <version>${revision}</version>
             </dependency>
 
             <!-- sherly-xxljob -->
             <dependency>
-                <groupId>org.oswh.sherly</groupId>
+                <groupId>cn.starlight-software</groupId>
                 <artifactId>sherly-xxljob</artifactId>
                 <version>${revision}</version>
             </dependency>
@@ -363,6 +392,49 @@
                     </execution>
                 </executions>
             </plugin>
+            <!-- java-doc -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>${maven-javadoc-plugin.version}</version>
+                <configuration>
+                    <additionalparam>-Xdoclint:none</additionalparam>
+                </configuration>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- gpg签名 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-gpg-plugin</artifactId>
+                <version>${maven-gpg-plugin.version}</version>
+                <executions>
+                    <execution>
+                        <id>sign-artifacts</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>sign</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- central-publishing -->
+            <plugin>
+                <groupId>org.sonatype.central</groupId>
+                <artifactId>central-publishing-maven-plugin</artifactId>
+                <version>0.4.0</version>
+                <extensions>true</extensions>
+                <configuration>
+                    <publishingServerId>central</publishingServerId>
+                    <tokenAuth>true</tokenAuth>
+                </configuration>
+            </plugin>
             <!-- 统一 revision 版本 -->
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
@@ -391,5 +463,12 @@
             </plugin>
         </plugins>
     </build>
+
+    <distributionManagement>
+        <snapshotRepository>
+            <id>${serverId}</id>
+            <url>https://central.sonatype.com/</url>
+        </snapshotRepository>
+    </distributionManagement>
 
 </project>

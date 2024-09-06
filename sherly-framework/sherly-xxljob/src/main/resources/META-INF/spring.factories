@@ -1,2 +1,2 @@
 org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
-  org.oswh.sherly.xxljob.config.XxlJobConfig
+  cn.starlightsoftware.sherly.xxljob.config.XxlJobConfig

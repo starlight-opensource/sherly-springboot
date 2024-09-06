@@ -1,4 +1,4 @@
 org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
-  org.oswh.sherly.security.handler.AccessDeniedHandlerImpl,\
-  org.oswh.sherly.security.handler.AuthenticationEntryPointImpl,\
-  org.oswh.sherly.security.handler.ScopeHandler
+  cn.starlightsoftware.sherly.security.handler.AccessDeniedHandlerImpl,\
+  cn.starlightsoftware.sherly.security.handler.AuthenticationEntryPointImpl,\
+  cn.starlightsoftware.sherly.security.handler.ScopeHandler

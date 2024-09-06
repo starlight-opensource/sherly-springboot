@@ -4,9 +4,9 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>org.oswh.sherly</groupId>
+        <groupId>cn.starlight-software</groupId>
         <artifactId>sherly-framework</artifactId>
-        <version>2.0.5</version>
+        <version>2.0.6</version>
         <relativePath/>
     </parent>
 
@@ -19,26 +19,17 @@
     </modules>
 
     <properties>
-        <revision>2.0.5</revision>
+        <revision>2.0.6</revision>
     </properties>
 
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>org.oswh.sherly</groupId>
+                <groupId>cn.starlight-software</groupId>
                 <artifactId>sherly-core</artifactId>
                 <version>${revision}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
-
-    <repositories>
-        <repository>
-            <id>gitlab-maven</id>
-            <url>
-                https://devops.sherly.com/api/v4/projects/1121/packages/maven
-            </url>
-        </repository>
-    </repositories>
 
 </project>

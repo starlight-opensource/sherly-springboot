@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>org.oswh.sherly</groupId>
+        <groupId>cn.starlight-software</groupId>
         <artifactId>sherly-springboot</artifactId>
         <version>${revision}</version>
     </parent>
@@ -21,25 +21,25 @@
 
         <!-- sherly-common -->
         <dependency>
-            <groupId>org.oswh.sherly</groupId>
+            <groupId>cn.starlight-software</groupId>
             <artifactId>sherly-common</artifactId>
         </dependency>
 
         <!-- sherly-redis -->
         <dependency>
-            <groupId>org.oswh.sherly</groupId>
+            <groupId>cn.starlight-software</groupId>
             <artifactId>sherly-redis</artifactId>
         </dependency>
 
         <!-- sherly-security -->
         <dependency>
-            <groupId>org.oswh.sherly</groupId>
+            <groupId>cn.starlight-software</groupId>
             <artifactId>sherly-security</artifactId>
         </dependency>
 
         <!-- sherly-mybatis -->
         <dependency>
-            <groupId>org.oswh.sherly</groupId>
+            <groupId>cn.starlight-software</groupId>
             <artifactId>sherly-mybatis</artifactId>
         </dependency>
 
