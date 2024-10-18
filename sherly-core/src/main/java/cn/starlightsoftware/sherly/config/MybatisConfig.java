@@ -1,5 +1,9 @@
 package cn.starlightsoftware.sherly.config;
 
+import cn.hutool.core.date.DateTime;
+import cn.hutool.core.date.DateUtil;
+import cn.hutool.core.util.ObjUtil;
+import cn.starlightsoftware.sherly.model.BaseModel;
 import com.baomidou.mybatisplus.autoconfigure.MybatisPlusProperties;
 import com.baomidou.mybatisplus.autoconfigure.MybatisPlusPropertiesCustomizer;
 import com.baomidou.mybatisplus.core.config.GlobalConfig;
@@ -82,16 +86,31 @@ public class MybatisConfig {
         return new MetaObjectHandler() {
             @Override
             public void insertFill(MetaObject metaObject) {
-                this.strictInsertFill(metaObject, "createTime", Date::new, Date.class);
-                this.strictInsertFill(metaObject, "createUserId", String.class, SecurityUtil.getLoginUserId());
-                this.strictInsertFill(metaObject, "updateTime", Date::new, Date.class);
-                this.strictInsertFill(metaObject, "updateUserId", String.class, SecurityUtil.getLoginUserId());
+                if (ObjUtil.isNotNull(metaObject) && metaObject.getOriginalObject() instanceof BaseModel) {
+                    BaseModel BaseModel = (BaseModel) metaObject.getOriginalObject();
+                    DateTime now = DateUtil.date();
+                    if (ObjUtil.isNull(BaseModel.getCreateTime())) {
+                        BaseModel.setCreateTime(now);
+                    }
+                    if (ObjUtil.isNotNull(SecurityUtil.getLoginUserId()) && ObjUtil.isNull(BaseModel.getCreateUserId())) {
+                        BaseModel.setCreateUserId(SecurityUtil.getLoginUserId());
+                    }
+                    if (ObjUtil.isNull(BaseModel.getUpdateTime())) {
+                        BaseModel.setUpdateTime(now);
+                    }
+                    if (ObjUtil.isNotNull(SecurityUtil.getLoginUserId()) && ObjUtil.isNull(BaseModel.getUpdateUserId())) {
+                        BaseModel.setUpdateUserId(SecurityUtil.getLoginUserId());
+                    }
+                }
             }
 
             @Override
             public void updateFill(MetaObject metaObject) {
-                this.strictUpdateFill(metaObject, "updateTime", Date::new, Date.class);
-                this.strictUpdateFill(metaObject, "updateUserId", String.class, SecurityUtil.getLoginUserId());
+                if (ObjUtil.isNotNull(metaObject) && metaObject.getOriginalObject() instanceof BaseModel) {
+                    BaseModel BaseModel = (BaseModel) metaObject.getOriginalObject();
+                    BaseModel.setUpdateTime(DateUtil.date());
+                    BaseModel.setUpdateUserId(SecurityUtil.getLoginUserId());
+                }
             }
         };
     }
