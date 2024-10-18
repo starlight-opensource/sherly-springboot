@@ -1,6 +1,6 @@
 sherly:
   info:
-    base-package: sherly.starlightsoftware.cn
+    base-package: cn.starlightsoftware.sherly
     version: 1.0.0
   exception:
     message:
