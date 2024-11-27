@@ -118,7 +118,7 @@ public class AuthServiceImpl implements AuthService {
         roleCodes.forEach(roleCode -> scopes.add("ROLE_" + roleCode));
         scopes.addAll(permissionCodes);
 
-        Map<String, String> info = new HashMap<>();
+        Map<String, Object> info = new HashMap<>();
         info.put(INFO_PHONE , user.getPhone());
         info.put(INFO_USER_NAME, user.getUsername());
 
