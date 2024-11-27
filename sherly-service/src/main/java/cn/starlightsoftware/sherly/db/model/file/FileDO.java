@@ -8,7 +8,6 @@ import cn.starlightsoftware.sherly.model.BaseModel;
 
 /**
  * @author 谷子毅
- * @date 2024/5/28
  */
 @Data
 @TableName("infra_file")

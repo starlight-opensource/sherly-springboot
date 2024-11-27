@@ -7,7 +7,6 @@ import cn.starlightsoftware.sherly.enums.UsableEnum;
 
 /**
  * @author 谷子毅
- * @date 2024/4/25
  */
 @Data
 public class UserRespVO {

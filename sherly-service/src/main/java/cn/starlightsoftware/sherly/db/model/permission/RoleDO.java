@@ -8,7 +8,6 @@ import cn.starlightsoftware.sherly.model.BaseModel;
 
 /**
  * @author 谷子毅
- * @date 2024/4/27
  */
 @Data
 @TableName("sys_role")

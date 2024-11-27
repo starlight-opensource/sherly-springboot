@@ -15,7 +15,6 @@ import java.util.stream.Collectors;
 
 /**
  * @author 谷子毅
- * @date 2024/4/28
  */
 @Mapper
 public interface PermissionConvertor {

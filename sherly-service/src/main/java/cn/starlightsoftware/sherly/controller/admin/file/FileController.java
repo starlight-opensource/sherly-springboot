@@ -16,7 +16,6 @@ import static cn.starlightsoftware.sherly.model.Result.success;
 
 /**
  * @author 谷子毅
- * @date 2024/5/27
  */
 @Validated
 @Tag(name = "文件")

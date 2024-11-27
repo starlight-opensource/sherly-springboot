@@ -6,7 +6,6 @@ import javax.validation.Valid;
 
 /**
  * @author 谷子毅
- * @date 2024/6/28
  */
 public interface TenantService {
 

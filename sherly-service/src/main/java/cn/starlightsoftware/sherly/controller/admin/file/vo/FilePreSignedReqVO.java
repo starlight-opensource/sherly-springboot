@@ -5,7 +5,6 @@ import lombok.Data;
 
 /**
  * @author 谷子毅
- * @date 2024/6/12
  */
 @Data
 public class FilePreSignedReqVO {

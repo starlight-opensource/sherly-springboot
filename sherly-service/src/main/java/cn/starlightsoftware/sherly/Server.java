@@ -5,7 +5,6 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 /**
  * @author 谷子毅
- * @date 2023/3/15
  */
 @SpringBootApplication
 public class Server {

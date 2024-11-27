@@ -25,7 +25,6 @@ import java.util.Date;
 
 /**
  * @author 谷子毅
- * @date 2024/4/25
  */
 @Configuration
 @MapperScan(value = "${sherly.info.base-package}" + ".db.mysql")

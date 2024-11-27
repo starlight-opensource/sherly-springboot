@@ -8,7 +8,6 @@ import cn.starlightsoftware.sherly.model.PageQuery;
 
 /**
  * @author 谷子毅
- * @date 2024/4/28
  */
 @Data
 public class PermissionPageReqVO extends PageQuery {

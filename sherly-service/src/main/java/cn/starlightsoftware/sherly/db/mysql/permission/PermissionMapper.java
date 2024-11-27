@@ -10,7 +10,6 @@ import java.util.List;
 
 /**
  * @author 谷子毅
- * @date 2024/4/27
  */
 public interface PermissionMapper extends SherlyMapper<PermissionDO> {
     default PageResult<PermissionDO> selectPage(PermissionPageReqVO reqVO) {

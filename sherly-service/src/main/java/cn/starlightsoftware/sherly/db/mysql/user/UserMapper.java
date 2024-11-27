@@ -8,7 +8,6 @@ import cn.starlightsoftware.sherly.wrapper.SherlyLambdaQueryWrapper;
 
 /**
  * @author 谷子毅
- * @date 2024/4/25
  */
 public interface UserMapper extends SherlyMapper<UserDO> {
 

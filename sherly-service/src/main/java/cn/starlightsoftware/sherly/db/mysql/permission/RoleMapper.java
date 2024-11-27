@@ -7,7 +7,6 @@ import cn.starlightsoftware.sherly.db.model.permission.RoleDO;
 
 /**
  * @author 谷子毅
- * @date 2024/4/27
  */
 public interface RoleMapper extends SherlyMapper<RoleDO> {
 

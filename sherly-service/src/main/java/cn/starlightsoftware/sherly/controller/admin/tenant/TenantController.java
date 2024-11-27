@@ -19,7 +19,6 @@ import static cn.starlightsoftware.sherly.model.Result.success;
 
 /**
  * @author 谷子毅
- * @date 2024/6/28
  */
 @Validated
 @Tag(name = "租户")

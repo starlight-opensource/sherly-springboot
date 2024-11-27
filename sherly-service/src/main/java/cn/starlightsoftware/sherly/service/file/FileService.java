@@ -7,7 +7,6 @@ import javax.servlet.http.HttpServletResponse;
 
 /**
  * @author 谷子毅
- * @date 2024/5/27
  */
 public interface FileService {
 

@@ -10,7 +10,6 @@ import javax.annotation.Resource;
 
 /**
  * @author 谷子毅
- * @date 2024/6/28
  */
 @Service
 public class TenantServiceImpl implements TenantService {

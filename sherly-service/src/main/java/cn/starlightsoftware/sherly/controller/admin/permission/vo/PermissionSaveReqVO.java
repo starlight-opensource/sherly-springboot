@@ -10,7 +10,6 @@ import javax.validation.constraints.NotBlank;
 
 /**
  * @author 谷子毅
- * @date 2024/4/28
  */
 @Data
 public class PermissionSaveReqVO {

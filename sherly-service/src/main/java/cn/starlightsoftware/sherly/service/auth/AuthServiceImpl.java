@@ -39,7 +39,6 @@ import static cn.starlightsoftware.sherly.constants.SecurityConstants.INFO_USER_
 
 /**
  * @author 谷子毅
- * @date 2024/5/7
  */
 @Service
 public class AuthServiceImpl implements AuthService {

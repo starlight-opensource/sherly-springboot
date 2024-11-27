@@ -5,7 +5,6 @@ import lombok.Data;
 
 /**
  * @author 谷子毅
- * @date 2024/5/27
  */
 @Data
 public class FileUploadRespVO {

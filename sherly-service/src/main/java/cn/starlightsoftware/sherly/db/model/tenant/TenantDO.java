@@ -10,7 +10,6 @@ import java.util.Date;
 
 /**
  * @author 谷子毅
- * @date 2024/6/28
  */
 @Data
 @TableName("sys_tenant")

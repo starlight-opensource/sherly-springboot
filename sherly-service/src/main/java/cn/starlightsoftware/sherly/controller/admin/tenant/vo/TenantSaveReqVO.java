@@ -9,7 +9,6 @@ import static io.swagger.v3.oas.annotations.media.Schema.RequiredMode.REQUIRED;
 
 /**
  * @author 谷子毅
- * @date 2024/6/28
  */
 @Data
 public class TenantSaveReqVO {
