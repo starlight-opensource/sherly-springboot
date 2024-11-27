@@ -5,7 +5,7 @@ target/
 !**/src/test/**/target/
 
 .flattened-pom.xml
-
+application-local.yml
 ### STS ###
 .apt_generated
 .classpath

@@ -88,7 +88,7 @@
         <appender-ref ref="FILE-ERROR"/>
     </appender>
 
-    <springProfile name="dev,test,prod">
+    <springProfile name="local,dev,test,prod">
         <root level="INFO">
             <appender-ref ref="CONSOLE"/>
             <appender-ref ref="ASYNC-ALL"/>
