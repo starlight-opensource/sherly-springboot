@@ -3,7 +3,8 @@ package cn.starlightsoftware.sherly.constants;
 /**
  * @author 谷子毅
  */
-public interface RedisKeyConstants {
+public class RedisKeyConstants {
 
-    String SESSION_ID = "sherly:session:";
+    public static final String SESSION_ID = "session:";
+
 }

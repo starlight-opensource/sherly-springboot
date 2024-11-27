@@ -5,7 +5,7 @@ package cn.starlightsoftware.sherly.constants;
  *
  * @author 谷子毅
  */
-public interface SecurityConstants {
+public class SecurityConstants {
 
     /*
      * 注意：登录用户其他信息 (LoginUser.info) map 存储域的 key 必须以 "INFO_" 开头;
@@ -13,12 +13,12 @@ public interface SecurityConstants {
      */
 
     /*********************** COMMON *********************/
-    String INFO_PHONE = "phone";
+    public static final String INFO_PHONE = "phone";
 
     /************************ APP ***********************/
-    String INFO_OPEN_ID = "openId";
+    public static final String INFO_OPEN_ID = "openId";
 
     /*********************** ADMIN **********************/
-    String INFO_USER_NAME = "userName";
+    public static final String INFO_USER_NAME = "userName";
 
 }
