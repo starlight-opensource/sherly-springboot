@@ -46,9 +46,18 @@ public class FileController {
 
     @PostMapping("/record")
     @Operation(summary = "文件上传记录", description = "前端直传：上传完后使用该接口记录上传的文件")
-    public Result<?> record(@RequestBody FileRecordReqVO reqVO) {
-        fileService.record(reqVO);
-        return success();
+    public Result<FileRecordRespVO> record(@RequestBody FileRecordReqVO reqVO) {
+        return success(new FileRecordRespVO()
+                .setFileId(fileService.record(reqVO))
+        );
+    }
+
+    @PostMapping("/access")
+    @Operation(summary = "文件访问", description = "前端直传：用于获取文件访问URL")
+    public Result<FileAccessRespVO> access(@RequestBody FileAccessReqVO reqVO) {
+        return success(new FileAccessRespVO()
+                .setAccessUrls(fileService.access(reqVO.getFileIds()))
+        );
     }
 
 }

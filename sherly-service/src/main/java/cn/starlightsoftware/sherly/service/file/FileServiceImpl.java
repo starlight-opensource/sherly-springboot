@@ -7,6 +7,7 @@ import cn.hutool.core.io.IoUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.starlightsoftware.sherly.controller.admin.file.vo.*;
+import cn.starlightsoftware.sherly.utils.StreamUtil;
 import io.minio.*;
 import io.minio.http.Method;
 import lombok.SneakyThrows;
@@ -19,6 +20,7 @@ import org.springframework.web.multipart.MultipartFile;
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletResponse;
 import java.net.URLEncoder;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -88,11 +90,18 @@ public class FileServiceImpl implements FileService {
                 .build());
         return new FilePreSignedRespVO()
                 .setPreSignedUrl(preSignedUrl)
-                .setAccessUrl(minioConfig.getStaticDomain() + "/" + minioConfig.getBucketName() + "/" + reqVO.getPath());
+                .setAccessUrl(minioConfig.getStaticDomain() + "/" + minioConfig.getBucketName() + reqVO.getPath());
     }
 
     @Override
-    public void record(FileRecordReqVO reqVO) {
-        fileMapper.insert(BeanUtil.copyProperties(reqVO, FileDO.class));
+    public String record(FileRecordReqVO reqVO) {
+        FileDO file = BeanUtil.copyProperties(reqVO, FileDO.class);
+        fileMapper.insert(file);
+        return file.getFileId();
+    }
+
+    @Override
+    public List<String> access(List<String> fileIds) {
+        return StreamUtil.toList(fileMapper.selectBatchIds(fileIds), FileDO::getUrl);
     }
 }

@@ -97,4 +97,4 @@ minio:
     accessKey: admin
     accessKeySecret: admin
     bucketName: sherly
-    staticDomain: http://localhost:9000/
+    staticDomain: http://localhost:9000

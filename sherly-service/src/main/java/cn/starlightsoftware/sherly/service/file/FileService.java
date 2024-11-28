@@ -4,6 +4,7 @@ import cn.starlightsoftware.sherly.controller.admin.file.vo.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.servlet.http.HttpServletResponse;
+import java.util.List;
 
 /**
  * @author 谷子毅
@@ -35,6 +36,14 @@ public interface FileService {
     /**
      * 文件上传记录
      * @param reqVO
+     * @return
      */
-    void record(FileRecordReqVO reqVO);
+    String record(FileRecordReqVO reqVO);
+
+    /**
+     * 文件访问
+     * @param fileIds
+     * @return
+     */
+    List<String> access(List<String> fileIds);
 }
