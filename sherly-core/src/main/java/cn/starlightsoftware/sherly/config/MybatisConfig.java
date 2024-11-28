@@ -4,6 +4,7 @@ import cn.hutool.core.date.DateTime;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.ObjUtil;
 import cn.starlightsoftware.sherly.model.BaseModel;
+import cn.starlightsoftware.sherly.security.utils.SecurityUtil;
 import com.baomidou.mybatisplus.autoconfigure.MybatisPlusProperties;
 import com.baomidou.mybatisplus.autoconfigure.MybatisPlusPropertiesCustomizer;
 import com.baomidou.mybatisplus.core.config.GlobalConfig;
@@ -15,19 +16,17 @@ import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerIntercept
 import com.fasterxml.jackson.databind.SerializationFeature;
 import org.apache.ibatis.reflection.MetaObject;
 import org.mybatis.spring.annotation.MapperScan;
-import cn.starlightsoftware.sherly.security.utils.SecurityUtil;
 import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilderCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import javax.annotation.Resource;
-import java.util.Date;
 
 /**
  * @author 谷子毅
  */
 @Configuration
-@MapperScan(value = "${sherly.info.base-package}" + ".db.mysql")
+@MapperScan(value = "${sherly.info.base-package}" + ".db.mapper")
 public class MybatisConfig {
 
     @Resource

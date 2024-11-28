@@ -1,4 +1,4 @@
-package cn.starlightsoftware.sherly.db.mysql.permission;
+package cn.starlightsoftware.sherly.db.mapper.permission;
 
 import cn.starlightsoftware.sherly.mapper.SherlyMapper;
 import cn.starlightsoftware.sherly.db.model.permission.UserRoleDO;

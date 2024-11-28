@@ -1,4 +1,4 @@
-package cn.starlightsoftware.sherly.db.mysql.user;
+package cn.starlightsoftware.sherly.db.mapper.user;
 
 import cn.starlightsoftware.sherly.controller.admin.user.vo.UserPageReqVO;
 import cn.starlightsoftware.sherly.mapper.SherlyMapper;

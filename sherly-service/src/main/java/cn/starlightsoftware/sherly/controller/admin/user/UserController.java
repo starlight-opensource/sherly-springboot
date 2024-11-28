@@ -3,6 +3,7 @@ package cn.starlightsoftware.sherly.controller.admin.user;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
 import cn.starlightsoftware.sherly.controller.admin.user.vo.*;
+import cn.starlightsoftware.sherly.security.utils.SecurityUtil;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import cn.starlightsoftware.sherly.convertor.UserConvertor;
@@ -91,6 +92,13 @@ public class UserController {
     public Result<?> roleUpdate(@Valid @RequestBody UserRoleUpdateReqVO reqVO) {
         userService.userRoleUpdate(reqVO);
         return success();
+    }
+
+    @GetMapping("/test")
+    public String test() {
+        SecurityUtil.setContext("test", "test");
+        System.out.println(SecurityUtil.getContext("test", String.class));
+        return "test";
     }
 
 

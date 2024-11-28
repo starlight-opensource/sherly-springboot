@@ -1,4 +1,4 @@
-package cn.starlightsoftware.sherly.db.mysql.file;
+package cn.starlightsoftware.sherly.db.mapper.file;
 
 
 import cn.starlightsoftware.sherly.mapper.SherlyMapper;

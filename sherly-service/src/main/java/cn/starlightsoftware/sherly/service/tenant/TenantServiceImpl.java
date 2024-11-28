@@ -2,7 +2,7 @@ package cn.starlightsoftware.sherly.service.tenant;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.starlightsoftware.sherly.controller.admin.tenant.vo.TenantSaveReqVO;
-import cn.starlightsoftware.sherly.db.mysql.tenant.TenantMapper;
+import cn.starlightsoftware.sherly.db.mapper.tenant.TenantMapper;
 import cn.starlightsoftware.sherly.db.model.tenant.TenantDO;
 import org.springframework.stereotype.Service;
 

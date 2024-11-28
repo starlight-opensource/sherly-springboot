@@ -1,4 +1,4 @@
-package cn.starlightsoftware.sherly.db.mysql.permission;
+package cn.starlightsoftware.sherly.db.mapper.permission;
 
 import cn.starlightsoftware.sherly.controller.admin.permission.vo.PermissionPageReqVO;
 import cn.starlightsoftware.sherly.mapper.SherlyMapper;

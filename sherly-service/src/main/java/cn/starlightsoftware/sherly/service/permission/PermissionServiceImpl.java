@@ -2,7 +2,7 @@ package cn.starlightsoftware.sherly.service.permission;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.starlightsoftware.sherly.controller.admin.permission.vo.PermissionSaveReqVO;
-import cn.starlightsoftware.sherly.db.mysql.permission.PermissionMapper;
+import cn.starlightsoftware.sherly.db.mapper.permission.PermissionMapper;
 import cn.starlightsoftware.sherly.db.model.permission.PermissionDO;
 import org.springframework.stereotype.Service;
 
