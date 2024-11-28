@@ -18,7 +18,7 @@ import static cn.starlightsoftware.sherly.model.Result.success;
  * @author 谷子毅
  */
 @Validated
-@Tag(name = "文件")
+@Tag(name = "admin-文件")
 @RestController
 @RequestMapping("/infra/file")
 public class FileController {

@@ -27,7 +27,7 @@ import static cn.starlightsoftware.sherly.model.Result.success;
  * @author 谷子毅
  */
 @Validated
-@Tag(name = "权限")
+@Tag(name = "admin-权限")
 @RestController
 @RequestMapping("/system/permission")
 public class PermissionController {

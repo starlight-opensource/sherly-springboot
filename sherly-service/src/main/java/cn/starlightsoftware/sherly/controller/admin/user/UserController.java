@@ -3,15 +3,14 @@ package cn.starlightsoftware.sherly.controller.admin.user;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
 import cn.starlightsoftware.sherly.controller.admin.user.vo.*;
-import cn.starlightsoftware.sherly.security.utils.SecurityUtil;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import cn.starlightsoftware.sherly.convertor.UserConvertor;
-import cn.starlightsoftware.sherly.model.PageResult;
-import cn.starlightsoftware.sherly.model.Result;
 import cn.starlightsoftware.sherly.db.model.permission.UserRoleDO;
 import cn.starlightsoftware.sherly.db.model.user.UserDO;
+import cn.starlightsoftware.sherly.model.PageResult;
+import cn.starlightsoftware.sherly.model.Result;
 import cn.starlightsoftware.sherly.service.user.UserService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springdoc.api.annotations.ParameterObject;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
@@ -27,7 +26,7 @@ import static cn.starlightsoftware.sherly.model.Result.success;
  * @author 谷子毅
  */
 @Validated
-@Tag(name = "用户")
+@Tag(name = "admin-用户")
 @RestController
 @RequestMapping("/system/user")
 public class UserController {
@@ -93,13 +92,5 @@ public class UserController {
         userService.userRoleUpdate(reqVO);
         return success();
     }
-
-    @GetMapping("/test")
-    public String test() {
-        SecurityUtil.setContext("test", "test");
-        System.out.println(SecurityUtil.getContext("test", String.class));
-        return "test";
-    }
-
 
 }

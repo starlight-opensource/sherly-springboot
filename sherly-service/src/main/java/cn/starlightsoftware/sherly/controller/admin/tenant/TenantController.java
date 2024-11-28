@@ -21,7 +21,7 @@ import static cn.starlightsoftware.sherly.model.Result.success;
  * @author 谷子毅
  */
 @Validated
-@Tag(name = "租户")
+@Tag(name = "admin-租户")
 @RestController
 @RequestMapping("/system/tenant")
 public class TenantController {

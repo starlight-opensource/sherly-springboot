@@ -1,3 +1,7 @@
+server:
+  servlet:
+    context-path: /server
+
 sherly:
   info:
     base-package: cn.starlightsoftware.sherly
@@ -93,8 +97,8 @@ logging:
     path: ${user.home}/logs/${spring.application.name}/
 
 minio:
-    endpoint: http://localhost:9000
-    accessKey: admin
-    accessKeySecret: admin
-    bucketName: sherly
-    staticDomain: http://localhost:9000
+  endpoint: http://localhost:9000
+  accessKey: admin
+  accessKeySecret: admin
+  bucketName: sherly
+  staticDomain: http://localhost:9000

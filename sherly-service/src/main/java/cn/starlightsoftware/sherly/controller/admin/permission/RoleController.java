@@ -26,7 +26,7 @@ import static cn.starlightsoftware.sherly.model.Result.success;
  * @author 谷子毅
  */
 @Validated
-@Tag(name = "角色")
+@Tag(name = "admin-角色")
 @RestController
 @RequestMapping("/system/role")
 public class RoleController {

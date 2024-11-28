@@ -21,7 +21,7 @@ import static cn.starlightsoftware.sherly.model.Result.success;
  * @author 谷子毅
  */
 @Validated
-@Tag(name = "认证")
+@Tag(name = "admin-认证")
 @RestController
 @RequestMapping("/system/auth")
 public class AuthController {

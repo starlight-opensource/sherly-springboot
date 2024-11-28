@@ -16,7 +16,7 @@ import javax.annotation.Resource;
  * @author 谷子毅
  */
 @Validated
-@Tag(name = "基础功能")
+@Tag(name = "admin-基础功能")
 @RestController
 @RequestMapping("/system/basic")
 public class BasicController {
