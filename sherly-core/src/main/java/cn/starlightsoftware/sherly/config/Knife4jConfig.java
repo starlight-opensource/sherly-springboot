@@ -28,11 +28,35 @@ public class Knife4jConfig {
     @Value("${sherly.info.version}")
     private String version;
 
+//    @Bean
+//    public GroupedOpenApi allApi() {
+//        String[] paths = {"/admin-api/**", "/app-api/**", "/rpc-api/**", "/open-api/**"};
+//        return GroupedOpenApi.builder()
+//                .group("all")
+//                .pathsToMatch(paths)
+//                .packagesToScan()
+//                .addOperationCustomizer((operation, handlerMethod) -> operation
+//                        .addParametersItem(createParameter()))
+//                .build();
+//    }
+
     @Bean
     public GroupedOpenApi adminApi() {
-        String[] paths = {"/admin-api/**", "/app-api/**", "/rpc-api/**", "/open-api/**"};
+        String[] paths = {"/admin-api/**"};
         return GroupedOpenApi.builder()
-                .group("all")
+                .group(title + "-admin-api")
+                .pathsToMatch(paths)
+                .packagesToScan()
+                .addOperationCustomizer((operation, handlerMethod) -> operation
+                        .addParametersItem(createParameter()))
+                .build();
+    }
+
+    @Bean
+    public GroupedOpenApi appApi() {
+        String[] paths = {"/app-api/**"};
+        return GroupedOpenApi.builder()
+                .group(title + "-app-api")
                 .pathsToMatch(paths)
                 .packagesToScan()
                 .addOperationCustomizer((operation, handlerMethod) -> operation
