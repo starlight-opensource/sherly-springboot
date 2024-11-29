@@ -71,15 +71,18 @@ spring:
 # swagger与knife4j配置
 springdoc:
   api-docs:
-    enabled: true # 1. 是否开启 Swagger 接文档的元数据
+    enabled: true # 是否开启 Swagger 接口文档的元数据
     path: /v3/api-docs
   swagger-ui:
-    enabled: true # 2.1 是否开启 Swagger 文档的官方 UI 界面
+    enabled: true # 是否开启 Swagger 文档的官方 UI 界面
     path: /swagger-ui.html
 knife4j:
-  enable: true # 2.2 是否开启 Swagger 文档的 Knife4j UI 界面
+  enable: true # 是否开启 Swagger 文档的 Knife4j UI 界面
   setting:
     language: zh_cn
+    enable-swagger-models: false # 显式SwaggerModel功能
+    enable-reload-cache-parameter: true # 显示刷新变量按钮
+    enable-version: true # 显示接口变化标识
 
 # mybatis-plus配置
 mybatis-plus:
