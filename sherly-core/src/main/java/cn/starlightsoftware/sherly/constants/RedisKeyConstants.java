@@ -5,6 +5,6 @@ package cn.starlightsoftware.sherly.constants;
  */
 public class RedisKeyConstants {
 
-    public static final String SESSION_ID = "session:";
+    public static final String LOGIN_ID = "login:";
 
 }

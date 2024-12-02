@@ -11,6 +11,7 @@ sherly:
       enable: true
   auth:
     default-password: 123456
+    jwt-secret: sherly
   tenant:
     main-tenant-code: sherly
     ignore-tables:

@@ -6,6 +6,7 @@ import cn.hutool.jwt.JWT;
 import cn.hutool.jwt.JWTUtil;
 import cn.starlightsoftware.sherly.security.entity.LoginUserDetails;
 import cn.starlightsoftware.sherly.utils.StreamUtil;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration;
 import org.springframework.context.annotation.Bean;
@@ -39,7 +40,7 @@ import java.util.Collections;
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 
-import static cn.starlightsoftware.sherly.constants.RedisKeyConstants.SESSION_ID;
+import static cn.starlightsoftware.sherly.constants.RedisKeyConstants.LOGIN_ID;
 
 @Configuration
 @EnableGlobalMethodSecurity(prePostEnabled = true)
@@ -54,6 +55,9 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
     @Resource
     private RedisTemplate<String, Object> redisTemplate;
+
+    @Value("${sherly.auth.jwt-secret}")
+    private String jwtSecret;
 
     @Override
     protected void configure(HttpSecurity http) throws Exception {
@@ -118,15 +122,15 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 }
 
                 // 解析token数据
-                boolean verify = JWTUtil.verify(token, "sherly".getBytes(StandardCharsets.UTF_8));
+                boolean verify = JWTUtil.verify(token, jwtSecret.getBytes(StandardCharsets.UTF_8));
                 if (!verify) {
                     filterChain.doFilter(request, response);
                     return;
                 }
                 JWT jwt = JWTUtil.parseToken(token);
-                String sessionId = (String) jwt.getPayload("sessionId");
+                String loginId = (String) jwt.getPayload("loginId");
 
-                if (Objects.equals(sessionId, "SHARE_TOKEN")) {
+                if (Objects.equals(loginId, "SHARE_TOKEN")) {
                     // 空threadLocalModel存入当前执行线程
                     UsernamePasswordAuthenticationToken authentication =
                             new UsernamePasswordAuthenticationToken(new LoginUserDetails(), null, Collections.emptyList());
@@ -136,7 +140,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 }
 
                 // 从redis获取loginUserDetails
-                String redisUserDetails = (String) redisTemplate.opsForValue().get(SESSION_ID + sessionId);
+                String redisUserDetails = (String) redisTemplate.opsForValue().get(LOGIN_ID + loginId);
                 LoginUserDetails userDetails = JSONUtil.toBean(redisUserDetails, LoginUserDetails.class);
                 if (userDetails == null) {
                     filterChain.doFilter(request, response);
@@ -144,7 +148,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 }
 
                 // redis续期一个过期时间
-                redisTemplate.expire(SESSION_ID + sessionId, 6, TimeUnit.HOURS);
+                redisTemplate.expire(LOGIN_ID + loginId, 6, TimeUnit.HOURS);
 
                 Collection<? extends GrantedAuthority> authorities = StreamUtil.toList(userDetails.getScopes(), SimpleGrantedAuthority::new);
 

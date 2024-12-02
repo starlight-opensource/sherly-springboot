@@ -1,14 +1,13 @@
 package cn.starlightsoftware.sherly.service.auth;
 
 import cn.hutool.core.collection.CollectionUtil;
-import cn.hutool.core.util.IdUtil;
+import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.ObjUtil;
 import cn.hutool.json.JSONUtil;
 import cn.hutool.jwt.JWTUtil;
 import cn.starlightsoftware.sherly.config.TenantConfig;
 import cn.starlightsoftware.sherly.controller.admin.auth.vo.LoginReqVO;
 import cn.starlightsoftware.sherly.controller.admin.auth.vo.LoginRespVO;
-import cn.starlightsoftware.sherly.exception.BizException;
 import cn.starlightsoftware.sherly.db.mapper.permission.PermissionMapper;
 import cn.starlightsoftware.sherly.db.mapper.permission.RoleMapper;
 import cn.starlightsoftware.sherly.db.mapper.permission.RolePermissionMapper;
@@ -19,9 +18,11 @@ import cn.starlightsoftware.sherly.db.model.permission.RoleDO;
 import cn.starlightsoftware.sherly.db.model.permission.RolePermissionDO;
 import cn.starlightsoftware.sherly.db.model.permission.UserRoleDO;
 import cn.starlightsoftware.sherly.db.model.user.UserDO;
+import cn.starlightsoftware.sherly.exception.BizException;
 import cn.starlightsoftware.sherly.security.entity.LoginUserDetails;
 import cn.starlightsoftware.sherly.security.utils.SecurityUtil;
 import cn.starlightsoftware.sherly.utils.StreamUtil;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -31,11 +32,11 @@ import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
-import static cn.starlightsoftware.sherly.constants.RedisKeyConstants.SESSION_ID;
-import static cn.starlightsoftware.sherly.enums.UsableEnum.DISABLE;
-import static cn.starlightsoftware.sherly.exception.enums.SystemErrorCodeEnum.*;
+import static cn.starlightsoftware.sherly.constants.RedisKeyConstants.LOGIN_ID;
 import static cn.starlightsoftware.sherly.constants.SecurityConstants.INFO_PHONE;
 import static cn.starlightsoftware.sherly.constants.SecurityConstants.INFO_USER_NAME;
+import static cn.starlightsoftware.sherly.enums.UsableEnum.DISABLE;
+import static cn.starlightsoftware.sherly.exception.enums.SystemErrorCodeEnum.*;
 
 /**
  * @author 谷子毅
@@ -67,6 +68,9 @@ public class AuthServiceImpl implements AuthService {
     @Resource
     private RedisTemplate<String, Object> redisTemplate;
 
+    @Value("${sherly.auth.jwt-secret}")
+    private String jwtSecret;
+
     @Override
     public LoginRespVO login(LoginReqVO reqVO) {
 
@@ -79,15 +83,15 @@ public class AuthServiceImpl implements AuthService {
         // 获取登录信息
         LoginUserDetails loginUser = createLoginUserDetails(user);
 
-        String sessionId = IdUtil.simpleUUID();
+        String loginId = loginUser.getLoginUserId() + ":" + DateUtil.currentSeconds();
 
         // 缓存登录信息
-        redisTemplate.opsForValue().set(SESSION_ID + sessionId, JSONUtil.toJsonStr(loginUser), 6, TimeUnit.HOURS);
+        redisTemplate.opsForValue().set(LOGIN_ID + loginId, JSONUtil.toJsonStr(loginUser), 6, TimeUnit.HOURS);
 
         // 生成token并返回
         Map<String, Object> map = new HashMap<>();
-        map.put("sessionId", sessionId);
-        return new LoginRespVO().setToken(JWTUtil.createToken(map, "sherly".getBytes(StandardCharsets.UTF_8)));
+        map.put("loginId", loginId);
+        return new LoginRespVO().setToken(JWTUtil.createToken(map, jwtSecret.getBytes(StandardCharsets.UTF_8)));
     }
 
     private LoginUserDetails createLoginUserDetails(UserDO user) {
