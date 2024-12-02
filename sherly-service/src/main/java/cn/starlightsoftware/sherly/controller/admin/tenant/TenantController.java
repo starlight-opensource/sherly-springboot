@@ -31,7 +31,7 @@ public class TenantController {
 
     @PostMapping("/save")
     @PreAuthorize("@ss.hasAnyScopes('system:tenant:save')")
-    @Operation(summary = "用户新增")
+    @Operation(summary = "租户新增")
     public Result<?> save(@Valid @RequestBody TenantSaveReqVO reqVO) {
         tenantService.save(reqVO);
         return success();

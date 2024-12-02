@@ -13,9 +13,8 @@ sherly:
     default-password: 123456
     jwt-secret: sherly
   tenant:
-    main-tenant-code: sherly
+    main-tenant: sherly
     ignore-tables:
-    ignore-urls:
 
 spring:
   # redis配置

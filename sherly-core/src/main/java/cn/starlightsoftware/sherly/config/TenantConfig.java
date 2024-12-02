@@ -15,10 +15,8 @@ import java.util.Set;
 @ConfigurationProperties(prefix = "sherly.tenant")
 public class TenantConfig {
 
-    private String mainTenantId;
+    private String mainTenant;
 
     private Set<String> ignoreTables = CollUtil.newHashSet();
-
-    private Set<String> ignoreUrls = CollUtil.newHashSet();
 
 }

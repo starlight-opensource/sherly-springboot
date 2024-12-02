@@ -42,16 +42,16 @@ public class MybatisConfig {
         // 动态表名插件：因为使用了多租户，所以需要动态拼接表名
         DynamicTableNameInnerInterceptor dynamicTableNameInnerInterceptor = new DynamicTableNameInnerInterceptor();
         dynamicTableNameInnerInterceptor.setTableNameHandler(((sql, tableName) -> {
-            // 1.如果是公用表，直接拼上默认数据库名
+            // 1.如果是公用表，去主租户查询
             if (tenantConfig.getIgnoreTables().contains(tableName)) {
-                return tenantConfig.getMainTenantId() + "." + tableName;
+                return tenantConfig.getMainTenant() + "." + tableName;
             }
-            // 2.如果指定了操作数据库，那么拼上指定的数据库名
+            // 2.如果指定了操作数据库，那么拼上指定的数据库编号
             String operateTenantId = SecurityUtil.getOperateTenantId();
             if (operateTenantId != null) {
-                return operateTenantId + "." + tableName;
+                return operateTenantId + operateTenantId + "." + tableName;
             }
-            // 3.否则拼上当前租户的数据库名
+            // 3.都不满足时，去主租户查询
             return SecurityUtil.getTenantId() + "." + tableName;
         }));
         interceptor.addInnerInterceptor(dynamicTableNameInnerInterceptor);

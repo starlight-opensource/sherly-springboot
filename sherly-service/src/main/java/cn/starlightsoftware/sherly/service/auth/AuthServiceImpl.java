@@ -75,7 +75,7 @@ public class AuthServiceImpl implements AuthService {
     public LoginRespVO login(LoginReqVO reqVO) {
 
         // 还未登陆，所以需要设置当前需要操作的租户数据库
-        SecurityUtil.setOperateTenantId(tenantConfig.getMainTenantId());
+        SecurityUtil.setOperateTenantId(tenantConfig.getMainTenant());
 
         // 认证
         UserDO user = authenticate(reqVO.getUsername(), reqVO.getPassword());
