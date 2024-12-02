@@ -3,6 +3,7 @@ package cn.starlightsoftware.sherly.config;
 import cn.hutool.core.date.DateTime;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.ObjUtil;
+import cn.hutool.core.util.StrUtil;
 import cn.starlightsoftware.sherly.model.BaseModel;
 import cn.starlightsoftware.sherly.security.utils.SecurityUtil;
 import com.baomidou.mybatisplus.autoconfigure.MybatisPlusProperties;
@@ -42,17 +43,17 @@ public class MybatisConfig {
         // 动态表名插件：因为使用了多租户，所以需要动态拼接表名
         DynamicTableNameInnerInterceptor dynamicTableNameInnerInterceptor = new DynamicTableNameInnerInterceptor();
         dynamicTableNameInnerInterceptor.setTableNameHandler(((sql, tableName) -> {
+            String tenantPrefix = tenantConfig.getTenantPrefix();
             // 1.如果是公用表，去主租户查询
             if (tenantConfig.getIgnoreTables().contains(tableName)) {
-                return tenantConfig.getMainTenant() + "." + tableName;
+                return tenantPrefix + "_" + tenantConfig.getMainTenantId() + "." + tableName;
             }
-            // 2.如果指定了操作数据库，那么拼上指定的数据库编号
-            String operateTenantId = SecurityUtil.getOperateTenantId();
-            if (operateTenantId != null) {
-                return operateTenantId + operateTenantId + "." + tableName;
+            // 2.如果指定了操作数据库，那么使用指定的数据库
+            if (StrUtil.isNotBlank(SecurityUtil.getOperateTenantId())) {
+                return tenantPrefix + "_" + SecurityUtil.getOperateTenantId() + "." + tableName;
             }
-            // 3.都不满足时，去主租户查询
-            return SecurityUtil.getTenantId() + "." + tableName;
+            // 3.否则使用当前租户数据库
+            return tenantPrefix + "_" + SecurityUtil.getTenantId() + "." + tableName;
         }));
         interceptor.addInnerInterceptor(dynamicTableNameInnerInterceptor);
 
