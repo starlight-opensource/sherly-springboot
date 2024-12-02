@@ -44,15 +44,15 @@ public class MybatisConfig {
         dynamicTableNameInnerInterceptor.setTableNameHandler(((sql, tableName) -> {
             // 1.如果是公用表，直接拼上默认数据库名
             if (tenantConfig.getIgnoreTables().contains(tableName)) {
-                return tenantConfig.getMainTenantCode() + "." + tableName;
+                return tenantConfig.getMainTenantId() + "." + tableName;
             }
             // 2.如果指定了操作数据库，那么拼上指定的数据库名
-            String operateTenantCode = SecurityUtil.getOperateTenantCode();
-            if (operateTenantCode != null) {
-                return operateTenantCode + "." + tableName;
+            String operateTenantId = SecurityUtil.getOperateTenantId();
+            if (operateTenantId != null) {
+                return operateTenantId + "." + tableName;
             }
             // 3.否则拼上当前租户的数据库名
-            return SecurityUtil.getTenantCode() + "." + tableName;
+            return SecurityUtil.getTenantId() + "." + tableName;
         }));
         interceptor.addInnerInterceptor(dynamicTableNameInnerInterceptor);
 

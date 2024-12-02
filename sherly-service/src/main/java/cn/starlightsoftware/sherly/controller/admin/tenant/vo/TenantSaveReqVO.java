@@ -13,9 +13,6 @@ import static io.swagger.v3.oas.annotations.media.Schema.RequiredMode.REQUIRED;
 @Data
 public class TenantSaveReqVO {
 
-    @Schema(description = "租户代码", requiredMode = REQUIRED, example = "sherly")
-    private String tenantCode;
-
     @Schema(description = "租户名称", requiredMode = REQUIRED, example = "雪莉科技")
     private String tenantName;
 

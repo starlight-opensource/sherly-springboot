@@ -19,9 +19,6 @@ public class TenantDO extends BaseModel {
     @TableId(type = IdType.ASSIGN_ID)
     private String tenantId;
 
-    /** 租户代码 */
-    private String tenantCode;
-
     /** 租户名称 */
     private String tenantName;
 
