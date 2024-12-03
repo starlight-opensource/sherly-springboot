@@ -23,10 +23,10 @@ public class TenantDO extends BaseModel {
     private String tenantName;
 
     /** 联系人 */
-    private String contactUser;
+    private String contractUser;
 
     /** 联系电话 */
-    private String contactPhone;
+    private String contractPhone;
 
     /** 管理员用户账号 */
     private String adminUsername;

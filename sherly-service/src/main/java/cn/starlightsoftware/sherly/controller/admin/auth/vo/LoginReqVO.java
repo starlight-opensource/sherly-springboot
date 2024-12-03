@@ -13,7 +13,7 @@ import static io.swagger.v3.oas.annotations.media.Schema.RequiredMode.REQUIRED;
 @Data
 public class LoginReqVO {
 
-    @Schema(description = "用户名", requiredMode = REQUIRED, example = "gzy520")
+    @Schema(description = "用户名", requiredMode = REQUIRED, example = "admin")
     @NotBlank
     private String username;
 
@@ -21,7 +21,7 @@ public class LoginReqVO {
     @NotBlank
     private String password;
 
-    @Schema(description = "租户编号，仅开启多租户功能时必传", requiredMode = REQUIRED, example = "491001")
+    @Schema(description = "租户编号，仅开启多租户功能时必传", requiredMode = REQUIRED, example = "120412")
     private String tenantId;
 
 }
