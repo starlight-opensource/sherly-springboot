@@ -35,4 +35,11 @@ public class AuthController {
         return success(authService.login(reqVO));
     }
 
+    @PostMapping("/logout")
+    @Operation(summary = "登出")
+    public Result<?> logout() {
+        authService.logout();
+        return success();
+    }
+
 }

@@ -25,4 +25,9 @@ public interface AuthService {
      * @return
      */
     UserDO authenticate(String username, String password);
+
+    /**
+     * 登出
+     */
+    void logout();
 }

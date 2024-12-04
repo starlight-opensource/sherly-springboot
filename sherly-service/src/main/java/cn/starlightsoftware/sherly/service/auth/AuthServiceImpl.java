@@ -84,7 +84,7 @@ public class AuthServiceImpl implements AuthService {
         // 获取登录信息
         LoginUserDetails loginUser = createLoginUserDetails(user);
 
-        String loginId = loginUser.getLoginUserId() + ":" + DateUtil.currentSeconds();
+        String loginId = loginUser.getLoginUserId() + ":" + loginUser.getLoginTime();
 
         // 缓存登录信息
         redisTemplate.opsForValue().set(LOGIN_ID + loginId, JSONUtil.toJsonStr(loginUser), 6, TimeUnit.HOURS);
@@ -129,6 +129,7 @@ public class AuthServiceImpl implements AuthService {
 
         return new LoginUserDetails()
                 .setLoginUserId(user.getUserId())
+                .setLoginTime(DateUtil.currentSeconds())
                 .setTenantId(SecurityUtil.getTenantId())
                 .setScopes(scopes)
                 .setInfo(info);
@@ -157,5 +158,9 @@ public class AuthServiceImpl implements AuthService {
         return user;
     }
 
-
+    @Override
+    public void logout() {
+        String loginId = SecurityUtil.getLoginId();
+        redisTemplate.delete(LOGIN_ID + loginId);
+    }
 }
