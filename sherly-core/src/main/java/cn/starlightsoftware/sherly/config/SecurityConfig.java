@@ -126,7 +126,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 JWT jwt = JWTUtil.parseToken(token);
                 String tenantId = (String) jwt.getPayload("tenantId");
                 String loginUserId = (String) jwt.getPayload("loginUserId");
-                Long loginTime = (Long) jwt.getPayload("loginTime");
+                String loginTime = (String) jwt.getPayload("loginTime");
 
                 if (Objects.equals(loginUserId, "SHARE_TOKEN")) {
                     // 空threadLocalModel存入当前执行线程

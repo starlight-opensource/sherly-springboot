@@ -28,22 +28,22 @@ public class LoginUserDetailsCache {
         redisTemplate.opsForValue().set(key, JSONUtil.toJsonStr(loginUser), 6, TimeUnit.HOURS);
     }
 
-    public LoginUserDetails get(String tenantId, String loginUserId, Long loginTime) {
+    public LoginUserDetails get(String tenantId, String loginUserId, String loginTime) {
         String redisKey = formatKey(tenantId, loginUserId, loginTime);
         return JSONUtil.toBean((String) redisTemplate.opsForValue().get(redisKey), LoginUserDetails.class);
     }
 
-    public void refresh(String tenantId, String loginUserId, Long loginTime) {
+    public void refresh(String tenantId, String loginUserId, String loginTime) {
         String redisKey = formatKey(tenantId, loginUserId, loginTime);
         redisTemplate.expire(redisKey, 6, TimeUnit.HOURS);
     }
 
-    public void delete(String tenantId, String loginUserId, Long loginTime) {
+    public void delete(String tenantId, String loginUserId, String loginTime) {
         String redisKey = formatKey(tenantId, loginUserId, loginTime);
         redisTemplate.delete(redisKey);
     }
 
-    public String formatKey(String tenantId, String loginUserId, Long loginTime) {
+    public String formatKey(String tenantId, String loginUserId, String loginTime) {
         return String.format(LOGIN_TEMPLATE, tenantConfig.getTenantPrefix(), tenantId, loginUserId, loginTime);
     }
 

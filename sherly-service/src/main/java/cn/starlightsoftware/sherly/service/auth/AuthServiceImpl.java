@@ -126,7 +126,7 @@ public class AuthServiceImpl implements AuthService {
 
         return new LoginUserDetails()
                 .setLoginUserId(user.getUserId())
-                .setLoginTime(DateUtil.currentSeconds())
+                .setLoginTime(DateUtil.currentSeconds() + "")
                 .setTenantId(SecurityUtil.getTenantId())
                 .setScopes(scopes)
                 .setInfo(info);
