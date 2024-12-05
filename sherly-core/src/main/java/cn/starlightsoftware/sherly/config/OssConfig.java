@@ -11,8 +11,8 @@ import org.springframework.stereotype.Component;
  */
 @Data
 @Component
-@ConfigurationProperties(prefix = "minio")
-public class MinioConfig {
+@ConfigurationProperties(prefix = "oss")
+public class OssConfig {
 
     private String endpoint;
 

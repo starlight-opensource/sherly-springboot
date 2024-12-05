@@ -6,14 +6,14 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 import cn.starlightsoftware.sherly.enums.GenderEnum;
 import cn.starlightsoftware.sherly.enums.UsableEnum;
-import cn.starlightsoftware.sherly.model.BaseModel;
+import cn.starlightsoftware.sherly.model.BaseDO;
 
 /**
  * @author 谷子毅
  */
 @Data
 @TableName("sys_user")
-public class UserDO extends BaseModel {
+public class UserDO extends BaseDO {
 
     /** 用户编号 */
     @TableId(type = IdType.ASSIGN_ID)

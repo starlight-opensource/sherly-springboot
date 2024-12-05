@@ -7,14 +7,14 @@ import lombok.Data;
 import cn.starlightsoftware.sherly.enums.BooleanEnum;
 import cn.starlightsoftware.sherly.enums.PermissionTypeEnum;
 import cn.starlightsoftware.sherly.enums.UsableEnum;
-import cn.starlightsoftware.sherly.model.BaseModel;
+import cn.starlightsoftware.sherly.model.BaseDO;
 
 /**
  * @author 谷子毅
  */
 @Data
 @TableName("sys_permission")
-public class PermissionDO extends BaseModel {
+public class PermissionDO extends BaseDO {
 
     /** 权限编号 */
     @TableId(type = IdType.ASSIGN_ID)

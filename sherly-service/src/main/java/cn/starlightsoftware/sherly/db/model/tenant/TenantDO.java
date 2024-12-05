@@ -4,7 +4,7 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
-import cn.starlightsoftware.sherly.model.BaseModel;
+import cn.starlightsoftware.sherly.model.BaseDO;
 
 import java.util.Date;
 
@@ -13,7 +13,7 @@ import java.util.Date;
  */
 @Data
 @TableName("sys_tenant")
-public class TenantDO extends BaseModel {
+public class TenantDO extends BaseDO {
 
     /** 租户编号 */
     @TableId(type = IdType.ASSIGN_ID)

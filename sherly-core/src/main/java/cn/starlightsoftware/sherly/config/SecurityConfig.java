@@ -1,9 +1,9 @@
 package cn.starlightsoftware.sherly.config;
 
 import cn.hutool.core.util.StrUtil;
-import cn.hutool.json.JSONUtil;
 import cn.hutool.jwt.JWT;
 import cn.hutool.jwt.JWTUtil;
+import cn.starlightsoftware.sherly.db.cache.LoginUserDetailsCache;
 import cn.starlightsoftware.sherly.security.entity.LoginUserDetails;
 import cn.starlightsoftware.sherly.utils.StreamUtil;
 import org.springframework.beans.factory.annotation.Value;
@@ -11,7 +11,6 @@ import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;
@@ -38,9 +37,6 @@ import java.nio.charset.StandardCharsets;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Objects;
-import java.util.concurrent.TimeUnit;
-
-import static cn.starlightsoftware.sherly.constants.RedisKeyConstants.LOGIN_ID;
 
 @Configuration
 @EnableGlobalMethodSecurity(prePostEnabled = true)
@@ -53,11 +49,11 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
     @Resource
     private AuthenticationEntryPoint authenticationEntryPoint;
 
-    @Resource
-    private RedisTemplate<String, Object> redisTemplate;
-
     @Value("${sherly.auth.jwt-secret}")
     private String jwtSecret;
+
+    @Resource
+    private LoginUserDetailsCache loginUserDetailsRedisDAO;
 
     @Override
     protected void configure(HttpSecurity http) throws Exception {
@@ -128,9 +124,11 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                     return;
                 }
                 JWT jwt = JWTUtil.parseToken(token);
-                String loginId = (String) jwt.getPayload("loginId");
+                String tenantId = (String) jwt.getPayload("tenantId");
+                String loginUserId = (String) jwt.getPayload("loginUserId");
+                Long loginTime = (Long) jwt.getPayload("loginTime");
 
-                if (Objects.equals(loginId, "SHARE_TOKEN")) {
+                if (Objects.equals(loginUserId, "SHARE_TOKEN")) {
                     // 空threadLocalModel存入当前执行线程
                     UsernamePasswordAuthenticationToken authentication =
                             new UsernamePasswordAuthenticationToken(new LoginUserDetails(), null, Collections.emptyList());
@@ -139,23 +137,24 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                     return;
                 }
 
+
                 // 从redis获取loginUserDetails
-                String redisUserDetails = (String) redisTemplate.opsForValue().get(LOGIN_ID + loginId);
-                LoginUserDetails userDetails = JSONUtil.toBean(redisUserDetails, LoginUserDetails.class);
-                if (userDetails == null) {
+                LoginUserDetails loginUser = loginUserDetailsRedisDAO.get(tenantId, loginUserId, loginTime);
+
+                if (loginUser == null) {
                     filterChain.doFilter(request, response);
                     return;
                 }
 
-                // redis续期一个过期时间
-                redisTemplate.expire(LOGIN_ID + loginId, 6, TimeUnit.HOURS);
+                // redis续期过期时间
+                loginUserDetailsRedisDAO.refresh(tenantId, loginUserId, loginTime);
 
-                Collection<? extends GrantedAuthority> authorities = StreamUtil.toList(userDetails.getScopes(), SimpleGrantedAuthority::new);
+                Collection<? extends GrantedAuthority> authorities = StreamUtil.toList(loginUser.getScopes(), SimpleGrantedAuthority::new);
 
 
                 // threadLocalModel存入当前执行线程
                 UsernamePasswordAuthenticationToken authentication =
-                        new UsernamePasswordAuthenticationToken(userDetails, null, authorities);
+                        new UsernamePasswordAuthenticationToken(loginUser, null, authorities);
                 SecurityContextHolder.getContext().setAuthentication(authentication);
 
                 filterChain.doFilter(request, response);
