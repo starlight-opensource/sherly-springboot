@@ -1,8 +1,8 @@
 package cn.starlightsoftware.sherly.db.cache;
 
 import cn.hutool.json.JSONUtil;
-import cn.starlightsoftware.sherly.config.TenantConfig;
-import cn.starlightsoftware.sherly.security.entity.LoginUserDetails;
+import cn.starlightsoftware.sherly.framework.security.config.TenantConfig;
+import cn.starlightsoftware.sherly.framework.security.entity.LoginUserDetails;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Repository;
 

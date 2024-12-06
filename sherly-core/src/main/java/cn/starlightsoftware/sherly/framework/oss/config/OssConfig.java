@@ -1,4 +1,4 @@
-package cn.starlightsoftware.sherly.config;
+package cn.starlightsoftware.sherly.framework.oss.config;
 
 import io.minio.MinioClient;
 import lombok.Data;

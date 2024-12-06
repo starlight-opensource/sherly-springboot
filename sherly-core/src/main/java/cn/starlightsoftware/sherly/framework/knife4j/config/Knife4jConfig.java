@@ -1,4 +1,4 @@
-package cn.starlightsoftware.sherly.config;
+package cn.starlightsoftware.sherly.framework.knife4j.config;
 
 import cn.hutool.core.util.StrUtil;
 import cn.starlightsoftware.sherly.enums.BaseEnum;

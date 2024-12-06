@@ -1,10 +1,10 @@
 package cn.starlightsoftware.sherly.db.mapper.permission;
 
 import cn.starlightsoftware.sherly.controller.admin.permission.vo.PermissionPageReqVO;
-import cn.starlightsoftware.sherly.mapper.SherlyMapper;
-import cn.starlightsoftware.sherly.model.PageResult;
 import cn.starlightsoftware.sherly.db.model.permission.PermissionDO;
-import cn.starlightsoftware.sherly.wrapper.SherlyLambdaQueryWrapper;
+import cn.starlightsoftware.sherly.framework.mybatisplus.mapper.SherlyMapper;
+import cn.starlightsoftware.sherly.framework.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
+import cn.starlightsoftware.sherly.model.PageResult;
 
 import java.util.List;
 

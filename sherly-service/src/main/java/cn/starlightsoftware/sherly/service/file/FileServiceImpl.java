@@ -11,7 +11,7 @@ import cn.starlightsoftware.sherly.utils.StreamUtil;
 import io.minio.*;
 import io.minio.http.Method;
 import lombok.SneakyThrows;
-import cn.starlightsoftware.sherly.config.OssConfig;
+import cn.starlightsoftware.sherly.framework.oss.config.OssConfig;
 import cn.starlightsoftware.sherly.db.mapper.file.FileMapper;
 import cn.starlightsoftware.sherly.db.model.file.FileDO;
 import org.springframework.stereotype.Service;

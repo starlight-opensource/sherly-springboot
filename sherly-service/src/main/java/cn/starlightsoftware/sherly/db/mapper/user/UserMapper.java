@@ -1,10 +1,10 @@
 package cn.starlightsoftware.sherly.db.mapper.user;
 
 import cn.starlightsoftware.sherly.controller.admin.user.vo.UserPageReqVO;
-import cn.starlightsoftware.sherly.mapper.SherlyMapper;
-import cn.starlightsoftware.sherly.model.PageResult;
 import cn.starlightsoftware.sherly.db.model.user.UserDO;
-import cn.starlightsoftware.sherly.wrapper.SherlyLambdaQueryWrapper;
+import cn.starlightsoftware.sherly.framework.mybatisplus.mapper.SherlyMapper;
+import cn.starlightsoftware.sherly.framework.mybatisplus.wrapper.SherlyLambdaQueryWrapper;
+import cn.starlightsoftware.sherly.model.PageResult;
 
 /**
  * @author 谷子毅

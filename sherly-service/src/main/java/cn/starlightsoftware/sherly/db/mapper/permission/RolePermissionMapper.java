@@ -1,7 +1,7 @@
 package cn.starlightsoftware.sherly.db.mapper.permission;
 
-import cn.starlightsoftware.sherly.mapper.SherlyMapper;
 import cn.starlightsoftware.sherly.db.model.permission.RolePermissionDO;
+import cn.starlightsoftware.sherly.framework.mybatisplus.mapper.SherlyMapper;
 
 /**
  * @author 谷子毅

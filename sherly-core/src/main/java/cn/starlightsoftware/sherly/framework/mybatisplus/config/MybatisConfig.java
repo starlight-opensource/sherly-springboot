@@ -1,11 +1,12 @@
-package cn.starlightsoftware.sherly.config;
+package cn.starlightsoftware.sherly.framework.mybatisplus.config;
 
 import cn.hutool.core.date.DateTime;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.ObjUtil;
 import cn.hutool.core.util.StrUtil;
+import cn.starlightsoftware.sherly.framework.security.config.TenantConfig;
 import cn.starlightsoftware.sherly.model.BaseDO;
-import cn.starlightsoftware.sherly.security.utils.SecurityUtil;
+import cn.starlightsoftware.sherly.framework.security.utils.SecurityUtil;
 import com.baomidou.mybatisplus.autoconfigure.MybatisPlusProperties;
 import com.baomidou.mybatisplus.autoconfigure.MybatisPlusPropertiesCustomizer;
 import com.baomidou.mybatisplus.core.config.GlobalConfig;

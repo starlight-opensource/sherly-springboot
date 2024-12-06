@@ -4,7 +4,6 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import cn.starlightsoftware.sherly.enums.GenderEnum;
 import cn.starlightsoftware.sherly.enums.UsableEnum;
-import cn.starlightsoftware.sherly.validation.Phone;
 
 import javax.validation.constraints.Email;
 import javax.validation.constraints.NotBlank;
@@ -31,7 +30,6 @@ public class UserSaveReqVO {
     private String username;
 
     @Schema(description = "手机号", requiredMode = REQUIRED, example = "18888888888")
-    @Phone
     private String phone;
 
     @Schema(description = "邮箱", example = "abc@qq.com")

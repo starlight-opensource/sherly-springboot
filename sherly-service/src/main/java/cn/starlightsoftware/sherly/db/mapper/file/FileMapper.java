@@ -1,8 +1,8 @@
 package cn.starlightsoftware.sherly.db.mapper.file;
 
 
-import cn.starlightsoftware.sherly.mapper.SherlyMapper;
 import cn.starlightsoftware.sherly.db.model.file.FileDO;
+import cn.starlightsoftware.sherly.framework.mybatisplus.mapper.SherlyMapper;
 
 /**
  * @author 谷子毅

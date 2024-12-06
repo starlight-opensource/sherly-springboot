@@ -1,4 +1,4 @@
-package cn.starlightsoftware.sherly.config;
+package cn.starlightsoftware.sherly.framework.security.config;
 
 import cn.hutool.core.collection.CollUtil;
 import lombok.Data;
