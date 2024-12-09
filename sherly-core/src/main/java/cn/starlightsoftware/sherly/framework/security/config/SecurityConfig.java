@@ -5,7 +5,7 @@ import cn.hutool.jwt.JWT;
 import cn.hutool.jwt.JWTUtil;
 import cn.starlightsoftware.sherly.db.cache.LoginUserDetailsCache;
 import cn.starlightsoftware.sherly.framework.security.entity.LoginUserDetails;
-import cn.starlightsoftware.sherly.utils.StreamUtil;
+import cn.starlightsoftware.sherly.framework.utils.StreamUtil;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration;

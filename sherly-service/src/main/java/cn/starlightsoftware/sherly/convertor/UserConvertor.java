@@ -1,10 +1,10 @@
 package cn.starlightsoftware.sherly.convertor;
 
-import org.mapstruct.Mapper;
-import org.mapstruct.factory.Mappers;
 import cn.starlightsoftware.sherly.controller.admin.user.vo.UserRoleRespDTO;
 import cn.starlightsoftware.sherly.db.model.permission.UserRoleDO;
-import cn.starlightsoftware.sherly.utils.StreamUtil;
+import cn.starlightsoftware.sherly.framework.utils.StreamUtil;
+import org.mapstruct.Mapper;
+import org.mapstruct.factory.Mappers;
 
 import java.util.List;
 

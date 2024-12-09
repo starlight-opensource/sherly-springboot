@@ -17,7 +17,7 @@ import cn.starlightsoftware.sherly.db.model.permission.RolePermissionDO;
 import cn.starlightsoftware.sherly.db.model.permission.UserRoleDO;
 import cn.starlightsoftware.sherly.db.model.user.UserDO;
 import cn.starlightsoftware.sherly.framework.security.utils.SecurityUtil;
-import cn.starlightsoftware.sherly.utils.StreamUtil;
+import cn.starlightsoftware.sherly.framework.utils.StreamUtil;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
