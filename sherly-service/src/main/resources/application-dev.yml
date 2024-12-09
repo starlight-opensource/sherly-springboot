@@ -96,7 +96,7 @@ mybatis-plus:
 
 logging:
   level:
-    sherly.starlightsoftware.cn.*: debug
+    cn.starlightsoftware.sherly.*: debug
   file:
     path: ${user.home}/logs/${spring.application.name}/
 
