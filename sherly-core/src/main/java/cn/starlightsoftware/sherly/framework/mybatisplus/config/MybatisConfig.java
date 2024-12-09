@@ -1,22 +1,16 @@
 package cn.starlightsoftware.sherly.framework.mybatisplus.config;
 
-import cn.hutool.core.date.DateTime;
-import cn.hutool.core.date.DateUtil;
-import cn.hutool.core.util.ObjUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.starlightsoftware.sherly.framework.security.config.TenantConfig;
-import cn.starlightsoftware.sherly.model.BaseDO;
 import cn.starlightsoftware.sherly.framework.security.utils.SecurityUtil;
 import com.baomidou.mybatisplus.autoconfigure.MybatisPlusProperties;
 import com.baomidou.mybatisplus.autoconfigure.MybatisPlusPropertiesCustomizer;
 import com.baomidou.mybatisplus.core.config.GlobalConfig;
-import com.baomidou.mybatisplus.core.handlers.MetaObjectHandler;
 import com.baomidou.mybatisplus.core.handlers.MybatisEnumTypeHandler;
 import com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.inner.DynamicTableNameInnerInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerInterceptor;
 import com.fasterxml.jackson.databind.SerializationFeature;
-import org.apache.ibatis.reflection.MetaObject;
 import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilderCustomizer;
 import org.springframework.context.annotation.Bean;
@@ -79,41 +73,5 @@ public class MybatisConfig {
         // 枚举配置
         return builder -> builder.featuresToEnable(SerializationFeature.WRITE_ENUMS_USING_TO_STRING);
     }
-
-    @Bean
-    public MetaObjectHandler createMetaObjectHandler() {
-        // 自动填充
-        return new MetaObjectHandler() {
-            @Override
-            public void insertFill(MetaObject metaObject) {
-                if (ObjUtil.isNotNull(metaObject) && metaObject.getOriginalObject() instanceof BaseDO) {
-                    BaseDO BaseDO = (BaseDO) metaObject.getOriginalObject();
-                    DateTime now = DateUtil.date();
-                    if (ObjUtil.isNull(BaseDO.getCreateTime())) {
-                        BaseDO.setCreateTime(now);
-                    }
-                    if (ObjUtil.isNotNull(SecurityUtil.getLoginUserId()) && ObjUtil.isNull(BaseDO.getCreateUserId())) {
-                        BaseDO.setCreateUserId(SecurityUtil.getLoginUserId());
-                    }
-                    if (ObjUtil.isNull(BaseDO.getUpdateTime())) {
-                        BaseDO.setUpdateTime(now);
-                    }
-                    if (ObjUtil.isNotNull(SecurityUtil.getLoginUserId()) && ObjUtil.isNull(BaseDO.getUpdateUserId())) {
-                        BaseDO.setUpdateUserId(SecurityUtil.getLoginUserId());
-                    }
-                }
-            }
-
-            @Override
-            public void updateFill(MetaObject metaObject) {
-                if (ObjUtil.isNotNull(metaObject) && metaObject.getOriginalObject() instanceof BaseDO) {
-                    BaseDO BaseDO = (BaseDO) metaObject.getOriginalObject();
-                    BaseDO.setUpdateTime(DateUtil.date());
-                    BaseDO.setUpdateUserId(SecurityUtil.getLoginUserId());
-                }
-            }
-        };
-    }
-
 
 }
