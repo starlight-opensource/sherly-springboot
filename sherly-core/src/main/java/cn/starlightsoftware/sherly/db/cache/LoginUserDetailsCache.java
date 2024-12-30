@@ -44,7 +44,7 @@ public class LoginUserDetailsCache {
     }
 
     public String formatKey(String tenantId, String loginUserId, String loginTime) {
-        return String.format(LOGIN_TEMPLATE, tenantConfig.getTenantPrefix(), tenantId, loginUserId, loginTime);
+        return String.format(LOGIN_TEMPLATE, tenantId, loginUserId, loginTime);
     }
 
 

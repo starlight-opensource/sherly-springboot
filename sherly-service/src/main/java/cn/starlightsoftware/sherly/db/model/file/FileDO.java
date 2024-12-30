@@ -1,17 +1,17 @@
 package cn.starlightsoftware.sherly.db.model.file;
 
+import cn.starlightsoftware.sherly.model.BaseTenantDO;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
-import cn.starlightsoftware.sherly.model.BaseDO;
 
 /**
  * @author 谷子毅
  */
 @Data
 @TableName("infra_file")
-public class FileDO extends BaseDO {
+public class FileDO extends BaseTenantDO {
 
     /** 文件编号 */
     @TableId(type = IdType.ASSIGN_ID)

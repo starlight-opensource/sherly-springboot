@@ -1,20 +1,20 @@
 package cn.starlightsoftware.sherly.db.model.permission;
 
+import cn.starlightsoftware.sherly.enums.BooleanEnum;
+import cn.starlightsoftware.sherly.enums.PermissionTypeEnum;
+import cn.starlightsoftware.sherly.enums.UsableEnum;
+import cn.starlightsoftware.sherly.model.BaseTenantDO;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
-import cn.starlightsoftware.sherly.enums.BooleanEnum;
-import cn.starlightsoftware.sherly.enums.PermissionTypeEnum;
-import cn.starlightsoftware.sherly.enums.UsableEnum;
-import cn.starlightsoftware.sherly.model.BaseDO;
 
 /**
  * @author 谷子毅
  */
 @Data
 @TableName("sys_permission")
-public class PermissionDO extends BaseDO {
+public class PermissionDO extends BaseTenantDO {
 
     /** 权限编号 */
     @TableId(type = IdType.ASSIGN_ID)

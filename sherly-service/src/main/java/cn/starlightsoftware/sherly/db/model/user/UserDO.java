@@ -1,19 +1,19 @@
 package cn.starlightsoftware.sherly.db.model.user;
 
+import cn.starlightsoftware.sherly.enums.GenderEnum;
+import cn.starlightsoftware.sherly.enums.UsableEnum;
+import cn.starlightsoftware.sherly.model.BaseTenantDO;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
-import cn.starlightsoftware.sherly.enums.GenderEnum;
-import cn.starlightsoftware.sherly.enums.UsableEnum;
-import cn.starlightsoftware.sherly.model.BaseDO;
 
 /**
  * @author 谷子毅
  */
 @Data
 @TableName("sys_user")
-public class UserDO extends BaseDO {
+public class UserDO extends BaseTenantDO {
 
     /** 用户编号 */
     @TableId(type = IdType.ASSIGN_ID)

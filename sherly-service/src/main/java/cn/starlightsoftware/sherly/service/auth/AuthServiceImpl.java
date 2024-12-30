@@ -3,7 +3,6 @@ package cn.starlightsoftware.sherly.service.auth;
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.ObjUtil;
-import cn.hutool.core.util.StrUtil;
 import cn.hutool.jwt.JWTUtil;
 import cn.starlightsoftware.sherly.controller.admin.auth.vo.LoginReqVO;
 import cn.starlightsoftware.sherly.controller.admin.auth.vo.LoginRespVO;
@@ -73,7 +72,7 @@ public class AuthServiceImpl implements AuthService {
     public LoginRespVO login(LoginReqVO reqVO) {
 
         // 还未登陆，所以需要设置当前需要操作的租户数据库
-        SecurityUtil.setOperateTenantId(StrUtil.isBlank(reqVO.getTenantId()) ? tenantConfig.getMainTenantId() : reqVO.getTenantId());
+        SecurityUtil.setOperateTenantId(reqVO.getTenantId());
 
         // 认证
         UserDO user = authenticate(reqVO.getUsername(), reqVO.getPassword());

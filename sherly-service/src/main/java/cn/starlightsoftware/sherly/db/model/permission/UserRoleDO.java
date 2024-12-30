@@ -1,17 +1,17 @@
 package cn.starlightsoftware.sherly.db.model.permission;
 
+import cn.starlightsoftware.sherly.model.BaseTenantDO;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
-import cn.starlightsoftware.sherly.model.BaseDO;
 
 /**
  * @author 谷子毅
  */
 @Data
 @TableName("sys_user_role")
-public class UserRoleDO extends BaseDO {
+public class UserRoleDO extends BaseTenantDO {
 
     /** 编号 */
     @TableId(type = IdType.ASSIGN_ID)
