@@ -7,8 +7,8 @@ public class RedisKeyConstants {
 
     /**
      * 用户登录信息
-     * {租户编号}:login:{用户编号}:{登录时间戳}
+     * login:{租户编号}:{用户编号}:{登录时间戳}
      */
-    public static final String LOGIN_TEMPLATE = "%s:login:%s:%s";
+    public static final String LOGIN_TEMPLATE = "login:%s:%s:%s";
 
 }

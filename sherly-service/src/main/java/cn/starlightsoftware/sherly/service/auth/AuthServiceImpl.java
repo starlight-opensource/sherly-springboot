@@ -18,7 +18,6 @@ import cn.starlightsoftware.sherly.db.model.permission.RolePermissionDO;
 import cn.starlightsoftware.sherly.db.model.permission.UserRoleDO;
 import cn.starlightsoftware.sherly.db.model.user.UserDO;
 import cn.starlightsoftware.sherly.exception.BizException;
-import cn.starlightsoftware.sherly.framework.security.config.TenantConfig;
 import cn.starlightsoftware.sherly.framework.security.entity.LoginUserDetails;
 import cn.starlightsoftware.sherly.framework.security.utils.SecurityUtil;
 import cn.starlightsoftware.sherly.framework.utils.StreamUtil;
@@ -40,9 +39,6 @@ import static cn.starlightsoftware.sherly.exception.enums.SystemErrorCodeEnum.*;
  */
 @Service
 public class AuthServiceImpl implements AuthService {
-
-    @Resource
-    private TenantConfig tenantConfig;
 
     @Resource
     private UserMapper userMapper;

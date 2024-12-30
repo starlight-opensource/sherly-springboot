@@ -1,6 +1,5 @@
 package cn.starlightsoftware.sherly.framework.mybatisplus.config;
 
-import cn.starlightsoftware.sherly.framework.security.config.TenantConfig;
 import com.baomidou.mybatisplus.autoconfigure.MybatisPlusProperties;
 import com.baomidou.mybatisplus.autoconfigure.MybatisPlusPropertiesCustomizer;
 import com.baomidou.mybatisplus.core.config.GlobalConfig;
@@ -13,17 +12,12 @@ import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilde
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import javax.annotation.Resource;
-
 /**
  * @author 谷子毅
  */
 @Configuration
 @MapperScan(value = "${sherly.info.base-package}" + ".db.mapper")
 public class MybatisConfig {
-
-    @Resource
-    private TenantConfig tenantConfig;
 
     @Bean
     public MybatisPlusInterceptor mybatisPlusInterceptor() {

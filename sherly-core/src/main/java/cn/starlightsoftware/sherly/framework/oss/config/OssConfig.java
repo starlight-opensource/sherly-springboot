@@ -1,34 +1,22 @@
 package cn.starlightsoftware.sherly.framework.oss.config;
 
 import io.minio.MinioClient;
-import lombok.Data;
-import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
-import org.springframework.stereotype.Component;
+import org.springframework.context.annotation.Configuration;
 
 /**
  * @author 谷子毅
  */
-@Data
-@Component
-@ConfigurationProperties(prefix = "oss")
+@Configuration
+@EnableConfigurationProperties(OssProperties.class)
 public class OssConfig {
-
-    private String endpoint;
-
-    private String accessKey;
-
-    private String accessKeySecret;
-
-    private String bucketName;
-
-    private String staticDomain;
-
+    
     @Bean
-    public MinioClient createFileConfig() {
+    public MinioClient createFileConfig(OssProperties ossProperties) {
         return MinioClient.builder()
-                .endpoint(endpoint)
-                .credentials(accessKey, accessKeySecret)
+                .endpoint(ossProperties.getEndpoint())
+                .credentials(ossProperties.getAccessKey(), ossProperties.getAccessKeySecret())
                 .build();
     }
 

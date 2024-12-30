@@ -1,7 +1,6 @@
 package cn.starlightsoftware.sherly.db.cache;
 
 import cn.hutool.json.JSONUtil;
-import cn.starlightsoftware.sherly.framework.security.config.TenantConfig;
 import cn.starlightsoftware.sherly.framework.security.entity.LoginUserDetails;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Repository;
@@ -19,9 +18,6 @@ public class LoginUserDetailsCache {
 
     @Resource
     private RedisTemplate<String, Object> redisTemplate;
-
-    @Resource
-    private TenantConfig tenantConfig;
 
     public void set(LoginUserDetails loginUser) {
         String key = formatKey(loginUser.getTenantId(), loginUser.getLoginUserId(), loginUser.getLoginTime());

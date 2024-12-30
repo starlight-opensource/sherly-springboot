@@ -1,10 +1,13 @@
 package cn.starlightsoftware.sherly.framework.security.config;
 
+import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.jwt.JWT;
 import cn.hutool.jwt.JWTUtil;
 import cn.starlightsoftware.sherly.db.cache.LoginUserDetailsCache;
 import cn.starlightsoftware.sherly.framework.security.entity.LoginUserDetails;
+import cn.starlightsoftware.sherly.framework.tenant.config.TenantConfig;
+import cn.starlightsoftware.sherly.framework.tenant.config.TenantContextHolder;
 import cn.starlightsoftware.sherly.framework.utils.StreamUtil;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
@@ -25,6 +28,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.security.web.access.AccessDeniedHandler;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.util.AntPathMatcher;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import javax.annotation.Resource;
@@ -42,6 +46,11 @@ import java.util.Objects;
 @EnableGlobalMethodSecurity(prePostEnabled = true)
 @EnableAutoConfiguration(exclude = {UserDetailsServiceAutoConfiguration.class})
 public class SecurityConfig extends WebSecurityConfigurerAdapter {
+
+    @Resource
+    private TenantConfig tenantConfig;
+
+    private final AntPathMatcher pathMatcher = new AntPathMatcher();
 
     @Resource
     private AccessDeniedHandler accessDeniedHandler;
@@ -157,8 +166,28 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                         new UsernamePasswordAuthenticationToken(loginUser, null, authorities);
                 SecurityContextHolder.getContext().setAuthentication(authentication);
 
+                // 多租户上下文
+                TenantContextHolder.setTenantId(tenantId);
+                if (isIgnoreUrl(request)) {
+                    TenantContextHolder.setIgnore(true);
+                }
+
                 filterChain.doFilter(request, response);
             }
         };
+    }
+
+    private boolean isIgnoreUrl(HttpServletRequest request) {
+        // 快速匹配，保证性能
+        if (CollUtil.contains(tenantConfig.getIgnoreUrls(), request.getRequestURI())) {
+            return true;
+        }
+        // 逐个 Ant 路径匹配
+        for (String url : tenantConfig.getIgnoreUrls()) {
+            if (pathMatcher.match(url, request.getRequestURI())) {
+                return true;
+            }
+        }
+        return false;
     }
 }

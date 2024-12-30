@@ -9,7 +9,7 @@ import cn.hutool.core.util.StrUtil;
 import cn.starlightsoftware.sherly.controller.admin.file.vo.*;
 import cn.starlightsoftware.sherly.db.mapper.file.FileMapper;
 import cn.starlightsoftware.sherly.db.model.file.FileDO;
-import cn.starlightsoftware.sherly.framework.oss.config.OssConfig;
+import cn.starlightsoftware.sherly.framework.oss.config.OssProperties;
 import cn.starlightsoftware.sherly.framework.utils.StreamUtil;
 import io.minio.*;
 import io.minio.http.Method;
@@ -30,7 +30,7 @@ import java.util.concurrent.TimeUnit;
 public class FileServiceImpl implements FileService {
 
     @Resource
-    private OssConfig ossConfig;
+    private OssProperties ossProperties;
 
     @Resource
     private MinioClient minioClient;
@@ -48,7 +48,7 @@ public class FileServiceImpl implements FileService {
         minioClient.putObject(
                 PutObjectArgs
                         .builder()
-                        .bucket(ossConfig.getBucketName())
+                        .bucket(ossProperties.getBucketName())
                         .object(finalPath)
                         .stream(file.getInputStream(), file.getSize(), -1)
                         .build()
@@ -57,13 +57,13 @@ public class FileServiceImpl implements FileService {
         fileMapper.insert(new FileDO()
                 .setOriginalName(file.getOriginalFilename())
                 .setPath(finalPath)
-                .setUrl(ossConfig.getStaticDomain() + finalPath)
+                .setUrl(ossProperties.getStaticDomain() + finalPath)
                 .setSuffix(FileUtil.getSuffix(file.getOriginalFilename()))
                 .setSize(file.getSize())
         );
 
         return new FileUploadRespVO()
-                .setAccessUrl(ossConfig.getStaticDomain() + ossConfig.getBucketName() + finalPath);
+                .setAccessUrl(ossProperties.getStaticDomain() + ossProperties.getBucketName() + finalPath);
     }
 
     @Override
@@ -71,7 +71,7 @@ public class FileServiceImpl implements FileService {
     public void download(FileDownloadReqVO reqVO, HttpServletResponse response) {
         FileDO fileDO = fileMapper.selectById(reqVO.getFileId());
         GetObjectResponse fileInputStream = minioClient.getObject(GetObjectArgs.builder()
-                .bucket(ossConfig.getBucketName())
+                .bucket(ossProperties.getBucketName())
                 .object(fileDO.getPath())
                 .build());
         response.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(fileDO.getOriginalName(), "UTF-8"));
@@ -84,13 +84,13 @@ public class FileServiceImpl implements FileService {
 
         String preSignedUrl = minioClient.getPresignedObjectUrl(GetPresignedObjectUrlArgs.builder()
                 .method(Method.PUT)
-                .bucket(ossConfig.getBucketName())
+                .bucket(ossProperties.getBucketName())
                 .object(StrUtil.removePrefix(reqVO.getPath(), "/"))
                 .expiry(10, TimeUnit.MINUTES)
                 .build());
         return new FilePreSignedRespVO()
                 .setPreSignedUrl(preSignedUrl)
-                .setAccessUrl(ossConfig.getStaticDomain() + "/" + ossConfig.getBucketName() + reqVO.getPath());
+                .setAccessUrl(ossProperties.getStaticDomain() + "/" + ossProperties.getBucketName() + reqVO.getPath());
     }
 
     @Override
